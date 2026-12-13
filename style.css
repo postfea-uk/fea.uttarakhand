@@ -4255,3 +4255,202 @@ header .nav-links a.join-trigger,
         margin-top: 132px !important;
     }
 }
+
+
+
+
+/* =========================================================
+   v99: UNPINNED PAGE-THEMED FOOTER & NO WING CODE BADGE
+   ========================================================= */
+.wing-code-tag {
+    display: none !important;
+}
+
+footer {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    z-index: 10 !important;
+    margin-top: 64px !important;
+    padding: 26px 3.5% 24px !important;
+    background:
+        radial-gradient(circle at 12% 0%, rgba(var(--theme-rgb), 0.22), transparent 52%),
+        radial-gradient(circle at 88% 100%, rgba(var(--theme-rgb), 0.14), transparent 50%),
+        linear-gradient(180deg, var(--obsidian, #090b14) 0%, var(--bg-color, #040509) 100%) !important;
+    border-top: 1.5px solid rgba(var(--theme-rgb), 0.45) !important;
+    box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55) !important;
+}
+
+.fea-pinned-footer-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+}
+
+.fea-footer-brand {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fea-footer-badge {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    color: #06080f;
+    background: var(--gold-light, #f6e27a);
+    border: 1px solid rgba(var(--theme-rgb), 0.65);
+    padding: 3px 8px;
+    border-radius: 5px;
+}
+
+footer .footer-logo {
+    font-family: 'Cinzel', Georgia, serif !important;
+    font-size: 1.02rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+}
+
+footer .footer-logo .highlight {
+    background: none !important;
+    -webkit-text-fill-color: var(--gold-light, #f6e27a) !important;
+    color: var(--gold-light, #f6e27a) !important;
+}
+
+.fea-footer-sep {
+    color: rgba(var(--theme-rgb), 0.65);
+    font-size: 0.85rem;
+}
+
+.fea-footer-addr {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    font-weight: 500;
+}
+
+.fea-footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fea-footer-links a {
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #f1f5f9;
+    background: rgba(var(--theme-rgb), 0.1);
+    border: 1px solid rgba(var(--theme-rgb), 0.32);
+    padding: 5px 12px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+}
+
+.fea-footer-links a:hover {
+    border-color: var(--gold-light, #f6e27a);
+    color: #06080f;
+    background: var(--gold-light, #f6e27a);
+}
+
+.fea-footer-links a.fea-footer-mail {
+    background: rgba(var(--theme-rgb), 0.2);
+    border-color: rgba(var(--theme-rgb), 0.58);
+    color: var(--gold-light, #f6e27a);
+}
+
+.fea-footer-links a.fea-footer-mail:hover {
+    background: var(--gold-light, #f6e27a);
+    color: #06080f;
+}
+
+.fea-footer-copy {
+    font-size: 0.74rem;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+body {
+    padding-bottom: 0 !important;
+}
+
+.back-to-top,
+#fea-pwa-install-pill,
+.fea-floating-nav {
+    bottom: 24px !important;
+}
+
+/* Page-specific theme variables where missing so footer theme changes on every page */
+body.theme-events,
+body.theme-board,
+body.theme-charter,
+body.theme-home-vault {
+    --theme-rgb: 212, 175, 55;
+    --gold-light: #f6e27a;
+}
+
+body.theme-notices {
+    --theme-rgb: 56, 189, 248;
+    --gold-light: #bae6fd;
+}
+
+body.theme-voting {
+    --theme-rgb: 168, 85, 247;
+    --gold-light: #e9d5ff;
+}
+
+body.theme-certifications,
+body.theme-verify {
+    --theme-rgb: 16, 185, 129;
+    --gold-light: #a7f3d0;
+}
+
+body.theme-admin {
+    --theme-rgb: 245, 158, 11;
+    --gold-light: #fde68a;
+}
+
+body.theme-gala {
+    --theme-rgb: 20, 184, 166;
+    --gold-light: #99f6e4;
+}
+
+body.theme-idgen {
+    --theme-rgb: 56, 189, 248;
+    --gold-light: #f6e27a;
+}
+
+@media (max-width: 980px) {
+    footer {
+        margin-top: 44px !important;
+        padding: 20px 4% !important;
+    }
+    .fea-pinned-footer-inner {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        gap: 10px;
+    }
+    .fea-footer-brand,
+    .fea-footer-links {
+        justify-content: center;
+    }
+    .fea-footer-copy {
+        display: block;
+    }
+    .back-to-top,
+    #fea-pwa-install-pill,
+    .fea-floating-nav {
+        bottom: 18px !important;
+    }
+}

@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=92">
+    <link rel="stylesheet" href="style.css?v=105">
     <style>
         /* =========================================================
            WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
@@ -513,8 +513,8 @@
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
-            <strong>5 + 1</strong>
-            <span>5 Wings + 1 Council</span>
+            <strong>7 + 1</strong>
+            <span>7 Wings + 1 Council</span>
         </div>
         <div class="archive-kpi">
             <strong>35</strong>
@@ -531,9 +531,9 @@
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
-            <span class="apex-ribbon-tag">Role-Based Wing Access • 5 Wings + 1 Council (Executive Council, Core Committee & 4 Directorates)</span>
+            <span class="apex-ribbon-tag">Role-Based Wing Access • 7 Wings + 1 Council (Executive Council, Core Committee & 6 Directorates)</span>
             <h2>Secretariat Governance, Ballot Audit & Registry Controls</h2>
-            <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, or vx) to unlock controls.</p>
+            <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, vx, ec, or gc) to unlock controls.</p>
         </div>
         <div class="ribbon-controls-row" id="admin-top-session-bar" style="display: none;">
             <div class="admin-session-pill">
@@ -583,12 +583,14 @@
                             <option value="Graphic Designer">3. Creative Directorate (GD)</option>
                             <option value="Audio & Sound Directorate">4. Audio & Sound Directorate (SD)</option>
                             <option value="VFX, CGI & Motion Directorate">5. VFX, CGI & Motion Directorate (VX)</option>
+                            <option value="Editing Craft & Finishing Directorate">6. Editing Craft &amp; Finishing Directorate (EC)</option>
+                            <option value="Graphic Craft & Visual Identity Directorate">7. Graphic Craft &amp; Visual Identity Directorate (GC)</option>
                         </select>
                     </div>
 
                     <div>
                         <label class="admin-field-label">Admin Login ID</label>
-                        <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx" required autocomplete="off">
+                        <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx / ec / gc" required autocomplete="off">
                     </div>
 
                     <div>
@@ -670,12 +672,103 @@
                                 <option value="Graphic Designer">Creative Directorate (GD) Notices</option>
                                 <option value="Audio & Sound Directorate">Audio &amp; Sound (SD) Notices</option>
                                 <option value="VFX, CGI & Motion Directorate">VFX, CGI &amp; Motion (VX) Notices</option>
+                                <option value="Editing Craft & Finishing Directorate">Editing Craft &amp; Finishing (EC) Notices</option>
+                                <option value="Graphic Craft & Visual Identity Directorate">Graphic Craft &amp; Visual Identity (GC) Notices</option>
                             </select>
                             <button type="button" id="btn-bulk-shift-backward" class="admin-shift-btn">⇐ Bulk Shift Earlier</button>
                             <button type="button" id="btn-bulk-shift-forward" class="admin-shift-btn">Bulk Shift Later ⇒</button>
                         </div>
                         <p id="sched-notice-status" style="margin-top: 10px; font-size: 0.8rem; color: #92400e; font-weight: 700;"></p>
                     </div>
+                </div>
+
+                
+                <!-- 2. CERTIFICATES & ACCREDITATIONS MANAGER -->
+                <div class="notice-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Certifications</span>
+                        <span class="notice-date">UP TO TODAY ONLY</span>
+                    </div>
+                    <h3>Issue &amp; Manage Official Certificates</h3>
+                    <p>Add new accreditations &amp; certificates (dates strictly up to today) with every detail covered and instant sync to the Certifications Vault.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                        <a href="certifications.html" class="glass-btn" style="text-align: center; text-decoration: none;">Open Certifications Vault ↗</a>
+                    </div>
+
+                    <form id="admin-add-cert-form" class="admin-mini-card" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
+                        <h4>+ Add New Certificate / Accreditation</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Directorate Wing *</label>
+                                <select id="cert-admin-wing" class="glass-input" required>
+                                    <option value="core" data-code="CC" data-name="Governance & Guild (Core Committee)">Governance &amp; Guild (FEA-CC)</option>
+                                    <option value="editorial" data-code="ED" data-name="Editorial Directorate (FEA-ED)">Editorial Directorate (FEA-ED)</option>
+                                    <option value="creative" data-code="GD" data-name="Creative Directorate (FEA-GD)">Creative Directorate (FEA-GD)</option>
+                                    <option value="audio" data-code="SD" data-name="Audio & Sound Directorate (FEA-SD)">Audio &amp; Sound Directorate (FEA-SD)</option>
+                                    <option value="vfx" data-code="VX" data-name="VFX, CGI & Motion Directorate (FEA-VX)">VFX, CGI &amp; Motion (FEA-VX)</option>
+                                    <option value="editing-craft" data-code="EC" data-name="Editing Craft & Finishing Directorate (FEA-EC)">Editing Craft &amp; Finishing (FEA-EC)</option>
+                                    <option value="graphic-craft" data-code="GC" data-name="Graphic Craft & Visual Identity Directorate (FEA-GC)">Graphic Craft &amp; Visual Identity (FEA-GC)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Specialized Division *</label>
+                                <input type="text" id="cert-admin-division" class="glass-input" placeholder="e.g. DI Color Grading & Finishing" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Classification Tier *</label>
+                                <select id="cert-admin-priority" class="glass-input" required>
+                                    <option value="1">P1 • Apex Honor</option>
+                                    <option value="2" selected>P2 • National Standard</option>
+                                    <option value="3">P3 • Directorate Seal</option>
+                                    <option value="4">P4 • Technical Compliance</option>
+                                    <option value="5">P5 • Guild Recognition</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Certificate / Citation Title *</label>
+                                <input type="text" id="cert-admin-title" class="glass-input" placeholder="e.g. ACEScct & HDR Finishing Excellence Seal" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Date Conferred (Max Today) *</label>
+                                <input type="date" id="cert-admin-date" class="glass-input" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Reference No. (Auto / Custom)</label>
+                                <input type="text" id="cert-admin-ref" class="glass-input" placeholder="Auto-generated if blank">
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Spearheaded By (Lead Name) *</label>
+                                <input type="text" id="cert-admin-lead" class="glass-input" placeholder="e.g. Sarvesh Kushwaha" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Conferred Upon *</label>
+                                <input type="text" id="cert-admin-recipient" class="glass-input" value="Film Editor's Association (FEA), Uttarakhand" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="admin-field-label">Reason Conferred *</label>
+                            <textarea id="cert-admin-why" class="glass-input" rows="2" placeholder="Describe the technical or institutional achievement..." required style="resize: vertical;"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="admin-field-label">Objective &amp; Impact *</label>
+                            <textarea id="cert-admin-purpose" class="glass-input" rows="2" placeholder="Describe the industry standard or creator benefit established..." required style="resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                            <button type="submit" class="glass-btn" style="min-width: auto;">✦ Publish Certificate Live</button>
+                            <span id="cert-admin-status" style="font-size: 0.8rem; color: #92400e; font-weight: 700;"></span>
+                        </div>
+                    </form>
+
+                    <div id="admin-custom-certs-list" class="admin-log-list" style="margin-top: 12px;"></div>
                 </div>
 
                 <!-- 3. NOTICE ACTIVITY & AUDIT LOG -->
@@ -789,23 +882,24 @@
 <div id="vote-toast" class="vote-toast"></div>
 
 <footer>
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; text-align: left; max-width: 1200px; margin: 0 auto; gap: 20px; padding-bottom: 20px;">
-        <div>
+    <div class="fea-pinned-footer-inner">
+        <div class="fea-footer-brand">
+            <span class="fea-footer-badge">ESTD. 2021</span>
             <div class="footer-logo"><span class="highlight">FEA</span> UTTARAKHAND</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">Sahastradhara Road, Dehradun, UK 248013</p>
+            <span class="fea-footer-sep">•</span>
+            <span class="fea-footer-addr">📍 Sahastradhara Road, Dehradun, UK 248013</span>
         </div>
-        <div>
-            <h4 style="color: #fff; margin-bottom: 10px; font-size: 1rem;">Contact</h4>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">
-                📧 <a href="mailto:fea.uttarakhand@gmail.com" style="color: var(--text-muted); text-decoration: none;">fea.uttarakhand@gmail.com</a>
-            </p>
+        <div class="fea-footer-links">
+            <a href="verify.html">Verify ID</a>
+            <a href="charter.html">Charter</a>
+            <a href="notices.html">Notices</a>
+            <a href="mailto:fea.uttarakhand@gmail.com" class="fea-footer-mail">✉ fea.uttarakhand@gmail.com</a>
         </div>
+        <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
-    <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
-    <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
-<script src="components.js?v=56"></script>
-<script src="script.js?v=82"></script>
+<script src="components.js?v=66"></script>
+<script src="script.js?v=93"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
@@ -818,7 +912,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "Editorial Directorate": "ed@fea.in",
         "Graphic Designer": "gd@fea.in",
         "Audio & Sound Directorate": "sd@fea.in",
-        "VFX, CGI & Motion Directorate": "vx@fea.in"
+        "VFX, CGI & Motion Directorate": "vx@fea.in",
+        "Editing Craft & Finishing Directorate": "ec@fea.in",
+        "Graphic Craft & Visual Identity Directorate": "gc@fea.in"
     };
     const EMAIL_TO_WING = {
         "bod@fea.in": "Board of Directors",
@@ -826,7 +922,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "ed@fea.in": "Editorial Directorate",
         "gd@fea.in": "Graphic Designer",
         "sd@fea.in": "Audio & Sound Directorate",
-        "vx@fea.in": "VFX, CGI & Motion Directorate"
+        "vx@fea.in": "VFX, CGI & Motion Directorate",
+        "ec@fea.in": "Editing Craft & Finishing Directorate",
+        "gc@fea.in": "Graphic Craft & Visual Identity Directorate"
     };
 
     const loginSection = document.getElementById("admin-login-section");
@@ -1123,6 +1221,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (topSessionBar) topSessionBar.style.display = "flex";
             dashLabel.innerText = `Logged in: ${wingLabel}`;
             subscribeNoticesFeed();
+            subscribeCustomCertsFeed();
             renderAuditLog();
             if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
                 permTag.innerText = "FULL ACCESS";
@@ -1137,9 +1236,175 @@ document.addEventListener("DOMContentLoaded", () => {
             loginSection.style.display = "block";
             dashSection.style.display = "none";
             if (topSessionBar) topSessionBar.style.display = "none";
-            if (ribbonSubtitle) ribbonSubtitle.innerText = "Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, or vx) to unlock controls.";
+            if (ribbonSubtitle) ribbonSubtitle.innerText = "Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, vx, ec, or gc) to unlock controls.";
         }
     }
+
+    
+    // =========================================================
+    // CERTIFICATES MANAGER IN ADMIN PORTAL (MAX DATE = TODAY)
+    // =========================================================
+    const LOCAL_CUSTOM_CERTS_KEY = "fea_2026_custom_certs_v1";
+    const certForm = document.getElementById("admin-add-cert-form");
+    const certDateInput = document.getElementById("cert-admin-date");
+    const certWingSelect = document.getElementById("cert-admin-wing");
+    const certRefInput = document.getElementById("cert-admin-ref");
+    const certStatusEl = document.getElementById("cert-admin-status");
+    const customCertsListEl = document.getElementById("admin-custom-certs-list");
+
+    const nowInit = new Date();
+    const todayIso = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, "0")}-${String(nowInit.getDate()).padStart(2, "0")}`;
+    if (certDateInput) {
+        certDateInput.max = todayIso;
+        certDateInput.value = todayIso;
+    }
+
+    function autoSuggestCertRef() {
+        if (!certWingSelect || !certRefInput) return;
+        const opt = certWingSelect.options[certWingSelect.selectedIndex];
+        const code = opt?.getAttribute("data-code") || "CC";
+        const rand = Math.floor(2000 + Math.random() * 7999);
+        const yr = String(new Date().getFullYear()).slice(-2);
+        certRefInput.placeholder = `e.g. UK-${code}-${rand}-${yr}`;
+    }
+    autoSuggestCertRef();
+    certWingSelect?.addEventListener("change", autoSuggestCertRef);
+
+    let syncedCustomCerts = [];
+    let certsSubscribed = false;
+
+    function renderCustomCertsAdminList() {
+        if (!customCertsListEl) return;
+        if (!syncedCustomCerts.length) {
+            customCertsListEl.innerHTML = `<div class="admin-log-item"><span>No custom certificates added yet. Use the form above to issue new certificates.</span><span class="admin-log-meta">750 Base Active</span></div>`;
+            return;
+        }
+        customCertsListEl.innerHTML = syncedCustomCerts.map(c => `
+            <div class="admin-log-item">
+                <div>
+                    <strong>${c.refNo}</strong> — ${c.title}<br>
+                    <span class="admin-log-meta">${c.wingName} • ${c.division} • ${c.dateStr} • Lead: ${c.lead}</span>
+                </div>
+                <button type="button" class="notice-delete-btn admin-del-cert-btn" data-key="${c.key || c.refNo}">Delete</button>
+            </div>
+        `).join("");
+    }
+
+    async function subscribeCustomCertsFeed() {
+        try {
+            const cached = JSON.parse(localStorage.getItem(LOCAL_CUSTOM_CERTS_KEY) || "[]");
+            if (Array.isArray(cached)) syncedCustomCerts = cached;
+        } catch (e) {}
+        renderCustomCertsAdminList();
+
+        await initFirebaseSDK();
+        if (certsSubscribed) return;
+        certsSubscribed = true;
+        fbMods.onValue(fbMods.ref(fbDbInstance, "fea_2026_certifications"), (snap) => {
+            const raw = snap.val() || {};
+            syncedCustomCerts = Object.entries(raw)
+                .filter(([, v]) => v && !v.deleted && v.title)
+                .map(([key, v]) => ({ ...v, key }))
+                .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+            localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+            renderCustomCertsAdminList();
+        });
+    }
+
+    customCertsListEl?.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".admin-del-cert-btn");
+        if (!btn) return;
+        const key = btn.getAttribute("data-key");
+        if (!key || !confirm("Delete this certificate?")) return;
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        try {
+            await initFirebaseSDK();
+            await fbMods.remove(fbMods.ref(fbDbInstance, `fea_2026_certifications/${key}`));
+            appendAuditLog(`Deleted certificate (${key})`, getWingDisplayName(session?.wing || "Admin"));
+            showToast("Certificate deleted");
+        } catch (err) {
+            syncedCustomCerts = syncedCustomCerts.filter(c => (c.key || c.refNo) !== key);
+            localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+            renderCustomCertsAdminList();
+        }
+    });
+
+    certForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+
+        const iso = (certDateInput?.value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            if (certStatusEl) certStatusEl.innerText = "Please select a valid date.";
+            return;
+        }
+        const [yy, mm, dd] = iso.split("-").map(Number);
+        const pickedTs = new Date(yy, mm - 1, dd, 12, 0, 0).getTime();
+        const nowCheck = new Date();
+        const todayMaxTs = new Date(nowCheck.getFullYear(), nowCheck.getMonth(), nowCheck.getDate(), 23, 59, 59, 999).getTime();
+        if (pickedTs > todayMaxTs) {
+            if (certStatusEl) certStatusEl.innerText = "Future dates are not allowed. Choose today's date or earlier.";
+            return;
+        }
+
+        const opt = certWingSelect.options[certWingSelect.selectedIndex];
+        const wingKey = certWingSelect.value;
+        const wingCode = opt?.getAttribute("data-code") || "CC";
+        const wingName = opt?.getAttribute("data-name") || "Governance & Guild (Core Committee)";
+        const division = document.getElementById("cert-admin-division").value.trim();
+        const priority = parseInt(document.getElementById("cert-admin-priority").value, 10) || 2;
+        const title = document.getElementById("cert-admin-title").value.trim();
+        const lead = document.getElementById("cert-admin-lead").value.trim();
+        const conferredTo = document.getElementById("cert-admin-recipient").value.trim() || "Film Editor's Association (FEA), Uttarakhand";
+        const why = document.getElementById("cert-admin-why").value.trim();
+        const purpose = document.getElementById("cert-admin-purpose").value.trim();
+        const rawRef = (certRefInput?.value || "").trim().toUpperCase();
+        const refNo = rawRef || `UK-${wingCode}-${Math.floor(2000 + Math.random() * 7999)}-${String(yy).slice(-2)}`;
+        const dateStr = `${String(dd).padStart(2, "0")} ${MONTHS_SHORT[mm - 1]} ${yy}`;
+
+        const certObj = {
+            refNo,
+            wing: wingKey,
+            wingName,
+            division,
+            title,
+            lead,
+            conferredTo,
+            year: yy,
+            dateStr,
+            ts: pickedTs,
+            priority,
+            why,
+            purpose,
+            createdByWing: session.wing,
+            createdAt: Date.now()
+        };
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.push(fbMods.ref(fbDbInstance, "fea_2026_certifications"), certObj);
+            certForm.reset();
+            if (certDateInput) {
+                certDateInput.max = todayIso;
+                certDateInput.value = todayIso;
+            }
+            document.getElementById("cert-admin-recipient").value = "Film Editor's Association (FEA), Uttarakhand";
+            autoSuggestCertRef();
+            const msg = `Published certificate "${title}" (${refNo}) dated ${dateStr}.`;
+            if (certStatusEl) certStatusEl.innerText = "✓ " + msg;
+            appendAuditLog(msg, getWingDisplayName(session.wing));
+            showToast(msg);
+        } catch (err) {
+            syncedCustomCerts.unshift(certObj);
+            localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+            renderCustomCertsAdminList();
+            if (certStatusEl) certStatusEl.innerText = "Saved locally: " + refNo;
+        }
+    });
 
     togglePassBtn?.addEventListener("click", () => {
         const isHidden = passInput.type === "password";
@@ -1207,5 +1472,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script src="pwa.js?v=1"></script>
+<script src="fea-assistant.js?v=6"></script>
 </body>
 </html>

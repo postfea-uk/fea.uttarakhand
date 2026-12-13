@@ -9,7 +9,7 @@
     <meta property="og:description" content="Film Editor's Association Uttarakhand — Official portal for post-production artists, titles, certifications, and community updates.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=92">
+    <link rel="stylesheet" href="style.css?v=105">
     <style>
         /* =========================================================
            HOME SPLIT-SCREEN ARCHIVE VAULT (1520px WIDE ALIGNED)
@@ -189,7 +189,7 @@
             margin: 0 auto 80px;
             padding: 0 2.5%;
             display: grid;
-            grid-template-columns: 280px 1fr;
+            grid-template-columns: 1fr;
             gap: 24px;
             align-items: start;
         }
@@ -450,9 +450,11 @@
         body.theme-home-vault #video-editing .grid-container,
         body.theme-home-vault #graphic-design .grid-container,
         body.theme-home-vault #audio-sound .grid-container,
-        body.theme-home-vault #vfx-motion .grid-container {
+        body.theme-home-vault #vfx-motion .grid-container,
+        body.theme-home-vault #editing-craft .grid-container,
+        body.theme-home-vault #graphic-craft .grid-container {
             display: grid !important;
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
             gap: 18px !important;
         }
 
@@ -528,6 +530,8 @@
         }
 
         @media (max-width: 1100px) {
+            body.theme-home-vault #editing-craft .grid-container,
+            body.theme-home-vault #graphic-craft .grid-container,
             body.theme-home-vault #committee .grid-container,
             body.theme-home-vault #video-editing .grid-container,
             body.theme-home-vault #graphic-design .grid-container,
@@ -567,6 +571,8 @@
         }
 
         @media (max-width: 680px) {
+            body.theme-home-vault #editing-craft .grid-container,
+            body.theme-home-vault #graphic-craft .grid-container,
             body.theme-home-vault #committee .grid-container,
             body.theme-home-vault #video-editing .grid-container,
             body.theme-home-vault #graphic-design .grid-container,
@@ -654,7 +660,7 @@
         <div>
             <div class="archive-kicker">✦ Official Portal • Film Editor's Association, Uttarakhand</div>
             <h2>FEA <span>Directory Vault</span></h2>
-            <p class="home-archive-sub">Explore live circulars, upcoming milestones, guild vision, and verified member dossiers across the Core Committee, Editorial, Creative, Audio & Sound, and VFX & Motion Directorates.</p>
+            <p class="home-archive-sub">Explore live circulars, upcoming milestones, guild vision, and verified member dossiers across the Core Committee, Editorial, Creative, Audio & Sound, VFX & Motion, Editing Craft & Finishing, and Graphic Craft & Visual Identity Directorates.</p>
         </div>
         <div class="archive-kpi-strip">
             <div class="archive-kpi">
@@ -662,7 +668,7 @@
                 <span>Registered Members</span>
             </div>
             <div class="archive-kpi">
-                <strong class="stat-number" data-target="650" data-suffix="+">650+</strong>
+                <strong class="stat-number" data-target="750" data-suffix="+">750+</strong>
                 <span>Official Certifications</span>
             </div>
             <div class="archive-kpi">
@@ -687,42 +693,7 @@
 
     <!-- Split-Screen Home Vault Workspace -->
     <div class="vault-workspace">
-        <!-- Left Sticky White Command Vault -->
-        <aside class="vault-sidebar">
-            <div class="vault-side-title">Home Command Vault</div>
-
-            <div class="vault-field-group">
-                <label for="home-directory-search">Search Members & Roles</label>
-                <input type="text" id="home-directory-search" class="vault-search-input" placeholder="Name, role, or FEA ID...">
-                <span id="home-directory-count" class="dir-count-pill" style="display: none; color: #78550a;"></span>
-            </div>
-
-            <div class="vault-field-group">
-                <label>Vault Sections</label>
-                <div class="wing-pills" id="home-vault-filters">
-                    <button type="button" class="wing-pill active" data-section="all">All Sections (All Wings)</button>
-                    <button type="button" class="wing-pill" data-section="committee">Core Committee (FEA-CC)</button>
-                    <button type="button" class="wing-pill" data-section="video-editing">Editorial Directorate (FEA-ED)</button>
-                    <button type="button" class="wing-pill" data-section="graphic-design">Creative Directorate (FEA-GD)</button>
-                    <button type="button" class="wing-pill" data-section="audio-sound">Audio & Sound (FEA-SD)</button>
-                    <button type="button" class="wing-pill" data-section="vfx-motion">VFX, CGI & Motion (FEA-VX)</button>
-                                    </div>
-            </div>
-
-            <div class="vault-field-group">
-                <label>Quick Jump</label>
-                <div class="wing-pills">
-                    <a href="#home-notices-sec" class="wing-pill" style="text-decoration:none;">📋 Latest Notices</a>
-                    <a href="#home-roadmap-sec" class="wing-pill" style="text-decoration:none;">🗓️ Upcoming Roadmap</a>
-                    <a href="#home-vision-sec" class="wing-pill" style="text-decoration:none;">✦ The Vision</a>
-                </div>
-            </div>
-
-            <div class="vault-note-box">
-                <strong>Member Dossiers & Titles</strong>
-                Click any member card on the right to view their full profile, conferred association titles, expertise, and pre-verified 2027 FEA ID. Visit the Executive Council tab for the 13-member council leadership.
-            </div>
-        </aside>
+        
 
         <!-- Right Side White Ledger & Directorate Stage -->
         <main class="vault-main-stack">
@@ -770,7 +741,7 @@
                 <div class="about-grid">
                     <div class="about-box about-trigger" data-type="intro">
                         <h3>Overview</h3>
-                        <p>Established in 2021 on Sahastradhara Road, Dehradun, FEA Uttarakhand unites post-production artists across 13 districts.<br>Click to read the full overview covering FEA, all 5 Directorates &amp; Wings, and the Executive Council.</p>
+                        <p>Established in 2021 on Sahastradhara Road, Dehradun, FEA Uttarakhand unites post-production artists across 13 districts.<br>Click to read the full overview covering FEA, all 7 Wings &amp; Directorates, and the Executive Council.</p>
                         <span class="notice-link">Full Overview ↗</span>
                     </div>
                     <div class="about-box about-trigger" data-type="mission">
@@ -798,6 +769,8 @@
             <a href="#graphic-design" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Creative Wing</a>
             <a href="#audio-sound" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Audio &amp; Sound</a>
             <a href="#vfx-motion" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">VFX &amp; CGI</a>
+            <a href="#editing-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editing Craft (FEA-EC)</a>
+            <a href="#graphic-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Graphic Craft (FEA-GC)</a>
             <a href="id-generator.html" style="text-decoration: none; font-size: 0.72rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4);">ID Verify / Generator ↗</a>
         </div>
     </div>
@@ -805,7 +778,6 @@
 
 <section id="committee">
                 <div class="section-header">
-                    <span class="wing-code-tag">APEX GOVERNANCE • FEA-CC</span>
                     <h2>Core Committee</h2>
                     <p style="color: var(--text-muted); margin-top: 4px;">Architects of the association — click any card to view their full dossier & conferred titles.</p>
                     <div class="divider"></div>
@@ -826,7 +798,6 @@
             <!-- EDITORIAL DIRECTORATE -->
             <section id="video-editing">
                 <div class="section-header">
-                    <span class="wing-code-tag">WING CODE: FEA-ED</span>
                     <h2>The Editorial Directorate / Video Editing Team</h2>
                     <p style="color: var(--text-muted); margin-top: 4px;">Where the final story is sculpted across narrative editing, DI color grading, and finishing.</p>
                     <div class="divider"></div>
@@ -858,7 +829,6 @@
             <!-- CREATIVE DIRECTORATE -->
             <section id="graphic-design">
                 <div class="section-header">
-                    <span class="wing-code-tag">WING CODE: FEA-GD</span>
                     <h2>The Creative Directorate / Graphic Designing Team</h2>
                     <p style="color: var(--text-muted); margin-top: 4px;">Crafting the visual identity, key art, typography, and screen design of cinema.</p>
                     <div class="divider"></div>
@@ -887,7 +857,6 @@
             <!-- AUDIO & SOUND DIRECTORATE (FEA-SD) -->
             <section id="audio-sound">
                 <div class="section-header">
-                    <span class="wing-code-tag">WING CODE: FEA-SD • VERIFIED UPTO 2027</span>
                     <h2>Audio & Sound Directorate</h2>
                     <p style="color: var(--text-muted); margin-top: 4px;">Dedicated technical wing for sound designers, foley artists, dialogue editors, mixing/mastering engineers, and BGM composers.</p>
                     <div class="divider"></div>
@@ -908,7 +877,6 @@
             <!-- VFX, CGI & MOTION DIRECTORATE (FEA-VX) -->
             <section id="vfx-motion">
                 <div class="section-header">
-                    <span class="wing-code-tag">WING CODE: FEA-VX • VERIFIED UPTO 2027</span>
                     <h2>VFX, CGI & Motion Directorate</h2>
                     <p style="color: var(--text-muted); margin-top: 4px;">Specialized division for VFX supervisors, compositors, 3D/CGI artists, rotoscoping specialists, title animators, and AI visual workflow artists.</p>
                     <div class="divider"></div>
@@ -923,6 +891,47 @@
                     <div class="card profile-trigger" data-member="Harshita Negi"><h3>AI Visual Workflow Specialist</h3><p>Harshita Negi</p></div>
                     <div class="card profile-trigger" data-member="Nitin Bhatt"><h3>FX & Houdini Simulation Artist</h3><p>Nitin Bhatt</p></div>
                     <div class="card profile-trigger" data-member="Saurav Joshi"><h3>CG Lighting & LookDev Lead</h3><p>Saurav Joshi</p></div>
+                </div>
+            </section>
+            <!-- EDITING CRAFT & FINISHING DIRECTORATE (FEA-EC) — TOP 3 EDITING PILLARS (10 POSTS) -->
+            <section id="editing-craft">
+                <div class="section-header">
+                    <h2>Editing Craft &amp; Finishing Directorate</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Built around the top 3 pillars of editing — Narrative Cut &amp; Pacing, Color Grading &amp; DI Finishing, and Sound &amp; Motion Integration.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Devansh Bhatt"><h3>Director of Editing Craft & Finishing</h3><p>Devansh Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Kavya Rawat"><h3>Lead Narrative Cut & Pacing Editor</h3><p>Kavya Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Siddharth Joshi"><h3>Senior Story & Rhythm Assembly Editor</h3><p>Siddharth Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Megha Bisht"><h3>Lead Color Grading & DI Artist</h3><p>Megha Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Rohan Kandpal"><h3>HDR / SDR LookDev & Finishing Colorist</h3><p>Rohan Kandpal</p></div>
+                    <div class="card profile-trigger" data-member="Aarohi Negi"><h3>Lead Sound Sync & Mix Integrator</h3><p>Aarohi Negi</p></div>
+                    <div class="card profile-trigger" data-member="Harshvardhan Pant"><h3>Motion Titles & Kinetic Typography Lead</h3><p>Harshvardhan Pant</p></div>
+                    <div class="card profile-trigger" data-member="Ishita Chauhan"><h3>Cut-to-Color Conform & XML Specialist</h3><p>Ishita Chauhan</p></div>
+                    <div class="card profile-trigger" data-member="Prateek Uniyal"><h3>Trailer, Teaser & Promo Cut Specialist</h3><p>Prateek Uniyal</p></div>
+                    <div class="card profile-trigger" data-member="Tanvi Dobhal"><h3>Master QC & Final Delivery Engineer</h3><p>Tanvi Dobhal</p></div>
+                </div>
+            </section>
+
+            <!-- GRAPHIC CRAFT & VISUAL IDENTITY DIRECTORATE (FEA-GC) — TOP 3 GRAPHIC PILLARS (10 POSTS) -->
+            <section id="graphic-craft">
+                <div class="section-header">
+                    <h2>Graphic Craft &amp; Visual Identity Directorate</h2>
+                    <p style="color: var(--text-muted); margin-top: 4px;">Built around the top 3 pillars of graphic design — Key Art &amp; Poster Design, Typography &amp; Brand Identity, and Layout &amp; Visual Composition.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Ritika Nautiyal"><h3>Director of Graphic Craft & Visual Identity</h3><p>Ritika Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Aryan Semwal"><h3>Lead Key Art & Theatrical Poster Designer</h3><p>Aryan Semwal</p></div>
+                    <div class="card profile-trigger" data-member="Nandini Pant"><h3>Senior Campaign & Cover Art Designer</h3><p>Nandini Pant</p></div>
+                    <div class="card profile-trigger" data-member="Karan Bisht"><h3>Lead Typography & Custom Lettering Artist</h3><p>Karan Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Shruti Kandari"><h3>Brand Identity & Visual System Architect</h3><p>Shruti Kandari</p></div>
+                    <div class="card profile-trigger" data-member="Manan Joshi"><h3>Lead Editorial Layout & Grid Designer</h3><p>Manan Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Pallavi Rawat"><h3>Senior Digital Illustration & Concept Lead</h3><p>Pallavi Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Yashvardhan Negi"><h3>Visual Composition & Photo-Manipulation Artist</h3><p>Yashvardhan Negi</p></div>
+                    <div class="card profile-trigger" data-member="Ankita Bahuguna"><h3>Packaging, Print & Pre-Press Specialist</h3><p>Ankita Bahuguna</p></div>
+                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Motion Graphic & Title Card Stylist</h3><p>Dhruv Gairola</p></div>
                 </div>
             </section>
         </main>
@@ -973,8 +982,8 @@
     <div id="site-modals"></div>
     <div id="site-footer"></div>
 
-    <script src="components.js?v=56"></script>
-    <script src="script.js?v=82"></script>
+    <script src="components.js?v=66"></script>
+    <script src="script.js?v=93"></script>
     <script>
     document.addEventListener("DOMContentLoaded", async () => {
         const MASTERMIND_CONTRIBUTIONS = {
@@ -1233,6 +1242,86 @@
             "Saurav Joshi": [
                 "HDRI CG Lighting & ACES LookDev: Matched on-set HDRI lighting probes with 3D renders for photorealistic integration.",
                 "Render Pass Optimization: Streamlined multi-AOV lighting deliverables for Nuke compositors."
+            ],
+            "Devansh Bhatt": [
+                "Top-3 Editing Pillars Architecture: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under FEA-EC.",
+                "Finishing Pipeline Discipline: Standardized cut-to-grade and final delivery handoffs for regional productions."
+            ],
+            "Kavya Rawat": [
+                "Narrative Cut & Pacing: Sculpted emotional arc, scene rhythm, and dramatic tension across feature and short timelines.",
+                "Rough-to-Fine Cut Precision: Refined pacing beats so every cut serves story momentum."
+            ],
+            "Siddharth Joshi": [
+                "Story & Rhythm Assembly: Built tight scene assemblies and dialogue/action tempo across multi-reel edits.",
+                "Cut Continuity: Maintained clean dramatic beats from assembly through picture lock."
+            ],
+            "Megha Bisht": [
+                "Color Grading & DI Finishing: Crafted cinema-grade tonal palettes, skin-tone balance, and mood consistency in DI.",
+                "Finishing Look Control: Delivered calibrated visual looks across theatrical and digital masters."
+            ],
+            "Rohan Kandpal": [
+                "HDR / SDR LookDev: Built camera-matched look profiles and highlight/shadow roll-off across HDR and SDR deliverables.",
+                "Finishing Consistency: Ensured unified color response across sequences and camera sources."
+            ],
+            "Aarohi Negi": [
+                "Sound Sync & Mix Integration: Aligned dialogue sync, SFX stems, and music levels with picture cuts before final export.",
+                "Sonic Clarity Check: Prevented phase, sync, or level jumps during timeline finishing."
+            ],
+            "Harshvardhan Pant": [
+                "Motion Titles & Kinetic Typography: Designed clean title cards, lower-thirds, and motion accents integrated with edit pacing.",
+                "Title Finishing: Kept motion graphics crisp and readable over graded picture."
+            ],
+            "Ishita Chauhan": [
+                "Cut-to-Color Conform: Executed accurate EDL/XML roundtrips and frame-accurate conform between edit and grade.",
+                "Version Tracking: Kept reel timings and shot counts synchronized across finishing stages."
+            ],
+            "Prateek Uniyal": [
+                "Trailer, Teaser & Promo Cuts: Built punchy hook structures, pacing builds, and sound/title hits for promo releases.",
+                "Promotional Finishing: Tuned high-impact cutdowns tailored for audience retention."
+            ],
+            "Tanvi Dobhal": [
+                "Master QC & Delivery: Checked frame rates, loudness, resolution, and export integrity prior to final release.",
+                "Delivery Standards: Maintained clean master checklists across finishing deliverables."
+            ],
+            "Ritika Nautiyal": [
+                "Top-3 Graphic Pillars Architecture: United Key Art & Poster Design, Typography & Brand Identity, and Layout & Visual Composition under FEA-GC.",
+                "Visual System Standards: Established cohesive poster, title, and layout guidelines across regional releases."
+            ],
+            "Aryan Semwal": [
+                "Key Art & Theatrical Posters: Designed flagship theatrical one-sheets, teaser posters, and digital key art.",
+                "Visual Hook Composition: Crafted iconic focal hierarchy for film and web releases."
+            ],
+            "Nandini Pant": [
+                "Campaign & Cover Art: Produced cohesive promotional rollouts, album covers, and digital banners.",
+                "Multi-Format Adaptation: Maintained visual consistency across vertical and widescreen formats."
+            ],
+            "Karan Bisht": [
+                "Typography & Custom Lettering: Crafted bespoke Hindi, Garhwali, Kumaoni, and English title logotypes.",
+                "Type Hierarchy: Defined expressive display typography for theatrical and digital titles."
+            ],
+            "Shruti Kandari": [
+                "Brand Identity & Visual Systems: Built unified logos, color palettes, and style guides for studios and productions.",
+                "Identity Governance: Ensured consistent visual language across print and digital touchpoints."
+            ],
+            "Manan Joshi": [
+                "Editorial Layout & Grid Systems: Structured clean multi-page lookbooks, pitch decks, and festival brochures.",
+                "Balanced Grid Precision: Applied Swiss-grid spacing and alignment across visual publications."
+            ],
+            "Pallavi Rawat": [
+                "Digital Illustration & Concept Art: Created custom vector and painted illustrations for posters and title sequences.",
+                "Visual Storytelling Art: Developed bespoke character and scenic artwork."
+            ],
+            "Yashvardhan Negi": [
+                "Visual Composition & Photo-Manipulation: Blended multi-layer composites, lighting grades, and atmospheric depth for key art.",
+                "Retouching Polish: Delivered clean high-resolution composite artwork."
+            ],
+            "Ankita Bahuguna": [
+                "Packaging, Print & Pre-Press: Prepared CMYK print-ready files, bleed margins, and physical collateral specs.",
+                "Print Quality Assurance: Ensured color accuracy across physical banners, cards, and sleeves."
+            ],
+            "Dhruv Gairola": [
+                "Motion Graphic & Title Card Styling: Translated static key art and typography into animated title cards.",
+                "Visual Continuity: Kept animated graphic stings aligned with poster brand identity."
             ]
         };
 
@@ -1347,5 +1436,6 @@
     });
     </script>
 <script src="pwa.js?v=1"></script>
+<script src="fea-assistant.js?v=6"></script>
 </body>
 </html>

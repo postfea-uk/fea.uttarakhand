@@ -33,7 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "Editorial Directorate": "ed@fea.in",
         "Graphic Designer": "gd@fea.in",
         "Audio & Sound Directorate": "sd@fea.in",
-        "VFX, CGI & Motion Directorate": "vx@fea.in"
+        "VFX, CGI & Motion Directorate": "vx@fea.in",
+        "Editing Craft & Finishing Directorate": "ec@fea.in",
+        "Graphic Craft & Visual Identity Directorate": "gc@fea.in"
     };
     const EMAIL_TO_WING = {
         "bod@fea.in": "Board of Directors",
@@ -41,7 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "ed@fea.in": "Editorial Directorate",
         "gd@fea.in": "Graphic Designer",
         "sd@fea.in": "Audio & Sound Directorate",
-        "vx@fea.in": "VFX, CGI & Motion Directorate"
+        "vx@fea.in": "VFX, CGI & Motion Directorate",
+        "ec@fea.in": "Editing Craft & Finishing Directorate",
+        "gc@fea.in": "Graphic Craft & Visual Identity Directorate"
     };
 
     const WING_OFFICIAL_ROSTER = {
@@ -133,6 +137,30 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Harshita Negi", role: "AI Visual Workflow Specialist" },
             { name: "Nitin Bhatt", role: "FX & Houdini Simulation Artist" },
             { name: "Saurav Joshi", role: "CG Lighting & LookDev Lead" }
+        ],
+        "Editing Craft & Finishing Directorate": [
+            { name: "Devansh Bhatt", role: "Director of Editing Craft & Finishing" },
+            { name: "Kavya Rawat", role: "Lead Narrative Cut & Pacing Editor" },
+            { name: "Siddharth Joshi", role: "Senior Story & Rhythm Assembly Editor" },
+            { name: "Megha Bisht", role: "Lead Color Grading & DI Artist" },
+            { name: "Rohan Kandpal", role: "HDR / SDR LookDev & Finishing Colorist" },
+            { name: "Aarohi Negi", role: "Lead Sound Sync & Mix Integrator" },
+            { name: "Harshvardhan Pant", role: "Motion Titles & Kinetic Typography Lead" },
+            { name: "Ishita Chauhan", role: "Cut-to-Color Conform & XML Specialist" },
+            { name: "Prateek Uniyal", role: "Trailer, Teaser & Promo Cut Specialist" },
+            { name: "Tanvi Dobhal", role: "Master QC & Final Delivery Engineer" }
+        ],
+        "Graphic Craft & Visual Identity Directorate": [
+            { name: "Ritika Nautiyal", role: "Director of Graphic Craft & Visual Identity" },
+            { name: "Aryan Semwal", role: "Lead Key Art & Theatrical Poster Designer" },
+            { name: "Nandini Pant", role: "Senior Campaign & Cover Art Designer" },
+            { name: "Karan Bisht", role: "Lead Typography & Custom Lettering Artist" },
+            { name: "Shruti Kandari", role: "Brand Identity & Visual System Architect" },
+            { name: "Manan Joshi", role: "Lead Editorial Layout & Grid Designer" },
+            { name: "Pallavi Rawat", role: "Senior Digital Illustration & Concept Lead" },
+            { name: "Yashvardhan Negi", role: "Visual Composition & Photo-Manipulation Artist" },
+            { name: "Ankita Bahuguna", role: "Packaging, Print & Pre-Press Specialist" },
+            { name: "Dhruv Gairola", role: "Motion Graphic & Title Card Stylist" }
         ]
     };
 
@@ -186,7 +214,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function buildSignatoryRowElement(wingOverride = null, initialName = "", initialRole = "", canRemove = true) {
-        const roster = getAllRosterEntries(wingOverride);
+        // Row 0 = primary wing roster; Row 1+ (2nd+ person) = ALL wings allowed so any wing's member can co-issue!
+        const roster = (!canRemove && wingOverride && WING_OFFICIAL_ROSTER[wingOverride])
+            ? WING_OFFICIAL_ROSTER[wingOverride]
+            : Object.values(WING_OFFICIAL_ROSTER).flat();
+
         const uniqueNames = [...new Set(roster.map(r => r.name))];
         const uniqueRoles = [...new Set(roster.map(r => r.role))];
 
@@ -196,33 +228,61 @@ document.addEventListener("DOMContentLoaded", () => {
         const row = document.createElement("div");
         row.className = "coauthor-row";
 
-        const nameSelect = document.createElement("select");
-        nameSelect.className = "glass-input sig-name-select";
-        nameSelect.required = true;
-        nameSelect.innerHTML =
-            `<option value="" disabled ${initialName ? "" : "selected"}>Select Full Name</option>` +
-            uniqueNames.map(n => `<option value="${escapeHTML(n)}" ${n === initialName ? "selected" : ""}>${escapeHTML(n)}</option>`).join("");
+        const listId = "fea-sig-names-" + Math.random().toString(36).slice(2, 8);
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.className = "glass-input sig-name-select";
+        nameInput.setAttribute("list", listId);
+        nameInput.placeholder = canRemove ? "Type Name (Any Wing)..." : "Type or Select Name...";
+        nameInput.value = initialName || "";
+        nameInput.required = true;
+        nameInput.autocomplete = "off";
+
+        const dataList = document.createElement("datalist");
+        dataList.id = listId;
+        dataList.innerHTML = uniqueNames.map(n => `<option value="${escapeHTML(n)}"></option>`).join("");
 
         const roleSelect = document.createElement("select");
         roleSelect.className = "glass-input sig-role-select";
         roleSelect.required = true;
         roleSelect.innerHTML =
-            `<option value="" disabled ${initialRole ? "" : "selected"}>Select Designation / Post</option>` +
+            `<option value="" disabled ${initialRole ? "" : "selected"}>Designation / Post (Auto-Fills)</option>` +
             uniqueRoles.map(r => `<option value="${escapeHTML(r)}" ${r === initialRole ? "selected" : ""}>${escapeHTML(r)}</option>`).join("");
 
-        nameSelect.addEventListener("change", () => {
-            const chosenName = nameSelect.value.trim().toLowerCase();
-            const match = roster.find(r => r.name.toLowerCase() === chosenName);
-            if (match) roleSelect.value = match.role;
+        function syncRoleFromTypedName() {
+            const typed = nameInput.value.trim().toLowerCase();
+            if (!typed) return;
+            const exact = roster.find(r => r.name.toLowerCase() === typed);
+            const partial = exact || roster.find(r => r.name.toLowerCase().startsWith(typed));
+            if (partial) {
+                if (![...roleSelect.options].some(o => o.value === partial.role)) {
+                    const opt = document.createElement("option");
+                    opt.value = partial.role;
+                    opt.textContent = partial.role;
+                    roleSelect.appendChild(opt);
+                }
+                roleSelect.value = partial.role;
+            }
+        }
+
+        nameInput.addEventListener("input", syncRoleFromTypedName);
+        nameInput.addEventListener("change", () => {
+            const typed = nameInput.value.trim().toLowerCase();
+            const match = roster.find(r => r.name.toLowerCase() === typed) || roster.find(r => r.name.toLowerCase().startsWith(typed));
+            if (match) {
+                nameInput.value = match.name;
+                roleSelect.value = match.role;
+            }
         });
 
         roleSelect.addEventListener("change", () => {
             const chosenRole = roleSelect.value.trim().toLowerCase();
             const match = roster.find(r => r.role.toLowerCase() === chosenRole);
-            if (match) nameSelect.value = match.name;
+            if (match) nameInput.value = match.name;
         });
 
-        row.appendChild(nameSelect);
+        row.appendChild(nameInput);
+        row.appendChild(dataList);
         row.appendChild(roleSelect);
 
         if (canRemove) {
@@ -941,8 +1001,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("add-signatory-row-btn")?.addEventListener("click", () => {
         const container = document.getElementById("notice-signatories-container");
         if (!container) return;
-        const wingScope = editingNotice ? editingNotice.adminType : (currentAdmin ? currentAdmin.wing : null);
-        container.appendChild(buildSignatoryRowElement(wingScope, "", "", true));
+        container.appendChild(buildSignatoryRowElement(null, "", "", true));
         refreshRemoveButtons();
     });
 

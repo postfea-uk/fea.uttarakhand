@@ -20,7 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "Editorial Directorate": "ed@fea.in",
         "Graphic Designer": "gd@fea.in",
         "Audio & Sound Directorate": "sd@fea.in",
-        "VFX, CGI & Motion Directorate": "vx@fea.in"
+        "VFX, CGI & Motion Directorate": "vx@fea.in",
+        "Editing Craft & Finishing Directorate": "ec@fea.in",
+        "Graphic Craft & Visual Identity Directorate": "gc@fea.in"
     };
     const EMAIL_TO_WING = {
         "bod@fea.in": "Board of Directors",
@@ -28,7 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
         "ed@fea.in": "Editorial Directorate",
         "gd@fea.in": "Graphic Designer",
         "sd@fea.in": "Audio & Sound Directorate",
-        "vx@fea.in": "VFX, CGI & Motion Directorate"
+        "vx@fea.in": "VFX, CGI & Motion Directorate",
+        "ec@fea.in": "Editing Craft & Finishing Directorate",
+        "gc@fea.in": "Graphic Craft & Visual Identity Directorate"
     };
 
     const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];

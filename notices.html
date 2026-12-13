@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official circulars, directives, and announcements from the Film Editor's Association, Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=92">
+    <link rel="stylesheet" href="style.css?v=105">
     <style>
         .archive-hero,
         .apex-ribbon-wrap,
@@ -911,8 +911,8 @@
             <span>Active Directives</span>
         </div>
         <div class="archive-kpi">
-            <strong>5 + 1</strong>
-            <span>5 Wings + 1 Council</span>
+            <strong>7 + 1</strong>
+            <span>7 Wings + 1 Council</span>
         </div>
     </div>
 </div>
@@ -972,6 +972,8 @@
                 <button class="wing-pill" data-wing="Graphic Designer">Creative Directorate (GD)</button>
                 <button class="wing-pill" data-wing="Audio & Sound Directorate">Audio & Sound (SD)</button>
                 <button class="wing-pill" data-wing="VFX, CGI & Motion Directorate">VFX, CGI & Motion (VX)</button>
+                <button class="wing-pill" data-wing="Editing Craft & Finishing Directorate">Editing Craft & Finishing (EC)</button>
+                <button class="wing-pill" data-wing="Graphic Craft & Visual Identity Directorate">Graphic Craft & Visual Identity (GC)</button>
             </div>
         </div>
 
@@ -1057,10 +1059,12 @@
                 <option value="Graphic Designer">3. Creative Directorate (GD)</option>
                 <option value="Audio & Sound Directorate">4. Audio & Sound Directorate (SD)</option>
                 <option value="VFX, CGI & Motion Directorate">5. VFX, CGI & Motion Directorate (VX)</option>
+                <option value="Editing Craft & Finishing Directorate">6. Editing Craft & Finishing Directorate (EC)</option>
+                <option value="Graphic Craft & Visual Identity Directorate">7. Graphic Craft & Visual Identity Directorate (GC)</option>
             </select>
 
             <label class="admin-field-label">Admin Login ID</label>
-            <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx" required autocomplete="off">
+            <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx / ec / gc" required autocomplete="off">
 
             <label class="admin-field-label">Passcode</label>
             <div class="password-input-wrap">
@@ -1084,7 +1088,7 @@
         </div>
         <form id="post-notice-form" style="display: flex; flex-direction: column; gap: 14px;">
             <div>
-                <label class="admin-field-label">Issuing People & Designations (One Per Line After Publish) *</label>
+                <label class="admin-field-label">Issuing People & Designations (2nd Person Can Be From Any Wing — Type Name to Auto-Fill Post) *</label>
                 <div id="notice-signatories-container" class="coauthor-rows"></div>
                 <button type="button" id="add-signatory-row-btn" class="coauthor-add-btn">+ Add Another Person</button>
             </div>
@@ -1242,25 +1246,26 @@
 <div id="vote-toast" class="vote-toast"></div>
 
 <footer>
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; text-align: left; max-width: 1200px; margin: 0 auto; gap: 20px; padding-bottom: 20px;">
-        <div>
+    <div class="fea-pinned-footer-inner">
+        <div class="fea-footer-brand">
+            <span class="fea-footer-badge">ESTD. 2021</span>
             <div class="footer-logo"><span class="highlight">FEA</span> UTTARAKHAND</div>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">Sahastradhara Road, Dehradun, UK 248013</p>
+            <span class="fea-footer-sep">•</span>
+            <span class="fea-footer-addr">📍 Sahastradhara Road, Dehradun, UK 248013</span>
         </div>
-        <div>
-            <h4 style="color: #fff; margin-bottom: 10px; font-size: 1rem;">Contact</h4>
-            <p style="color: var(--text-muted); font-size: 0.85rem;">
-                📧 <a href="mailto:fea.uttarakhand@gmail.com" style="color: var(--text-muted); text-decoration: none;">fea.uttarakhand@gmail.com</a>
-            </p>
+        <div class="fea-footer-links">
+            <a href="verify.html">Verify ID</a>
+            <a href="charter.html">Charter</a>
+            <a href="notices.html">Notices</a>
+            <a href="mailto:fea.uttarakhand@gmail.com" class="fea-footer-mail">✉ fea.uttarakhand@gmail.com</a>
         </div>
+        <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
-    <div class="divider" style="width: 100%; opacity: 0.2; margin-bottom: 20px;"></div>
-    <p>© 2021-2026 Film Editor's Association. All Rights Reserved.</p>
 </footer>
 
-<script src="components.js?v=56"></script>
-<script src="script.js?v=82"></script>
-<script src="notices.js?v=20"></script>
+<script src="components.js?v=66"></script>
+<script src="script.js?v=93"></script>
+<script src="notices.js?v=23"></script>
 
 
 <!-- Isolated Official Letterhead Print / Save as PDF Sheet (Single Notice Only) -->
@@ -1324,5 +1329,6 @@
   document.addEventListener("DOMContentLoaded", movePrintSheetToBodyRoot);
 })();
 </script>
+<script src="fea-assistant.js?v=6"></script>
 </body>
 </html>
