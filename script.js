@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: "4 years",
             bio: "With 4 years of organizational management, Karanveer serves as Secretary of the Core Committee at FEA Uttarakhand, overseeing official correspondence, meeting records, and secretariat coordination across all wings."
         },
-        "Sarvesh Kushwaha": { contributions: ["Exponential Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.", "Up to 70 TB Resource Library: Contributed his complete personal archive (up to 70 TB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."],
+        "Sarvesh Kushwaha": { contributions: ["Exponential Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.", "170 GB Resource Library: Contributed his complete personal archive (170 GB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."],
             role: "Executive Director & Vice Chairperson (Executive Council)",
             skills: ["Film Editing", "VFX Supervision", "Board Strategy", "Supervising Leader"],
             awards: "🏆 Best Video Editor 2025, 🏆 Master of VFX 2025, 🏆 Best Video Editor 2024, 🏆 Community Builder 2026, 🏆 Supervising Leader 2026",
