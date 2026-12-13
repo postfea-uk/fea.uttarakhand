@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=107">
+    <link rel="stylesheet" href="style.css?v=109">
     <style>
         /* =========================================================
            WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
@@ -696,7 +696,10 @@
                     </div>
 
                     <form id="admin-add-cert-form" class="admin-mini-card" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
-                        <h4>+ Add New Certificate / Accreditation</h4>
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                            <h4 id="cert-form-heading" style="margin: 0;">+ Add New Certificate / Accreditation</h4>
+                            <button type="button" id="cert-cancel-edit-btn" class="admin-shift-btn" style="display: none;">✕ Cancel Edit</button>
+                        </div>
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
                             <div>
                                 <label class="admin-field-label">Directorate Wing *</label>
@@ -763,12 +766,16 @@
                         </div>
 
                         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-                            <button type="submit" class="glass-btn" style="min-width: auto;">✦ Publish Certificate Live</button>
+                            <button type="submit" id="cert-form-submit-btn" class="glass-btn" style="min-width: auto;">✦ Publish Certificate Live</button>
                             <span id="cert-admin-status" style="font-size: 0.8rem; color: #92400e; font-weight: 700;"></span>
                         </div>
                     </form>
 
-                    <div id="admin-custom-certs-list" class="admin-log-list" style="margin-top: 12px;"></div>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px;">
+                        <span id="cert-scope-summary" style="font-size: 0.74rem; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: 0.8px;">Editable Certificates</span>
+                        <input type="text" id="cert-admin-search" class="glass-input" placeholder="Filter certificates by title, ref no., or lead..." style="max-width: 300px; padding: 8px 12px; font-size: 0.78rem;">
+                    </div>
+                    <div id="admin-custom-certs-list" class="admin-log-list" style="margin-top: 8px;"></div>
                 </div>
 
                 <!-- 3. NOTICE ACTIVITY & AUDIT LOG -->
@@ -898,8 +905,8 @@
         <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
 </footer>
-<script src="components.js?v=68"></script>
-<script src="script.js?v=95"></script>
+<script src="components.js?v=70"></script>
+<script src="script.js?v=97"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
@@ -1242,15 +1249,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     
     // =========================================================
-    // CERTIFICATES MANAGER IN ADMIN PORTAL (MAX DATE = TODAY)
+    // CERTIFICATES MANAGER IN ADMIN PORTAL (ADD + EDIT + WING ACL)
     // =========================================================
     const LOCAL_CUSTOM_CERTS_KEY = "fea_2026_custom_certs_v1";
     const certForm = document.getElementById("admin-add-cert-form");
+    const certFormHeading = document.getElementById("cert-form-heading");
+    const certFormSubmitBtn = document.getElementById("cert-form-submit-btn");
+    const certCancelEditBtn = document.getElementById("cert-cancel-edit-btn");
     const certDateInput = document.getElementById("cert-admin-date");
     const certWingSelect = document.getElementById("cert-admin-wing");
     const certRefInput = document.getElementById("cert-admin-ref");
+    const certSearchInput = document.getElementById("cert-admin-search");
+    const certScopeSummaryEl = document.getElementById("cert-scope-summary");
     const certStatusEl = document.getElementById("cert-admin-status");
     const customCertsListEl = document.getElementById("admin-custom-certs-list");
+
+    const WING_TO_CERT_KEY = {
+        "Editorial Directorate": "editorial",
+        "Graphic Designer": "creative",
+        "Audio & Sound Directorate": "audio",
+        "VFX, CGI & Motion Directorate": "vfx",
+        "Editing Craft & Finishing Directorate": "editing-craft",
+        "Graphic Craft & Visual Identity Directorate": "graphic-craft"
+    };
 
     const nowInit = new Date();
     const todayIso = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, "0")}-${String(nowInit.getDate()).padStart(2, "0")}`;
@@ -1259,8 +1280,12 @@ document.addEventListener("DOMContentLoaded", () => {
         certDateInput.value = todayIso;
     }
 
+    let editingCertRecord = null;
+    let syncedCustomCerts = [];
+    let certsSubscribed = false;
+
     function autoSuggestCertRef() {
-        if (!certWingSelect || !certRefInput) return;
+        if (!certWingSelect || !certRefInput || editingCertRecord) return;
         const opt = certWingSelect.options[certWingSelect.selectedIndex];
         const code = opt?.getAttribute("data-code") || "CC";
         const rand = Math.floor(2000 + Math.random() * 7999);
@@ -1270,25 +1295,131 @@ document.addEventListener("DOMContentLoaded", () => {
     autoSuggestCertRef();
     certWingSelect?.addEventListener("change", autoSuggestCertRef);
 
-    let syncedCustomCerts = [];
-    let certsSubscribed = false;
+    // Exact rule:
+    // - Executive Council ("Board of Directors"): all certificates
+    // - Core Committee ("Core Committee"): all EXCEPT Executive Council ("Board of Directors")
+    // - Wing IDs: ONLY their own wing
+    function canEditOrManageCertificate(cert, session) {
+        if (!session || !session.wing || !cert) return false;
+        const adminWing = session.wing;
+        const certOwnerWing = String(cert.createdByWing || "").trim();
+        const isCouncilCert = certOwnerWing === "Board of Directors" || cert.isExecutiveCouncil === true;
+
+        if (adminWing === "Board of Directors") {
+            return true;
+        }
+        if (adminWing === "Core Committee") {
+            return !isCouncilCert;
+        }
+        const allowedCertKey = WING_TO_CERT_KEY[adminWing];
+        const matchesOwnWing = (allowedCertKey && cert.wing === allowedCertKey) || (certOwnerWing === adminWing);
+        return Boolean(matchesOwnWing) && !isCouncilCert;
+    }
+
+    function resetCertFormToCreate() {
+        editingCertRecord = null;
+        certForm?.reset();
+        if (certFormHeading) certFormHeading.innerText = "+ Add New Certificate / Accreditation";
+        if (certFormSubmitBtn) certFormSubmitBtn.innerText = "✦ Publish Certificate Live";
+        if (certCancelEditBtn) certCancelEditBtn.style.display = "none";
+        if (certDateInput) {
+            certDateInput.max = todayIso;
+            certDateInput.value = todayIso;
+        }
+        const recInput = document.getElementById("cert-admin-recipient");
+        if (recInput) recInput.value = "Film Editor's Association (FEA), Uttarakhand";
+        const priInput = document.getElementById("cert-admin-priority");
+        if (priInput) priInput.value = "2";
+        autoSuggestCertRef();
+    }
+
+    certCancelEditBtn?.addEventListener("click", () => {
+        resetCertFormToCreate();
+        if (certStatusEl) certStatusEl.innerText = "Edit cancelled.";
+    });
+
+    function startEditingCertificate(cert) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!canEditOrManageCertificate(cert, session)) {
+            showToast("You are not authorized to edit this certificate");
+            return;
+        }
+        editingCertRecord = cert;
+        if (certFormHeading) certFormHeading.innerText = `✎ Edit Certificate (${cert.refNo})`;
+        if (certFormSubmitBtn) certFormSubmitBtn.innerText = "Save Certificate Changes";
+        if (certCancelEditBtn) certCancelEditBtn.style.display = "inline-block";
+
+        if (certWingSelect && cert.wing) {
+            certWingSelect.value = cert.wing;
+        }
+        const divInp = document.getElementById("cert-admin-division");
+        if (divInp) divInp.value = cert.division || "";
+        const priInp = document.getElementById("cert-admin-priority");
+        if (priInp) priInp.value = String(cert.priority || 2);
+        const titleInp = document.getElementById("cert-admin-title");
+        if (titleInp) titleInp.value = cert.title || "";
+        if (certDateInput) {
+            certDateInput.max = todayIso;
+            certDateInput.value = cert.ts ? toISOInputDate(cert.ts) : todayIso;
+        }
+        if (certRefInput) certRefInput.value = cert.refNo || "";
+        const leadInp = document.getElementById("cert-admin-lead");
+        if (leadInp) leadInp.value = cert.lead || "";
+        const recInp = document.getElementById("cert-admin-recipient");
+        if (recInp) recInp.value = cert.conferredTo || "Film Editor's Association (FEA), Uttarakhand";
+        const whyInp = document.getElementById("cert-admin-why");
+        if (whyInp) whyInp.value = cert.why || "";
+        const purpInp = document.getElementById("cert-admin-purpose");
+        if (purpInp) purpInp.value = cert.purpose || "";
+
+        if (certStatusEl) certStatusEl.innerText = `Editing ${cert.refNo} — update fields and click Save Certificate Changes.`;
+        certForm?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
 
     function renderCustomCertsAdminList() {
         if (!customCertsListEl) return;
-        if (!syncedCustomCerts.length) {
-            customCertsListEl.innerHTML = `<div class="admin-log-item"><span>No custom certificates added yet. Use the form above to issue new certificates.</span><span class="admin-log-meta">750 Base Active</span></div>`;
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        const q = (certSearchInput?.value || "").trim().toLowerCase();
+
+        const editableList = syncedCustomCerts.filter(c => {
+            if (!canEditOrManageCertificate(c, session)) return false;
+            if (!q) return true;
+            return `${c.refNo || ""} ${c.title || ""} ${c.wingName || ""} ${c.division || ""} ${c.lead || ""}`.toLowerCase().includes(q);
+        });
+
+        if (certScopeSummaryEl) {
+            if (session?.wing === "Board of Directors") {
+                certScopeSummaryEl.innerText = `Executive Council Access • All Certificates (${editableList.length} shown)`;
+            } else if (session?.wing === "Core Committee") {
+                certScopeSummaryEl.innerText = `Core Committee Access • All Except Executive Council (${editableList.length} shown)`;
+            } else {
+                certScopeSummaryEl.innerText = `${getWingDisplayName(session?.wing || "Wing")} Only • Own Wing Certificates (${editableList.length} shown)`;
+            }
+        }
+
+        if (!editableList.length) {
+            customCertsListEl.innerHTML = `<div class="admin-log-item"><span>No editable certificates in your wing scope yet. Create a certificate above to edit or manage it here.</span><span class="admin-log-meta">Wing Scoped</span></div>`;
             return;
         }
-        customCertsListEl.innerHTML = syncedCustomCerts.map(c => `
+
+        customCertsListEl.innerHTML = editableList.map(c => {
+            const itemKey = c.key || c.refNo;
+            return `
             <div class="admin-log-item">
                 <div>
                     <strong>${c.refNo}</strong> — ${c.title}<br>
                     <span class="admin-log-meta">${c.wingName} • ${c.division} • ${c.dateStr} • Lead: ${c.lead}</span>
                 </div>
-                <button type="button" class="notice-delete-btn admin-del-cert-btn" data-key="${c.key || c.refNo}">Delete</button>
+                <div class="notice-admin-btns">
+                    <button type="button" class="notice-edit-btn admin-edit-cert-btn" data-key="${itemKey}">Edit</button>
+                    <button type="button" class="notice-delete-btn admin-del-cert-btn" data-key="${itemKey}">Delete</button>
+                </div>
             </div>
-        `).join("");
+        `;
+        }).join("");
     }
+
+    certSearchInput?.addEventListener("input", renderCustomCertsAdminList);
 
     async function subscribeCustomCertsFeed() {
         try {
@@ -1312,15 +1443,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     customCertsListEl?.addEventListener("click", async (e) => {
-        const btn = e.target.closest(".admin-del-cert-btn");
-        if (!btn) return;
-        const key = btn.getAttribute("data-key");
-        if (!key || !confirm("Delete this certificate?")) return;
+        const editBtn = e.target.closest(".admin-edit-cert-btn");
+        if (editBtn) {
+            const key = editBtn.getAttribute("data-key");
+            const target = syncedCustomCerts.find(c => (c.key || c.refNo) === key);
+            if (target) startEditingCertificate(target);
+            return;
+        }
+
+        const delBtn = e.target.closest(".admin-del-cert-btn");
+        if (!delBtn) return;
+        const key = delBtn.getAttribute("data-key");
+        const target = syncedCustomCerts.find(c => (c.key || c.refNo) === key);
         const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!target || !canEditOrManageCertificate(target, session)) {
+            showToast("Permission denied for this certificate");
+            return;
+        }
+        if (!confirm(`Delete certificate "${target.title}"?`)) return;
+
         try {
             await initFirebaseSDK();
-            await fbMods.remove(fbMods.ref(fbDbInstance, `fea_2026_certifications/${key}`));
-            appendAuditLog(`Deleted certificate (${key})`, getWingDisplayName(session?.wing || "Admin"));
+            await fbMods.remove(fbMods.ref(fbDbInstance, `fea_2026_certifications/${target.key || key}`));
+            if (editingCertRecord && (editingCertRecord.key || editingCertRecord.refNo) === key) {
+                resetCertFormToCreate();
+            }
+            appendAuditLog(`Deleted certificate (${target.refNo})`, getWingDisplayName(session?.wing || "Admin"));
             showToast("Certificate deleted");
         } catch (err) {
             syncedCustomCerts = syncedCustomCerts.filter(c => (c.key || c.refNo) !== key);
@@ -1334,6 +1482,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
         if (!session || !session.wing) {
             showToast("Please login first");
+            return;
+        }
+
+        if (editingCertRecord && !canEditOrManageCertificate(editingCertRecord, session)) {
+            showToast("Permission denied: You cannot edit this certificate");
             return;
         }
 
@@ -1363,7 +1516,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const why = document.getElementById("cert-admin-why").value.trim();
         const purpose = document.getElementById("cert-admin-purpose").value.trim();
         const rawRef = (certRefInput?.value || "").trim().toUpperCase();
-        const refNo = rawRef || `UK-${wingCode}-${Math.floor(2000 + Math.random() * 7999)}-${String(yy).slice(-2)}`;
+        const refNo = rawRef || (editingCertRecord?.refNo) || `UK-${wingCode}-${Math.floor(2000 + Math.random() * 7999)}-${String(yy).slice(-2)}`;
         const dateStr = `${String(dd).padStart(2, "0")} ${MONTHS_SHORT[mm - 1]} ${yy}`;
 
         const certObj = {
@@ -1380,21 +1533,38 @@ document.addEventListener("DOMContentLoaded", () => {
             priority,
             why,
             purpose,
-            createdByWing: session.wing,
-            createdAt: Date.now()
+            createdByWing: editingCertRecord ? editingCertRecord.createdByWing : session.wing,
+            isExecutiveCouncil: editingCertRecord ? Boolean(editingCertRecord.isExecutiveCouncil) : (session.wing === "Board of Directors"),
+            updatedByWing: session.wing,
+            updatedAt: Date.now()
         };
 
+        if (editingCertRecord) {
+            const targetKey = editingCertRecord.key || editingCertRecord.refNo;
+            try {
+                await initFirebaseSDK();
+                await fbMods.update(fbMods.ref(fbDbInstance, `fea_2026_certifications/${targetKey}`), certObj);
+                const msg = `Updated certificate "${title}" (${refNo}).`;
+                resetCertFormToCreate();
+                if (certStatusEl) certStatusEl.innerText = "✓ " + msg;
+                appendAuditLog(msg, getWingDisplayName(session.wing));
+                showToast(msg);
+            } catch (err) {
+                syncedCustomCerts = syncedCustomCerts.map(c => (c.key || c.refNo) === targetKey ? { ...certObj, key: targetKey } : c);
+                localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+                renderCustomCertsAdminList();
+                resetCertFormToCreate();
+                if (certStatusEl) certStatusEl.innerText = "Updated locally: " + refNo;
+            }
+            return;
+        }
+
+        certObj.createdAt = Date.now();
         try {
             await initFirebaseSDK();
             await fbMods.push(fbMods.ref(fbDbInstance, "fea_2026_certifications"), certObj);
-            certForm.reset();
-            if (certDateInput) {
-                certDateInput.max = todayIso;
-                certDateInput.value = todayIso;
-            }
-            document.getElementById("cert-admin-recipient").value = "Film Editor's Association (FEA), Uttarakhand";
-            autoSuggestCertRef();
             const msg = `Published certificate "${title}" (${refNo}) dated ${dateStr}.`;
+            resetCertFormToCreate();
             if (certStatusEl) certStatusEl.innerText = "✓ " + msg;
             appendAuditLog(msg, getWingDisplayName(session.wing));
             showToast(msg);
@@ -1402,6 +1572,7 @@ document.addEventListener("DOMContentLoaded", () => {
             syncedCustomCerts.unshift(certObj);
             localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
             renderCustomCertsAdminList();
+            resetCertFormToCreate();
             if (certStatusEl) certStatusEl.innerText = "Saved locally: " + refNo;
         }
     });

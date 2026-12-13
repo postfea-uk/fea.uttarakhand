@@ -226,7 +226,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 ts,
                 priority,
                 why: wing.reasons,
-                purpose: wing.purpose
+                purpose: wing.purpose,
+                createdByWing: "Core Committee"
             });
             serialCounter++;
         }
@@ -266,8 +267,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentPage = 1;
     const PAGE_SIZE = 25;
 
+
+    function enforceSarveshOnlyNetworkUnification(rec) {
+        if (!rec) return rec;
+        const text = `${rec.title || ""} ${rec.division || ""} ${rec.why || ""} ${rec.purpose || ""}`;
+        if (/network unification|15,000\+|community & network expansion/i.test(text)) {
+            return { ...rec, lead: "Sarvesh Kushwaha" };
+        }
+        return rec;
+    }
+
     function getCombinedRecords() {
-        return [...customRecords, ...baseRecords].filter(r => Number(r.ts || 0) <= TODAY_END_TS);
+        return [...customRecords, ...baseRecords].filter(r => Number(r.ts || 0) <= TODAY_END_TS).map(enforceSarveshOnlyNetworkUnification);
     }
 
     function updateWingPillCounts(all) {
@@ -379,12 +390,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Automatically feature the latest certificate in the top ribbon banner
-        const latestRec = [...all].sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+        const latestRecRaw = [...all].sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+        const latestRec = enforceSarveshOnlyNetworkUnification(latestRecRaw);
         if (latestRec) {
             const tagEl = document.querySelector("#apex-15k-banner .apex-ribbon-tag");
             const h2El = document.querySelector("#apex-15k-banner h2");
             const pEl = document.querySelector("#apex-15k-banner p");
-            const isNetUnif = /network unification/i.test(latestRec.title || "") || /network unification/i.test(latestRec.division || "");
+            const isNetUnif = /network unification|15,000\+|community & network expansion/i.test(`${latestRec.title || ""} ${latestRec.division || ""} ${latestRec.why || ""}`);
             const leadAuthor = isNetUnif ? "Sarvesh Kushwaha" : latestRec.lead;
             if (tagEl) tagEl.textContent = `${PRIORITY_LABELS[latestRec.priority] || "LATEST CREDENTIAL"} • ${latestRec.dateStr}`;
             if (h2El) h2El.textContent = latestRec.title;

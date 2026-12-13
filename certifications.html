@@ -9,7 +9,7 @@
     <meta property="og:description" content="750 Official Accreditations & Institutional Certifications conferred upon FEA Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=107">
+    <link rel="stylesheet" href="style.css?v=109">
     <style>
         /* =========================================================
            DEEP FOREST GREEN & JADE-GOLD ARCHIVE VAULT THEME
@@ -941,9 +941,9 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=68"></script>
-<script src="script.js?v=95"></script>
-<script src="certifications.js?v=29"></script>
+<script src="components.js?v=70"></script>
+<script src="script.js?v=97"></script>
+<script src="certifications.js?v=31"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const apexBanner = document.getElementById("apex-15k-banner");
@@ -987,16 +987,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const dynContainer = document.getElementById("certs-dynamic-container");
     if (dynContainer) {
         const cleanCardLeads = () => {
-            dynContainer.querySelectorAll(".reg-led").forEach(el => {
-                const raw = el.textContent || "";
+            dynContainer.querySelectorAll(".reg-card").forEach(card => {
+                const ledEl = card.querySelector(".reg-led");
+                if (!ledEl) return;
+                const cardText = card.textContent || "";
+                const raw = ledEl.textContent || "";
+                if (/network unification|15,000\+|community & network expansion/i.test(cardText)) {
+                    const next = "Spearheaded by Sarvesh Kushwaha";
+                    if (raw !== next) ledEl.textContent = next;
+                    return;
+                }
                 const m = raw.match(/^(Spearheaded\s+by\s*:?\s*)(.+)$/i);
                 if (m) {
                     const cleanedName = stripSinglePersonDesignation(m[2]);
                     const next = m[1] + cleanedName;
-                    if (next !== raw) el.textContent = next;
+                    if (next !== raw) ledEl.textContent = next;
                 } else {
                     const next = stripSinglePersonDesignation(raw);
-                    if (next !== raw) el.textContent = next;
+                    if (next !== raw) ledEl.textContent = next;
                 }
             });
         };
