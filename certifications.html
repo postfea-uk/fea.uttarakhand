@@ -9,7 +9,7 @@
     <meta property="og:description" content="750 Official Accreditations & Institutional Certifications conferred upon FEA Uttarakhand.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=105">
+    <link rel="stylesheet" href="style.css?v=107">
     <style>
         /* =========================================================
            DEEP FOREST GREEN & JADE-GOLD ARCHIVE VAULT THEME
@@ -941,46 +941,16 @@
 <div id="site-modals"></div>
 <div id="site-footer"></div>
 
-<script src="components.js?v=66"></script>
-<script src="script.js?v=93"></script>
-<script src="certifications.js?v=27"></script>
+<script src="components.js?v=68"></script>
+<script src="script.js?v=95"></script>
+<script src="certifications.js?v=29"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const apexBanner = document.getElementById("apex-15k-banner");
     const certModal = document.getElementById("cert-detail-modal");
     const closeCertModal = document.getElementById("close-cert-detail-modal");
 
-    function openUnificationCitation() {
-        if (!certModal) return;
 
-        const setText = (id, val) => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = val;
-        };
-
-        setText("cert-modal-id", "Ref. No.: FEA-UK/APEX-15K-2026");
-        setText("cert-modal-year", "Date Conferred: 05 DEC 2026");
-        setText("cert-modal-division", "15,000+ Community & Network Expansion");
-        setText("cert-modal-subject", "SUBJECT: 15,000+ POST-PRODUCTION ARTIST NETWORK UNIFICATION HONOR");
-        setText(
-            "cert-modal-intro",
-            "This official citation certifies that Film Editor's Association (FEA), Uttarakhand has been formally conferred with this apex recognition for uniting Uttarakhand's post-production and creative community."
-        );
-        setText("cert-modal-ledby", "Sarvesh Kushwaha");
-        setText(
-            "cert-modal-why",
-            "Scaling FEA Uttarakhand from 600 (2024) to 6,000 (Jan 2025), 10,000 (Dec 2025), and 15,000+ active artists (Sep 2026)."
-        );
-        setText(
-            "cert-modal-purpose",
-            "Building a unified state-wide creative ecosystem alongside a 70 TB shared production resource library and verified member registry."
-        );
-        setText("cert-modal-level", "P1 • Apex Institutional Milestone (05 DEC 2026)");
-
-        certModal.style.display = "flex";
-        certModal.classList.add("active");
-        document.body.style.overflow = "hidden";
-    }
 
     function closeCitationModal() {
         if (!certModal) return;
@@ -1034,13 +1004,7 @@ document.addEventListener("DOMContentLoaded", () => {
         new MutationObserver(cleanCardLeads).observe(dynContainer, { childList: true, subtree: true });
     }
 
-    if (apexBanner) {
-        apexBanner.addEventListener("click", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            openUnificationCitation();
-        });
-    }
+    
 
     if (closeCertModal) {
         closeCertModal.addEventListener("click", closeCitationModal);
@@ -1055,6 +1019,5 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
 <script src="pwa.js?v=1"></script>
-<script src="fea-assistant.js?v=6"></script>
 </body>
 </html>

@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
             count: 150,
             leads: ["Narendra Negi", "Ronish", "Sarvesh Kushwaha", "Karanveer Rawat", "Sumit", "Hemchand Pandey", "Priya Rawat", "Rohit Chauhan", "Vivek Singh", "Neha Karki"],
             divisions: [
-                "15,000+ Artist Network Unification",
+                "13-District Uttarakhand Guild Charter",
                 "13-District Uttarakhand Guild Charter",
                 "Freelance Contract & Credit Protection",
                 "Annual Registry & ID Verification Audit",
@@ -29,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
             titles: [
                 "State Post-Production Guild Governance Accreditation",
-                "13-District Creator Unification & Charter Seal",
                 "Standardized Freelance Milestone & Credit Protection Honor",
                 "Annual Secretariat Registry Integrity Certification",
                 "Uttarakhand Regional Cinema Industry Representation Award"
@@ -262,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeWing = "all";
     let activeDivision = "all";
     let activePriority = "all";
-    let sortOrder = "priority";
+    let sortOrder = "newest";
     let query = "";
     let currentPage = 1;
     const PAGE_SIZE = 25;
@@ -378,6 +377,28 @@ document.addEventListener("DOMContentLoaded", () => {
             card.addEventListener("click", () => openCertModal(rec));
             container.appendChild(card);
         });
+
+        // Automatically feature the latest certificate in the top ribbon banner
+        const latestRec = [...all].sort((a, b) => (b.ts || 0) - (a.ts || 0))[0];
+        if (latestRec) {
+            const tagEl = document.querySelector("#apex-15k-banner .apex-ribbon-tag");
+            const h2El = document.querySelector("#apex-15k-banner h2");
+            const pEl = document.querySelector("#apex-15k-banner p");
+            const isNetUnif = /network unification/i.test(latestRec.title || "") || /network unification/i.test(latestRec.division || "");
+            const leadAuthor = isNetUnif ? "Sarvesh Kushwaha" : latestRec.lead;
+            if (tagEl) tagEl.textContent = `${PRIORITY_LABELS[latestRec.priority] || "LATEST CREDENTIAL"} • ${latestRec.dateStr}`;
+            if (h2El) h2El.textContent = latestRec.title;
+            if (pEl) pEl.innerHTML = `Spearheaded by <strong>${leadAuthor}</strong> • ${latestRec.wingName} — ${latestRec.why}`;
+
+            const apexEl = document.getElementById("apex-15k-banner");
+            if (apexEl) {
+                apexEl.onclick = (ev) => {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    openCertModal({ ...latestRec, lead: leadAuthor });
+                };
+            }
+        }
     }
 
     wingBtns.forEach(btn => {
