@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=114">
+    <link rel="stylesheet" href="style.css?v=116">
     <style>
         /* =========================================================
            WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
@@ -111,7 +111,7 @@
         }
 
         /* =========================================================
-           WHITE TOP SECRETARIAT COMMAND RIBBON
+           WHITE TOP FEA Office COMMAND RIBBON
            ========================================================= */
         .apex-ribbon-wrap {
             max-width: 1520px;
@@ -527,12 +527,12 @@
     </div>
 </div>
 
-<!-- White Top Secretariat Command Ribbon -->
+<!-- White Top FEA Office Command Ribbon -->
 <div class="apex-ribbon-wrap">
     <div class="apex-ribbon">
         <div>
             <span class="apex-ribbon-tag">Role-Based Wing Access • 7 Wings + 1 Council (Executive Council, Core Committee & 6 Directorates)</span>
-            <h2>Secretariat Governance, Ballot Audit & Registry Controls</h2>
+            <h2>Governance, Ballot Audit & Registry Controls</h2>
             <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, vx, ec, or gc) to unlock controls.</p>
         </div>
         <div class="ribbon-controls-row" id="admin-top-session-bar" style="display: none;">
@@ -549,7 +549,7 @@
 <div class="vault-workspace">
     <!-- Left Sticky White Command Vault -->
     <aside class="vault-sidebar">
-        <div class="vault-side-title">Secretariat Command Vault</div>
+        <div class="vault-side-title">Admin Command Vault</div>
 
         <div class="vault-nav-pills">
             <a href="notices.html" class="vault-nav-link">📋 Official Notice Board ↗</a>
@@ -661,7 +661,12 @@
                             <input type="number" id="sched-shift-days-input" class="glass-input" value="2" min="1" max="365" style="max-width: 110px;">
                             <button type="button" id="btn-shift-backward" class="admin-shift-btn">← Shift Earlier</button>
                             <button type="button" id="btn-shift-forward" class="admin-shift-btn">Shift Later →</button>
-                            <button type="button" id="btn-pin-toggle" class="admin-shift-btn">📌 Pin / Unpin Top</button>
+                            <button type="button" id="btn-pin-toggle" class="admin-shift-btn">📌 Pin / Unpin List</button>
+                        </div>
+                        <div class="admin-shift-row" style="padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+                            <button type="button" id="btn-pin-top-ribbon-card" class="admin-shift-btn" style="background: #dbeafe; border-color: #38bdf8; color: #0369a1;">📌 Pin Selected to Top Card (Notices)</button>
+                            <button type="button" id="btn-unpin-top-ribbon-card" class="admin-shift-btn">↺ Auto Latest Top Card</button>
+                            <span id="top-ribbon-pin-indicator" style="font-size: 0.74rem; font-weight: 700; color: #0369a1;">Top Card Mode: Auto Latest</span>
                         </div>
                         <div class="admin-shift-row" style="padding-top: 10px; border-top: 1px dashed #cbd5e1;">
                             <select id="bulk-shift-wing-select" class="glass-input" style="max-width: 240px;">
@@ -905,8 +910,8 @@
         <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
 </footer>
-<script src="components.js?v=75"></script>
-<script src="script.js?v=102"></script>
+<script src="components.js?v=77"></script>
+<script src="script.js?v=104"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
@@ -1196,6 +1201,67 @@ document.addEventListener("DOMContentLoaded", () => {
         const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
         commitBulkNoticeShift(days);
     });
+
+    const TOP_RIBBON_PIN_KEY = "fea_2026_top_ribbon_pinned_notice_v1";
+    const topRibbonIndicatorEl = document.getElementById("top-ribbon-pin-indicator");
+
+    function refreshTopRibbonPinIndicator(pinnedId) {
+        const activeId = pinnedId !== undefined ? pinnedId : (localStorage.getItem(TOP_RIBBON_PIN_KEY) || "");
+        if (!topRibbonIndicatorEl) return;
+        if (!activeId) {
+            topRibbonIndicatorEl.innerText = "Top Card Mode: Auto Latest Notice";
+            return;
+        }
+        const found = syncedNoticesCache.find(n => n.key === activeId || n.id === activeId);
+        topRibbonIndicatorEl.innerText = found
+            ? `Top Card Pinned: "${found.title}"`
+            : `Top Card Pinned ID: ${activeId}`;
+    }
+
+    async function setTopRibbonPinnedNotice(noticeObjOrNull) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const pinnedId = noticeObjOrNull ? String(noticeObjOrNull.key || noticeObjOrNull.id || "") : "";
+        localStorage.setItem(TOP_RIBBON_PIN_KEY, pinnedId);
+        refreshTopRibbonPinIndicator(pinnedId);
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.set(fbMods.ref(fbDbInstance, "fea_2026_top_ribbon_pin"), {
+                noticeId: pinnedId,
+                title: noticeObjOrNull ? (noticeObjOrNull.title || "") : "",
+                updatedBy: getWingDisplayName(session.wing),
+                updatedAt: Date.now()
+            });
+        } catch (err) {
+            console.warn("Top ribbon pin Firebase sync fallback:", err);
+        }
+
+        const msg = pinnedId
+            ? `Pinned "${noticeObjOrNull?.title || pinnedId}" to the Top Notice Card.`
+            : "Top Notice Card reset to Auto Latest Notice.";
+        if (schedStatusEl) schedStatusEl.innerText = "✓ " + msg;
+        appendAuditLog(msg, getWingDisplayName(session.wing));
+        showToast(msg);
+    }
+
+    document.getElementById("btn-pin-top-ribbon-card")?.addEventListener("click", () => {
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        if (!notice) {
+            if (schedStatusEl) schedStatusEl.innerText = "Please select a notice first.";
+            return;
+        }
+        setTopRibbonPinnedNotice(notice);
+    });
+
+    document.getElementById("btn-unpin-top-ribbon-card")?.addEventListener("click", () => {
+        setTopRibbonPinnedNotice(null);
+    });
+
+    refreshTopRibbonPinIndicator();
 
     document.getElementById("btn-pin-toggle")?.addEventListener("click", () => {
         const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
