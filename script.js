@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Core Committee (FEA-CC)
         { id: "FEA-CC2951", name: "Narendra Negi", role: "President", directorate: "Core Committee", exp: "7+ Years" },
         { id: "FEA-CC6234", name: "Ronish", role: "Vice President", directorate: "Core Committee", exp: "5 Years" },
-        { id: "FEA-CC9233", name: "Sarvesh Kushwaha", role: "Executive Director", directorate: "Executive Council / Editorial", exp: "5+ Years" },
         { id: "FEA-CC5418", name: "Karanveer Rawat", role: "Secretary", directorate: "Core Committee", exp: "4 Years" },
         { id: "FEA-CC9385", name: "Hemchand Pandey", role: "Joint Secretary", directorate: "Core Committee", exp: "5 Years" },
         { id: "FEA-CC2681", name: "Sumit", role: "General Secretary", directorate: "Core Committee", exp: "5 Years" },
