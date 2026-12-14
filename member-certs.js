@@ -1817,11 +1817,21 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   }
 
 
+  const DEFAULT_LIVE_PORTAL_BASE = "https://fea-uttarakhand.github.io";
+
   function getCertificateVerifyUrl(certId) {
     const cleanId = encodeURIComponent(String(certId || "").trim());
     try {
+      const customBase = (localStorage.getItem("fea_2026_public_site_base_v1") || "").trim().replace(/\/+$/, "");
+      if (customBase && /^https?:\/\//i.test(customBase)) {
+        return `${customBase}/verify.html?cert=${cleanId}`;
+      }
+    } catch (e) {}
+    try {
       const loc = window.location;
-      if (loc && (loc.protocol === "https:" || loc.protocol === "http:")) {
+      const host = (loc && loc.hostname) || "";
+      const isLocalOrFile = !loc || loc.protocol === "file:" || host === "127.0.0.1" || host === "localhost";
+      if (!isLocalOrFile && (loc.protocol === "https:" || loc.protocol === "http:")) {
         const origin = loc.origin || "";
         const parts = (loc.pathname || "/").split("/").filter(Boolean);
         if (parts.length > 0 && parts[parts.length - 1].includes(".")) parts.pop();
@@ -1829,7 +1839,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
         return `${origin}${rootSeg}/verify.html?cert=${cleanId}`;
       }
     } catch (e) {}
-    return `https://fea-uttarakhand.github.io/verify.html?cert=${cleanId}`;
+    return `${DEFAULT_LIVE_PORTAL_BASE}/verify.html?cert=${cleanId}`;
   }
 
   function copyCertificateUrl(certId) {
