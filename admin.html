@@ -611,6 +611,43 @@
         <section id="admin-dashboard-section" style="display: none;">
             <div class="admin-dashboard-grid">
 
+                <!-- CLICKABLE ADMIN QUICK-EDIT CARDS (EACH CARD EXPLAINS WHAT IT EDITS & OPENS WORKING EDITOR) -->
+                <div class="notice-card" style="border-left: 5px solid #0d3b4c; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Quick Edit Cards</span>
+                        <span class="notice-date">CLICK ANY CARD TO EDIT</span>
+                    </div>
+                    <h3>Select What You Want to Edit</h3>
+                    <p>Click any card below to directly open its live editor and save changes to Firebase.</p>
+
+                    <div class="admin-tools-grid" style="margin-top: 14px;">
+                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-assoc-cert-editor" style="cursor: pointer; border-left: 4px solid #059669; transition: transform 0.18s ease, box-shadow 0.18s ease;">
+                            <h4>🏅 1. Edit Association &amp; Wing Certificates</h4>
+                            <p><strong>What this edits:</strong> Edit any of the 750+ institutional/association certificates (including the <em>15,000+ Network Unification</em> certificate date, title, division, lead, recipient, reason, and impact).</p>
+                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #065f46;">Click to Open Certificate Editor ↓</div>
+                        </div>
+
+                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-ind-cert-editor" style="cursor: pointer; border-left: 4px solid #0d3b4c; transition: transform 0.18s ease, box-shadow 0.18s ease;">
+                            <h4>🪪 2. Edit Individual Contribution Certificates</h4>
+                            <p><strong>What this edits:</strong> Edit any member's individual contribution certificate (<code>FEA-CERT-2026/...</code>) — recipient name, highest post, contribution title, citation text, issue date, and senior signatories.</p>
+                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #0d3b4c;">Click to Open Individual Cert Editor ↓</div>
+                        </div>
+
+                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-notice-sched-editor" style="cursor: pointer; border-left: 4px solid #0284c7; transition: transform 0.18s ease, box-shadow 0.18s ease;">
+                            <h4>📋 3. Edit Notices &amp; Shift Dates</h4>
+                            <p><strong>What this edits:</strong> Change publish dates, shift circulars earlier/later, pin notices to the top ribbon, or edit full notice text on the Notice Board.</p>
+                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #0369a1;">Click to Open Notice Date Editor ↓</div>
+                        </div>
+
+                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-events-portal-card" style="cursor: pointer; border-left: 4px solid #d97706; transition: transform 0.18s ease, box-shadow 0.18s ease;">
+                            <h4>📅 4. Edit Live Events &amp; Schedules</h4>
+                            <p><strong>What this edits:</strong> Publish or update Ongoing, Upcoming, and Closed events, venues, timings, and highlights on the Events portal.</p>
+                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #92400e;">Click to Open Events Card ↓</div>
+                        </div>
+                    </div>
+                </div>
+
+
                 <!-- ID GENERATOR TAB CARD (SHOWN AFTER ADMIN LOGIN) -->
                 <div class="notice-card" id="admin-idgen-tab-card">
                     <div class="notice-meta">
@@ -625,7 +662,7 @@
                 </div>
 
                                 <!-- EVENTS PORTAL MANAGEMENT CARD -->
-                <div class="notice-card">
+                <div class="notice-card" id="admin-events-portal-card">
                     <div class="notice-meta">
                         <span class="notice-badge live">Live Events</span>
                         <span class="notice-date">FIREBASE SYNC</span>
@@ -638,7 +675,7 @@
                 </div>
 
                 <!-- 1. NOTICE BOARD & SCHEDULE / SHIFT CONTROLS -->
-                <div class="notice-card">
+                <div class="notice-card" id="admin-notice-sched-editor">
                     <div class="notice-meta">
                         <span class="notice-badge live">Active</span>
                         <span class="notice-date" id="admin-perm-tag">WING ACCESS</span>
@@ -689,7 +726,7 @@
 
                 
                 <!-- 2. CERTIFICATES & ACCREDITATIONS MANAGER -->
-                <div class="notice-card">
+                <div class="notice-card" id="admin-assoc-cert-editor">
                     <div class="notice-meta">
                         <span class="notice-badge live">Certifications</span>
                         <span class="notice-date">UP TO TODAY ONLY</span>
@@ -783,6 +820,134 @@
                     <div id="admin-custom-certs-list" class="admin-log-list" style="margin-top: 8px;"></div>
                 </div>
 
+
+                
+                
+                <!-- 2B. INDIVIDUAL CONTRIBUTION CERTIFICATES EDITOR (EDIT ANY FEA-CERT-2026/XXXXX DETAILS LIVE) -->
+                <div class="notice-card" id="admin-ind-cert-editor" style="border-left: 5px solid #0d3b4c;">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Individual Certificates</span>
+                        <span class="notice-date">EDIT ANY CERTIFICATE DETAILS</span>
+                    </div>
+                    <h3>Edit Any Individual Contribution Certificate</h3>
+                    <p>Search and select any individual certificate (<code>FEA-CERT-2026/...</code>) to edit its recipient name, highest post, contribution title, citation detail, issue date, or senior signatories live.</p>
+
+                    <div class="admin-mini-card" style="margin-top: 14px; display: flex; flex-direction: column; gap: 11px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Filter Individual Certificates</label>
+                                <input type="text" id="ind-cert-admin-search" class="glass-input" placeholder="Search member name or FEA-CERT-2026/...">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Select Individual Certificate to Edit *</label>
+                                <select id="ind-cert-admin-select" class="glass-input"></select>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Recipient Name *</label>
+                                <input type="text" id="ind-edit-name" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Highest Post / Designation *</label>
+                                <input type="text" id="ind-edit-post" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Issue Date (e.g. 12 DEC 2026) *</label>
+                                <input type="text" id="ind-edit-date" class="glass-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="admin-field-label">Contribution Title *</label>
+                            <input type="text" id="ind-edit-title" class="glass-input">
+                        </div>
+
+                        <div>
+                            <label class="admin-field-label">Contribution Citation Detail *</label>
+                            <textarea id="ind-edit-detail" class="glass-input" rows="2" style="resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Left Senior Signatory Name</label>
+                                <input type="text" id="ind-edit-sig1-name" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Left Signatory Post</label>
+                                <input type="text" id="ind-edit-sig1-role" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Right Senior Signatory Name</label>
+                                <input type="text" id="ind-edit-sig2-name" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Right Signatory Post</label>
+                                <input type="text" id="ind-edit-sig2-role" class="glass-input">
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                            <button type="button" id="btn-save-ind-cert-edit" class="glass-btn" style="min-width: auto;">✓ Save Individual Certificate Changes</button>
+                            <button type="button" id="btn-preview-ind-cert-dl" class="admin-shift-btn">⬇ Download Updated .JPG</button>
+                            <span id="ind-cert-edit-status" style="font-size: 0.8rem; color: #0d3b4c; font-weight: 700;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INDIVIDUAL MEMBER CERTIFICATE ISSUER -->
+                <div class="notice-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Individual Credentials</span>
+                        <span class="notice-date">MEMBER CERTIFICATES</span>
+                    </div>
+                    <h3>Issue Individual Member Certificate</h3>
+                    <p>All registered members automatically have a verifiable certificate (<code>FEA-CERT-[ID]-26</code>). Use this form to issue additional custom individual member certificates live via Firebase.</p>
+
+                    <form id="admin-issue-member-cert-form" class="admin-mini-card" style="margin-top: 14px; display: flex; flex-direction: column; gap: 11px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Recipient Full Name *</label>
+                                <input type="text" id="mcert-name" class="glass-input" placeholder="e.g. Aarav Uniyal" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Unified Member ID *</label>
+                                <input type="text" id="mcert-member-id" class="glass-input" placeholder="e.g. FEA-SD7425" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Certificate ID *</label>
+                                <input type="text" id="mcert-cert-id" class="glass-input" placeholder="e.g. FEA-CERT-SD7425-26" required>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Role(s) / Post(s) *</label>
+                                <input type="text" id="mcert-roles" class="glass-input" placeholder="e.g. Background Score (BGM) Composer" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Directorate(s) / Wing(s) *</label>
+                                <input type="text" id="mcert-dirs" class="glass-input" placeholder="e.g. Audio & Sound Directorate" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Experience *</label>
+                                <input type="text" id="mcert-exp" class="glass-input" value="4 Years" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="admin-field-label">Key Contributions (One Per Line) *</label>
+                            <textarea id="mcert-contribs" class="glass-input" rows="2" placeholder="Composed original theatrical background score..." required></textarea>
+                        </div>
+                        <div>
+                            <label class="admin-field-label">Core Skills (Comma Separated) *</label>
+                            <input type="text" id="mcert-skills" class="glass-input" placeholder="e.g. Orchestral Scoring, Logic Pro, Mastering" required>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                            <button type="submit" class="glass-btn" style="min-width: auto;">✦ Issue Member Certificate Live</button>
+                            <span id="mcert-admin-status" style="font-size: 0.8rem; color: #92400e; font-weight: 700;"></span>
+                        </div>
+                    </form>
+                </div>
 
                 <!-- 4. AUTHORITY TIERS & CONTROL MATRIX (NON-FLOWCHART STRUCTURED CARDS + TABLE) -->
                 <div class="notice-card">
@@ -1721,6 +1886,51 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+
+    document.getElementById("admin-issue-member-cert-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const name = document.getElementById("mcert-name").value.trim();
+        const memberId = document.getElementById("mcert-member-id").value.trim().toUpperCase();
+        const certId = document.getElementById("mcert-cert-id").value.trim().toUpperCase();
+        const roles = document.getElementById("mcert-roles").value.split(/[,•]+/).map(s => s.trim()).filter(Boolean);
+        const directorates = document.getElementById("mcert-dirs").value.split(/[,•]+/).map(s => s.trim()).filter(Boolean);
+        const exp = document.getElementById("mcert-exp").value.trim() || "3+ Years";
+        const contributions = document.getElementById("mcert-contribs").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const skills = document.getElementById("mcert-skills").value.split(",").map(s => s.trim()).filter(Boolean);
+        const statusEl = document.getElementById("mcert-admin-status");
+
+        const payload = {
+            name,
+            memberId,
+            certId,
+            roles,
+            directorates,
+            exp,
+            contributions,
+            skills,
+            issueDate: formatDisplayDate(Date.now()),
+            validity: "Verified Upto 31 DEC 2027",
+            issuedByWing: session.wing,
+            ts: Date.now()
+        };
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.set(fbMods.ref(fbDbInstance, `fea_2026_member_certs/${certId}`), payload);
+            e.target.reset();
+            if (statusEl) statusEl.innerText = `✓ Issued ${certId} for ${name}`;
+            appendAuditLog(`Issued individual member certificate ${certId} (${name})`, getWingDisplayName(session.wing));
+            showToast(`Issued ${certId}`);
+        } catch (err) {
+            if (statusEl) statusEl.innerText = "Error: " + err.message;
+        }
+    });
+
     togglePassBtn?.addEventListener("click", () => {
         const isHidden = passInput.type === "password";
         passInput.type = isHidden ? "text" : "password";
@@ -1786,7 +1996,239 @@ document.addEventListener("DOMContentLoaded", () => {
     })();
 });
 </script>
+<script src="certifications.js?v=42"></script>
+<script src="member-certs.js?v=15"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Clickable Quick-Edit Cards handler
+  document.querySelectorAll(".admin-click-edit-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const targetId = card.getAttribute("data-target");
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      targetEl.style.boxShadow = "0 0 0 3px #f59e0b, 0 18px 42px rgba(0,0,0,0.45)";
+      setTimeout(() => { targetEl.style.boxShadow = ""; }, 1800);
+    });
+  });
+
+  // 2. Wire All Catalog Certificates (750+ including Network Unification) into Admin Certificate Editor
+  const certListEl = document.getElementById("admin-custom-certs-list");
+  const certSearchInp = document.getElementById("cert-admin-search");
+  const certForm = document.getElementById("admin-add-cert-form");
+  const certFormHeading = document.getElementById("cert-form-heading");
+  const certFormSubmitBtn = document.getElementById("cert-form-submit-btn");
+  const certCancelBtn = document.getElementById("cert-cancel-edit-btn");
+  const certStatusEl = document.getElementById("cert-admin-status");
+
+  let activeCatalogEditRef = null;
+
+  function renderAllEditableCatalogCerts() {
+    if (!certListEl || !window.FEA_CERT_CATALOG_API) return;
+    const all = window.FEA_CERT_CATALOG_API.getAll().filter(c => !c.isDeleted);
+    const q = (certSearchInp?.value || "").trim().toLowerCase();
+    const filtered = all.filter(c => {
+      if (!q) return true;
+      return `${c.refNo || ""} ${c.title || ""} ${c.wingName || ""} ${c.division || ""} ${c.lead || ""} ${c.dateStr || ""}`.toLowerCase().includes(q);
+    });
+    const slice = filtered.slice(0, 40);
+    certListEl.innerHTML = slice.map(c => `
+      <div class="admin-log-item">
+        <div>
+          <strong>${c.refNo}</strong> — ${c.title}<br>
+          <span class="admin-log-meta">${c.wingName} • ${c.division} • <strong>${c.dateStr}</strong> • Lead: ${c.lead}</span>
+        </div>
+        <div class="notice-admin-btns">
+          <button type="button" class="notice-edit-btn catalog-edit-btn" data-ref="${c.refNo}">Edit</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  setTimeout(renderAllEditableCatalogCerts, 350);
+  certSearchInp?.addEventListener("input", renderAllEditableCatalogCerts);
+
+  certListEl?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".catalog-edit-btn");
+    if (!btn || !window.FEA_CERT_CATALOG_API) return;
+    const refNo = btn.getAttribute("data-ref");
+    const rec = window.FEA_CERT_CATALOG_API.getAll().find(c => c.refNo === refNo);
+    if (!rec) return;
+    activeCatalogEditRef = rec;
+    if (certFormHeading) certFormHeading.innerText = `✎ Edit Certificate (${rec.refNo})`;
+    if (certFormSubmitBtn) certFormSubmitBtn.innerText = "Save Certificate Changes";
+    if (certCancelBtn) certCancelBtn.style.display = "inline-block";
+
+    const wingSel = document.getElementById("cert-admin-wing");
+    if (wingSel && rec.wing) wingSel.value = rec.wing;
+    document.getElementById("cert-admin-division").value = rec.division || "";
+    document.getElementById("cert-admin-priority").value = String(rec.priority || 2);
+    document.getElementById("cert-admin-title").value = rec.title || "";
+    const dt = new Date(Number(rec.ts || Date.now()));
+    document.getElementById("cert-admin-date").value = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+    document.getElementById("cert-admin-ref").value = rec.refNo || "";
+    document.getElementById("cert-admin-lead").value = rec.lead || "";
+    document.getElementById("cert-admin-recipient").value = rec.conferredTo || "Film Editor's Association (FEA), Uttarakhand";
+    document.getElementById("cert-admin-why").value = rec.why || "";
+    document.getElementById("cert-admin-purpose").value = rec.purpose || "";
+    if (certStatusEl) certStatusEl.innerText = `Editing ${rec.refNo} — modify fields and click Save Certificate Changes.`;
+    certForm?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  certCancelBtn?.addEventListener("click", () => {
+    activeCatalogEditRef = null;
+  });
+
+  certForm?.addEventListener("submit", async (e) => {
+    if (!activeCatalogEditRef) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const iso = document.getElementById("cert-admin-date").value.trim();
+    const [yy, mm, dd] = iso.split("-").map(Number);
+    const pickedTs = new Date(yy, mm - 1, dd, 12, 0, 0).getTime();
+    const dateStr = `${String(dd).padStart(2, "0")} ${MONTHS_SHORT[mm - 1]} ${yy}`;
+    const wingSel = document.getElementById("cert-admin-wing");
+    const opt = wingSel.options[wingSel.selectedIndex];
+
+    const overridePayload = {
+      refNo: activeCatalogEditRef.refNo,
+      wing: wingSel.value,
+      wingName: opt?.getAttribute("data-name") || activeCatalogEditRef.wingName,
+      division: document.getElementById("cert-admin-division").value.trim(),
+      priority: parseInt(document.getElementById("cert-admin-priority").value, 10) || 2,
+      title: document.getElementById("cert-admin-title").value.trim(),
+      lead: document.getElementById("cert-admin-lead").value.trim(),
+      conferredTo: document.getElementById("cert-admin-recipient").value.trim(),
+      why: document.getElementById("cert-admin-why").value.trim(),
+      purpose: document.getElementById("cert-admin-purpose").value.trim(),
+      year: yy,
+      dateStr,
+      ts: pickedTs
+    };
+
+    try {
+      const localOv = JSON.parse(localStorage.getItem("fea_2026_cert_overrides_v1") || "{}");
+      localOv[activeCatalogEditRef.refNo] = overridePayload;
+      localStorage.setItem("fea_2026_cert_overrides_v1", JSON.stringify(localOv));
+    } catch (err) {}
+
+    try {
+      const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+      const { getDatabase, ref, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+      const firebaseConfig = {
+        apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+        authDomain: "fea-voting2026.firebaseapp.com",
+        databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "fea-voting2026",
+        storageBucket: "fea-voting2026.firebasestorage.app",
+        messagingSenderId: "509840519426",
+        appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+      };
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      await set(ref(db, `fea_2026_cert_overrides/${activeCatalogEditRef.refNo}`), overridePayload);
+    } catch (err) {}
+
+    if (window.FEA_CERT_CATALOG_API) window.FEA_CERT_CATALOG_API.refresh();
+    renderAllEditableCatalogCerts();
+    if (certStatusEl) certStatusEl.innerText = `✓ Saved updates to ${overridePayload.refNo} (${dateStr}).`;
+    activeCatalogEditRef = null;
+    if (certFormHeading) certFormHeading.innerText = "+ Add New Certificate / Accreditation";
+    if (certFormSubmitBtn) certFormSubmitBtn.innerText = "✦ Publish Certificate Live";
+    if (certCancelBtn) certCancelBtn.style.display = "none";
+  }, true);
+
+  // 3. Individual Contribution Certificate Editor Wiring
+  const indSearch = document.getElementById("ind-cert-admin-search");
+  const indSelect = document.getElementById("ind-cert-admin-select");
+  const indStatus = document.getElementById("ind-cert-edit-status");
+
+  function populateIndCertSelect() {
+    if (!indSelect || !window.FEA_MEMBER_CERTS) return;
+    const all = window.FEA_MEMBER_CERTS.getAll();
+    const q = (indSearch?.value || "").trim().toLowerCase();
+    const filtered = all.filter(c => !q || `${c.certId} ${c.name} ${c.memberId} ${c.contributionTitle}`.toLowerCase().includes(q));
+    const prev = indSelect.value;
+    indSelect.innerHTML = filtered.map(c => `<option value="${c.certId}">${c.certId} — ${c.name} (${c.contributionTitle})</option>`).join("");
+    if (prev && filtered.some(c => c.certId === prev)) indSelect.value = prev;
+    loadSelectedIndCertIntoForm();
+  }
+
+  function loadSelectedIndCertIntoForm() {
+    if (!indSelect || !window.FEA_MEMBER_CERTS) return;
+    const all = window.FEA_MEMBER_CERTS.getAll();
+    const cert = all.find(c => c.certId === indSelect.value) || all[0];
+    if (!cert) return;
+    document.getElementById("ind-edit-name").value = cert.name || "";
+    document.getElementById("ind-edit-post").value = cert.highestPost || "";
+    document.getElementById("ind-edit-date").value = cert.issueDate || "";
+    document.getElementById("ind-edit-title").value = cert.contributionTitle || "";
+    document.getElementById("ind-edit-detail").value = cert.contributionDetail || "";
+    const s0 = (cert.signatories && cert.signatories[0]) || { name: "", role: "" };
+    const s1 = (cert.signatories && cert.signatories[1]) || { name: "", role: "" };
+    document.getElementById("ind-edit-sig1-name").value = s0.name || "";
+    document.getElementById("ind-edit-sig1-role").value = s0.role || "";
+    document.getElementById("ind-edit-sig2-name").value = s1.name || "";
+    document.getElementById("ind-edit-sig2-role").value = s1.role || "";
+  }
+
+  setTimeout(populateIndCertSelect, 400);
+  indSearch?.addEventListener("input", populateIndCertSelect);
+  indSelect?.addEventListener("change", loadSelectedIndCertIntoForm);
+
+  document.getElementById("btn-save-ind-cert-edit")?.addEventListener("click", async () => {
+    const certId = indSelect?.value;
+    if (!certId) return;
+    const safeKey = certId.replace(/\//g, "_");
+    const payload = {
+      certId,
+      name: document.getElementById("ind-edit-name").value.trim(),
+      highestPost: document.getElementById("ind-edit-post").value.trim(),
+      issueDate: document.getElementById("ind-edit-date").value.trim(),
+      contributionTitle: document.getElementById("ind-edit-title").value.trim(),
+      contributionDetail: document.getElementById("ind-edit-detail").value.trim(),
+      signatories: [
+        { name: document.getElementById("ind-edit-sig1-name").value.trim(), role: document.getElementById("ind-edit-sig1-role").value.trim() },
+        { name: document.getElementById("ind-edit-sig2-name").value.trim(), role: document.getElementById("ind-edit-sig2-role").value.trim() }
+      ].filter(s => s.name)
+    };
+
+    try {
+      const ov = JSON.parse(localStorage.getItem("fea_2026_member_cert_overrides_v1") || "{}");
+      ov[certId] = payload;
+      ov[safeKey] = payload;
+      localStorage.setItem("fea_2026_member_cert_overrides_v1", JSON.stringify(ov));
+    } catch (e) {}
+
+    try {
+      const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+      const { getDatabase, ref, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+      const firebaseConfig = {
+        apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+        authDomain: "fea-voting2026.firebaseapp.com",
+        databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "fea-voting2026",
+        storageBucket: "fea-voting2026.firebasestorage.app",
+        messagingSenderId: "509840519426",
+        appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+      };
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      await set(ref(db, `fea_2026_member_cert_overrides/${safeKey}`), payload);
+    } catch (e) {}
+
+    if (indStatus) indStatus.innerText = `✓ Updated ${certId} live!`;
+  });
+
+  document.getElementById("btn-preview-ind-cert-dl")?.addEventListener("click", () => {
+    const certId = indSelect?.value;
+    const cert = window.FEA_MEMBER_CERTS?.getAll().find(c => c.certId === certId);
+    if (cert) window.FEA_MEMBER_CERTS.downloadJpg(cert);
+  });
+});
+</script>
 <script src="pwa.js?v=2"></script>
-<script src="fea-ai.js?v=5"></script>
+<script src="fea-ai.js?v=8"></script>
 </body>
 </html>

@@ -545,7 +545,7 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        padding: 8px 16px 8px 9px;
+        padding: 8px;
         border-radius: 999px;
         background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
         border: 2px solid #c59b27;
@@ -915,10 +915,7 @@
         <img src="${LOGO_SRC}" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${LOGO_FALLBACK}';}" alt="FEA Logo">
         <span class="fea-ai-online-dot"></span>
       </span>
-      <span class="fea-ai-launcher-text">
-        <span class="fea-ai-launcher-title">FEA AI</span>
-        <span class="fea-ai-launcher-sub">Live Site Assistant</span>
-      </span>
+      <span class="fea-ai-launcher-label" style="display:none; font-family:'Cinzel',Georgia,serif; font-size:0.78rem; font-weight:800; letter-spacing:0.7px; color:#0d3b4c; white-space:nowrap;">FEA AI</span>
     `;
 
     const win = document.createElement("section");
@@ -1022,7 +1019,7 @@
     renderChatHistory();
 
     try {
-      if (sessionStorage.getItem(STORAGE_OPEN) === "true") win.classList.add("open");
+      
     } catch (e) {}
 
     let isThinking = false;
@@ -1064,6 +1061,7 @@
       handleAsk(val);
     });
 
+    let aiLabelShown = false;
     function syncAiFloatPosition() {
       const footerEl = document.querySelector("footer");
       let baseBottom = 22;
@@ -1072,9 +1070,12 @@
         const visibleFooter = Math.max(0, window.innerHeight - rect.top);
         if (visibleFooter > 0) baseBottom = Math.ceil(visibleFooter) + 14;
       }
-      const aiBottom = baseBottom + 58;
-      launcher.style.bottom = aiBottom + "px";
-      win.style.bottom = aiBottom + "px";
+      launcher.style.bottom = baseBottom + "px";
+      win.style.bottom = (baseBottom + 56) + "px";
+      const topBtn = document.querySelector(".back-to-top");
+      if (topBtn) {
+        topBtn.style.bottom = (baseBottom + 62) + "px";
+      }
     }
 
     window.addEventListener("scroll", syncAiFloatPosition, { passive: true });
@@ -1083,6 +1084,12 @@
     setTimeout(syncAiFloatPosition, 300);
 
     launcher.addEventListener("click", () => {
+      if (!aiLabelShown && !win.classList.contains("open")) {
+        aiLabelShown = true;
+        const lbl = launcher.querySelector(".fea-ai-launcher-label");
+        if (lbl) lbl.style.display = "inline-block";
+        return;
+      }
       const willOpen = !win.classList.contains("open");
       win.classList.toggle("open", willOpen);
       try { sessionStorage.setItem(STORAGE_OPEN, willOpen ? "true" : "false"); } catch (e) {}

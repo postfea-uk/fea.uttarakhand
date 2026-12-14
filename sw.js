@@ -1,4 +1,4 @@
-const CACHE_NAME = "fea-uk-app-v124";
+const CACHE_NAME = "fea-uk-app-v139";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -15,10 +15,10 @@ const CORE_ASSETS = [
   "./components.js?v=81",
   "./script.js?v=107",
   "./notices.js?v=32",
-  "./certifications.js?v=40",
+  "./certifications.js?v=42",
   "./events.js?v=6",
   "./manifest.json",
-  "./fea-ai.js?v=5",
+  "./fea-ai.js?v=8",
 ];
 
 self.addEventListener("install", (event) => {

@@ -322,7 +322,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         const text = `${rec.title || ""} ${rec.division || ""} ${rec.why || ""} ${rec.purpose || ""}`;
         if (/network unification|15,000\+|community & network expansion/i.test(text)) {
-            return { ...rec, lead: "Sarvesh Kushwaha", conferredTo: "Sarvesh Kushwaha" };
+            const ov = certOverridesMap[rec.refNo] || {};
+            return {
+                ...rec,
+                lead: ov.lead || "Sarvesh Kushwaha",
+                conferredTo: ov.conferredTo || "Film Editor's Association (FEA), Uttarakhand",
+                dateStr: ov.dateStr || "07 DEC 2026",
+                ts: ov.ts || new Date(2026, 11, 7, 12, 0, 0).getTime()
+            };
         }
         return rec;
     }

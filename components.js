@@ -519,7 +519,7 @@
   if (document.getElementById("fea-ai-script-tag")) return;
   var s = document.createElement("script");
   s.id = "fea-ai-script-tag";
-  s.src = "fea-ai.js?v=5";
+  s.src = "fea-ai.js?v=8";
   s.defer = true;
   document.body.appendChild(s);
 })();
