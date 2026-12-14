@@ -9,7 +9,7 @@
     <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css?v=116">
+    <link rel="stylesheet" href="style.css?v=119">
     <style>
         /* =========================================================
            WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
@@ -783,6 +783,87 @@
                     <div id="admin-custom-certs-list" class="admin-log-list" style="margin-top: 8px;"></div>
                 </div>
 
+
+                <!-- 4. AUTHORITY TIERS & CONTROL MATRIX (NON-FLOWCHART STRUCTURED CARDS + TABLE) -->
+                <div class="notice-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Governance Scope</span>
+                        <span class="notice-date">ROLE &amp; ACCESS TIERS</span>
+                    </div>
+                    <h3>Authority Tiers &amp; Control Matrix</h3>
+                    <p>Official administrative precedence and module-wise control permissions across Executive Council, Core Committee, Directorate Admins, and Verified Members.</p>
+
+                    <div class="admin-tools-grid" style="margin-top: 14px;">
+                        <div class="admin-mini-card" style="border-left: 4px solid #b45309; background: #fffbeb;">
+                            <h4>Tier 1 • Executive Council (BOD)</h4>
+                            <p style="margin-bottom: 6px;"><strong>Leadership:</strong> Chairperson (Shivani Joshi) &amp; Vice Chairperson (Sarvesh Kushwaha)</p>
+                            <p><strong>Controls:</strong> Full all-access authority across Executive Council, Core Committee, and all 6 Technical Directorates — Certificates (Create, Edit, Delete, Restore), Notices, Events, and ID Generator.</p>
+                        </div>
+
+                        <div class="admin-mini-card" style="border-left: 4px solid #0d3b4c;">
+                            <h4>Tier 2 • Core Committee (CC)</h4>
+                            <p style="margin-bottom: 6px;"><strong>Key Posts:</strong> President, Vice President, General Secretary, Secretary, Joint Secretary, Legal, Membership, PR &amp; Events</p>
+                            <p><strong>Controls:</strong> Cross-wing operational control over Notices (publish, edit, schedule/shift dates, bulk shift, top-card pin), Events, and all non-Council Certificates (Core + Wings). <em>Restricted from editing Executive Council certificates.</em></p>
+                        </div>
+
+                        <div class="admin-mini-card" style="border-left: 4px solid #16a34a;">
+                            <h4>Tier 3 • Directorate Admins (ED, GD, SD, VX, EC, GC)</h4>
+                            <p style="margin-bottom: 6px;"><strong>Wings:</strong> Editorial, Creative, Audio &amp; Sound, VFX &amp; Motion, Editing Craft, Graphic Craft</p>
+                            <p><strong>Controls:</strong> Strictly wing-scoped control — create, edit, schedule, and delete Certificates, Notices, and Events belonging exclusively to their own wing.</p>
+                        </div>
+
+                        <div class="admin-mini-card" style="border-left: 4px solid #64748b;">
+                            <h4>Tier 4 • Verified Members &amp; Public</h4>
+                            <p style="margin-bottom: 6px;"><strong>Access Type:</strong> Read-Only &amp; Self-Service Verification</p>
+                            <p><strong>Controls:</strong> Inspect notices, events, charter, and citations; verify Member IDs and download eligible Gala passes or invitation letters.</p>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto; margin-top: 16px; border: 1px solid #e2e8f0; border-radius: 10px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; background: #ffffff; color: #0f172a;">
+                            <thead>
+                                <tr style="background: #f8fafc; border-bottom: 1.5px solid #cbd5e1; color: #92400e; text-transform: uppercase; letter-spacing: 0.6px; font-size: 0.68rem;">
+                                    <th style="padding: 10px 12px;">Authority Tier</th>
+                                    <th style="padding: 10px 12px;">Certificates</th>
+                                    <th style="padding: 10px 12px;">Notices &amp; Scheduling</th>
+                                    <th style="padding: 10px 12px;">Events</th>
+                                    <th style="padding: 10px 12px;">ID Generator</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 800;">1. Executive Council (BOD)</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All (Council + Core + Wings)</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Wings + Top Pin</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Events</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">Authorized</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 800;">2. Core Committee (CC)</td>
+                                    <td style="padding: 10px 12px; color: #0369a1; font-weight: 700;">Core + Wings (Excl. Council)</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Wings + Bulk Shift</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Events</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">Authorized</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 800;">3. Directorate Admins</td>
+                                    <td style="padding: 10px 12px; color: #92400e; font-weight: 700;">Own Wing Only</td>
+                                    <td style="padding: 10px 12px; color: #92400e; font-weight: 700;">Own Wing Only</td>
+                                    <td style="padding: 10px 12px; color: #92400e; font-weight: 700;">Own Wing Only</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">Authorized</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px 12px; font-weight: 800;">4. Members &amp; Public</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">View Citations</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">Read Circulars</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">View Schedule</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">Verify ID Only</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <!-- 3. NOTICE ACTIVITY & AUDIT LOG -->
                 <div class="notice-card">
                     <div class="notice-meta">
@@ -902,16 +983,13 @@
             <span class="fea-footer-addr">📍 Sahastradhara Road, Dehradun, UK 248013</span>
         </div>
         <div class="fea-footer-links">
-            <a href="verify.html">Verify ID</a>
-            <a href="charter.html">Charter</a>
-            <a href="notices.html">Notices</a>
             <a href="mailto:fea.uttarakhand@gmail.com" class="fea-footer-mail">✉ fea.uttarakhand@gmail.com</a>
         </div>
         <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
 </footer>
-<script src="components.js?v=77"></script>
-<script src="script.js?v=104"></script>
+<script src="components.js?v=81"></script>
+<script src="script.js?v=107"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const ADMIN_SESSION_KEY = "fea_2026_admin_session";
@@ -1708,6 +1786,7 @@ document.addEventListener("DOMContentLoaded", () => {
     })();
 });
 </script>
-<script src="pwa.js?v=1"></script>
+<script src="pwa.js?v=2"></script>
+<script src="fea-ai.js?v=5"></script>
 </body>
 </html>

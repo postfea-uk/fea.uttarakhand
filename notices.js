@@ -20,7 +20,28 @@ document.addEventListener("DOMContentLoaded", () => {
     /* =========================================================
        2. DEFAULT NOTICES (36 OFFICIAL NOTICES)
        ========================================================= */
-    const defaultNotices = [];
+    const defaultNotices = [
+        {
+            id: "sys_new_directorates_2027_notice",
+            badge: "Circular",
+            isLive: true,
+            date: "13 DEC 2026",
+            deadline: "05 JAN 2027",
+            pinned: true,
+            title: "Notice Regarding 2027 New Directorates Expansion & Official Announcement (5th Jan 2027)",
+            body: "Film Editor's Association (FEA), Uttarakhand hereby notifies all members, studios, and regional chapters that the organizational proposal for 2027 New Directorates expansion has been passed.\n\nKey Highlights:\n• Official announcement of the 2027 New Directorates will be made on 5th January 2027.\n• Existing specialized wings include Editorial (FEA-ED), Creative / Graphic Design (FEA-GD), Audio & Sound (FEA-SD), VFX, CGI & Motion (FEA-VX), Editing Craft & Finishing (FEA-EC), and Graphic Craft & Visual Identity (FEA-GC).\n• Members with active/verified credentials can issue their ID Pass and stay updated through the official portal.",
+            postedBy: "Sarvesh Kushwaha, Shivani Joshi",
+            designation: "Executive Director & Vice Chairperson | Chairperson (Executive Council)",
+            signatories: [
+                { name: "Sarvesh Kushwaha", role: "Executive Director & Vice Chairperson (Executive Council)" },
+                { name: "Shivani Joshi", role: "Chairperson (Executive Council)" }
+            ],
+            adminType: "Board of Directors",
+            linkUrl: "board.html",
+            linkLabel: "View Executive Council ↗",
+            timestamp: new Date(2026, 11, 13, 18, 0, 0).getTime()
+        }
+    ];
 
     const LOCAL_NOTICES_KEY = "fea_2026_custom_notices_v1";
     const LOCAL_OVERRIDES_KEY = "fea_2026_default_overrides_v1";
@@ -57,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Sunita Dandriyal", role: "Director of Council Coordination" },
             { name: "Mallika Arora", role: "Director of Member Standards" },
             { name: "Sneha Rana", role: "Director of Outreach & Programs" },
-            { name: "Sumit", role: "Director of Governance & Secretariat" },
+            { name: "Sumit", role: "Director of Governance & FEA Office" },
             { name: "Hemchand Pandey", role: "Director of Regional Chapters" },
             { name: "Priya Rawat", role: "Director of Legal & Rights Governance" },
             { name: "Rohit Chauhan", role: "Director of Registry & Member Affairs" },
@@ -501,6 +522,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     updateAdminUI();
                 });
 
+                onValue(ref(db, "fea_2026_top_ribbon_pin"), (pinSnap) => {
+                    const pVal = pinSnap.val();
+                    pinnedRibbonNoticeId = pVal && pVal.noticeId ? String(pVal.noticeId) : "";
+                    localStorage.setItem(TOP_RIBBON_PIN_KEY, pinnedRibbonNoticeId);
+                    renderNotices();
+                });
+
                 onValue(ref(db, "fea_2026_notices"), (snapshot) => {
                     const data = snapshot.val() || {};
                     const nextCustom = [];
@@ -562,15 +590,27 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
+    const TOP_RIBBON_PIN_KEY = "fea_2026_top_ribbon_pinned_notice_v1";
+    let pinnedRibbonNoticeId = localStorage.getItem(TOP_RIBBON_PIN_KEY) || "";
+
+    function getNoticeLookupId(n) {
+        if (!n) return "";
+        return String(n.firebaseKey || n.id || "");
+    }
+
     function updateFeaturedRibbon(allNotices) {
         if (!allNotices || allNotices.length === 0) return;
-        featuredNotice = allNotices[0];
+        const explicitMatch = pinnedRibbonNoticeId
+            ? allNotices.find(n => getNoticeLookupId(n) === pinnedRibbonNoticeId || String(n.id || "") === pinnedRibbonNoticeId)
+            : null;
+        featuredNotice = explicitMatch || allNotices[0];
         const tagEl = document.getElementById("featured-notice-tag");
         const titleEl = document.getElementById("featured-notice-title");
         const descEl = document.getElementById("featured-notice-desc");
+        const pinLabel = explicitMatch ? "PINNED TOP CARD" : "LATEST OFFICIAL CIRCULAR";
 
         if (tagEl) {
-            tagEl.innerText = `${String(featuredNotice.badge || "CIRCULAR").toUpperCase()} • LATEST SECRETARIAT CIRCULAR • ${featuredNotice.date || ""}`;
+            tagEl.innerText = `${String(featuredNotice.badge || "CIRCULAR").toUpperCase()} • ${pinLabel} • ${featuredNotice.date || ""}`;
         }
         if (titleEl) {
             titleEl.innerText = featuredNotice.title || "";

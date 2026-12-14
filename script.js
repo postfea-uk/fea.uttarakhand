@@ -157,12 +157,12 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: "5 years",
             bio: "Ronish brings 5 years of hands-on experience in commercial video production, agency relations, and studio management. As Vice President of FEA Uttarakhand, he oversees operational governance and ensures freelance artists across the state have access to fair, standardized contracts and transparent pay scales."
         },
-        "Sumit": { contributions: ["Secretariat Governance: Managed executive guild resolutions, official directives, and inter-wing alignment.", "Institutional Audits: Streamlined annual compliance records and administrative documentation protocols."],
+        "Sumit": { contributions: ["FEA Office Governance: Managed executive guild resolutions, official directives, and inter-wing alignment.", "Institutional Audits: Streamlined annual compliance records and administrative documentation protocols."],
             role: "General Secretary",
             skills: ["Guild Administration", "Policy Drafting", "Executive Coordination"],
             awards: "🏆 Outstanding Contribution 2025, 🏆 Administrative Pillar 2024, 🏆 Master Administrator 2023",
             experience: "5 years",
-            bio: "With 5 years of administrative leadership, Sumit serves as General Secretary of FEA Uttarakhand, overseeing executive resolutions, official secretariat directives, and state-wide event coordination across Garhwal and Kumaon."
+            bio: "With 5 years of administrative leadership, Sumit serves as General Secretary of FEA Uttarakhand, overseeing executive resolutions, official FEA Office directives, and state-wide event coordination across Garhwal and Kumaon."
         },
         "Hemchand Pandey": { contributions: ["Kumaon Chapter Expansion: Connected regional Kumaon studios and grassroots artists into the main FEA network.", "Member Onboarding & Support: Facilitated regional verification drives and mentorship onboarding for emerging editors."],
             role: "Joint Secretary",
@@ -171,12 +171,12 @@ document.addEventListener('DOMContentLoaded', () => {
             experience: "5 years",
             bio: "With 5 years of grassroots community leadership, Hemchand serves as Joint Secretary of FEA Uttarakhand, connecting studios and independent editors across Kumaon and Garhwal into the association network."
         },
-        "Karanveer Rawat": { contributions: ["Secretariat & Documentation Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.", "All-Wing Secretariat Alignment: Streamlined official circular issuance and administrative communication across all 7 wings and the Executive Council."],
+        "Karanveer Rawat": { contributions: ["FEA Office & Documentation Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.", "All-Wing FEA Office Alignment: Streamlined official circular issuance and administrative communication across all 7 wings and the Executive Council."],
             role: "Secretary",
-            skills: ["Secretariat Operations", "Official Circulars", "Guild Coordination"],
-            awards: "🏆 Secretariat Excellence 2026, 🏆 Administrative Coordination Honor 2025",
+            skills: ["FEA Office Operations", "Official Circulars", "Guild Coordination"],
+            awards: "🏆 FEA Office Excellence 2026, 🏆 Administrative Coordination Honor 2025",
             experience: "4 years",
-            bio: "With 4 years of organizational management, Karanveer serves as Secretary of the Core Committee at FEA Uttarakhand, overseeing official correspondence, meeting records, and secretariat coordination across all wings."
+            bio: "With 4 years of organizational management, Karanveer serves as Secretary of the Core Committee at FEA Uttarakhand, overseeing official correspondence, meeting records, and FEA Office coordination across all wings."
         },
         "Sarvesh Kushwaha": { contributions: ["Exponential Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.", "170 GB Resource Library: Contributed his complete personal archive (170 GB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."],
             role: "Executive Director & Vice Chairperson (Executive Council)",
@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "Sunita Dandriyal": { boardRole: "Director of Council Coordination", boardId: "FEA-VX6577" },
         "Mallika Arora": { boardRole: "Director of Member Standards", boardId: "FEA-SD2250" },
         "Sneha Rana": { boardRole: "Director of Outreach & Programs", boardId: "FEA-GD3190" },
-        "Sumit": { boardRole: "Director of Governance & Secretariat", boardId: "FEA-CC2681" },
+        "Sumit": { boardRole: "Director of Governance & FEA Office", boardId: "FEA-CC2681" },
         "Hemchand Pandey": { boardRole: "Director of Regional Chapters", boardId: "FEA-CC9385" },
         "Priya Rawat": { boardRole: "Director of Legal & Rights Governance", boardId: "FEA-CC9042" },
         "Rohit Chauhan": { boardRole: "Director of Registry & Member Affairs", boardId: "FEA-CC8226" },
@@ -665,9 +665,23 @@ document.addEventListener('DOMContentLoaded', () => {
     topBtn.innerHTML = '↑';
     document.body.appendChild(topBtn);
 
-    window.addEventListener('scroll', () => {
+    function syncBackToTopPosition() {
         topBtn.classList.toggle('show', window.scrollY > 350);
-    });
+        const footerEl = document.querySelector('footer');
+        let bottomPx = 22;
+        if (footerEl) {
+            const rect = footerEl.getBoundingClientRect();
+            const visibleFooter = Math.max(0, window.innerHeight - rect.top);
+            if (visibleFooter > 0) {
+                bottomPx = Math.ceil(visibleFooter) + 14;
+            }
+        }
+        topBtn.style.bottom = bottomPx + 'px';
+    }
+
+    window.addEventListener('scroll', syncBackToTopPosition, { passive: true });
+    window.addEventListener('resize', syncBackToTopPosition, { passive: true });
+    setTimeout(syncBackToTopPosition, 200);
 
     topBtn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });

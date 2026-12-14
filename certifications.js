@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
             titles: [
                 "State Post-Production Guild Governance Accreditation",
                 "Standardized Freelance Milestone & Credit Protection Honor",
-                "Annual Secretariat Registry Integrity Certification",
+                "Annual Official Registry Integrity Certification",
                 "Uttarakhand Regional Cinema Industry Representation Award"
             ],
             reasons: "Establishing verified institutional representation, fair studio pay charters, and transparent member governance across all 13 districts of Uttarakhand.",
@@ -233,7 +233,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    const LOCAL_CERT_OVERRIDES_KEY = "fea_2026_cert_overrides_v1";
     let customRecords = [];
+    let certOverridesMap = {};
 
     function loadLocalCustomCerts() {
         try {
@@ -242,7 +244,52 @@ document.addEventListener("DOMContentLoaded", () => {
                 customRecords = raw.filter(r => r && !r.deleted && Number(r.ts || 0) <= TODAY_END_TS);
             }
         } catch (e) {}
+        try {
+            const ov = JSON.parse(localStorage.getItem(LOCAL_CERT_OVERRIDES_KEY) || "{}");
+            if (ov && typeof ov === "object") {
+                certOverridesMap = ov;
+            }
+        } catch (e) {}
     }
+
+    function applyCertOverride(rec) {
+        if (!rec || !rec.refNo) return rec;
+        const ov = certOverridesMap[rec.refNo];
+        if (!ov) return rec;
+        if (ov.deleted) return null;
+        return {
+            ...rec,
+            ...ov,
+            refNo: rec.refNo,
+            _hasOverride: true
+        };
+    }
+
+    function getAllCatalogRecordsIncludingHidden() {
+        const rawAll = [...PERSON_CONTRIBUTION_CERTIFICATES, ...customRecords, ...baseRecords];
+        return rawAll.map(r => {
+            const ov = certOverridesMap[r.refNo];
+            if (ov && typeof ov === "object") {
+                return {
+                    ...r,
+                    ...ov,
+                    refNo: r.refNo,
+                    isDeleted: Boolean(ov.deleted),
+                    _hasOverride: !Boolean(ov.deleted)
+                };
+            }
+            return { ...r, isDeleted: false };
+        });
+    }
+
+    window.FEA_CERT_CATALOG_API = {
+        getAll: getAllCatalogRecordsIncludingHidden,
+        refresh: () => {
+            loadLocalCustomCerts();
+            populateDivisions();
+            render();
+        }
+    };
 
     const container = document.getElementById("certs-dynamic-container");
     const searchInput = document.getElementById("certs-search");
@@ -358,7 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "wing": "core",
                 "wingName": "Governance & Guild (Core Committee)",
                 "division": "Key Contribution • Sumit",
-                "title": "Secretariat Governance — Key Contribution Certificate (Sumit)",
+                "title": "FEA Office Governance — Key Contribution Certificate (Sumit)",
                 "lead": "Sumit",
                 "conferredTo": "Sumit",
                 "year": 2025,
@@ -366,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "ts": 1755086400004,
                 "priority": 1,
                 "why": "Managed executive guild resolutions, official directives, and inter-wing alignment.",
-                "purpose": "Official key contribution certificate conferred solely to Sumit for Secretariat Governance.",
+                "purpose": "Official key contribution certificate conferred solely to Sumit for FEA Office Governance.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
                 "strictOwner": "Sumit"
@@ -430,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "wing": "core",
                 "wingName": "Governance & Guild (Core Committee)",
                 "division": "Key Contribution • Karanveer Rawat",
-                "title": "Secretariat & Documentation Governance — Key Contribution Certificate (Karanveer Rawat)",
+                "title": "FEA Office & Documentation Governance — Key Contribution Certificate (Karanveer Rawat)",
                 "lead": "Karanveer Rawat",
                 "conferredTo": "Karanveer Rawat",
                 "year": 2026,
@@ -438,7 +485,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "ts": 1765617600009,
                 "priority": 1,
                 "why": "Manages official Core Committee minutes, correspondence, and formal association circulars.",
-                "purpose": "Official key contribution certificate conferred solely to Karanveer Rawat for Secretariat & Documentation Governance.",
+                "purpose": "Official key contribution certificate conferred solely to Karanveer Rawat for FEA Office & Documentation Governance.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
                 "strictOwner": "Karanveer Rawat"
@@ -448,7 +495,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "wing": "core",
                 "wingName": "Governance & Guild (Core Committee)",
                 "division": "Key Contribution • Karanveer Rawat",
-                "title": "All-Wing Secretariat Alignment — Key Contribution Certificate (Karanveer Rawat)",
+                "title": "All-Wing FEA Office Alignment — Key Contribution Certificate (Karanveer Rawat)",
                 "lead": "Karanveer Rawat",
                 "conferredTo": "Karanveer Rawat",
                 "year": 2026,
@@ -456,7 +503,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "ts": 1765617600010,
                 "priority": 1,
                 "why": "Streamlined official circular issuance and administrative communication across all 7 wings and the Executive Council.",
-                "purpose": "Official key contribution certificate conferred solely to Karanveer Rawat for All-Wing Secretariat Alignment.",
+                "purpose": "Official key contribution certificate conferred solely to Karanveer Rawat for All-Wing FEA Office Alignment.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
                 "strictOwner": "Karanveer Rawat"
@@ -1292,7 +1339,8 @@ document.addEventListener("DOMContentLoaded", () => {
 ];
     function getCombinedRecords() {
         return [...PERSON_CONTRIBUTION_CERTIFICATES, ...customRecords, ...baseRecords]
-            .filter(r => Number(r.ts || 0) <= TODAY_END_TS)
+            .map(applyCertOverride)
+            .filter(r => r && !r.deleted && Number(r.ts || 0) <= TODAY_END_TS)
             .map(enforceSarveshOnlyNetworkUnification);
     }
 
@@ -1489,6 +1537,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
             const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
             const db = getDatabase(app);
+            onValue(ref(db, "fea_2026_cert_overrides"), (snap) => {
+                certOverridesMap = snap.val() || {};
+                localStorage.setItem(LOCAL_CERT_OVERRIDES_KEY, JSON.stringify(certOverridesMap));
+                populateDivisions();
+                render();
+            });
+
             onValue(ref(db, "fea_2026_certifications"), (snap) => {
                 const raw = snap.val() || {};
                 customRecords = Object.entries(raw)

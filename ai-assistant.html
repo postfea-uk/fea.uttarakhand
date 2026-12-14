@@ -1,0 +1,414 @@
+<!-- FEA AI Assistant Widget -->
+<style>
+  :root {
+    --ai-bg: #0f172a;
+    --ai-card: #1e293b;
+    --ai-accent: #38bdf8;
+    --ai-gold: #f59e0b;
+    --ai-text: #f8fafc;
+    --ai-muted: #94a3b8;
+  }
+
+  /* Floating Toggle Button */
+  #fea-ai-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0284c7, #1e3a8a);
+    border: 2px solid rgba(56, 189, 248, 0.4);
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.45);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  #fea-ai-toggle:hover {
+    transform: scale(1.08);
+  }
+
+  /* Chat Window */
+  #fea-ai-window {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 370px;
+    max-width: calc(100vw - 32px);
+    height: 520px;
+    max-height: calc(100vh - 120px);
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    animation: slideUp 0.28s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Header */
+  .ai-header {
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ai-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ai-status-dot {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #22c55e;
+  }
+  .ai-header h4 {
+    margin: 0;
+    color: var(--ai-text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .ai-header span {
+    font-size: 11px;
+    color: var(--ai-accent);
+    display: block;
+  }
+  .ai-header-actions button {
+    background: transparent;
+    border: none;
+    color: var(--ai-muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .ai-header-actions button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  /* Messages Area */
+  #fea-ai-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+  }
+  #fea-ai-messages::-webkit-scrollbar { width: 5px; }
+  #fea-ai-messages::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+
+  .msg {
+    max-width: 84%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+  .msg.bot {
+    background: var(--ai-card);
+    color: var(--ai-text);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .msg.user {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Quick Chips */
+  .ai-chips {
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px;
+    overflow-x: auto;
+    background: rgba(15, 23, 42, 0.8);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .ai-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--ai-accent);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .chip:hover {
+    background: var(--ai-accent);
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  /* Input Area */
+  .ai-input-box {
+    display: flex;
+    padding: 12px;
+    background: #0b1120;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 8px;
+  }
+  #fea-ai-input {
+    flex: 1;
+    background: var(--ai-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 13.5px;
+    outline: none;
+  }
+  #fea-ai-input:focus {
+    border-color: var(--ai-accent);
+  }
+  #fea-ai-send {
+    background: var(--ai-accent);
+    color: #0f172a;
+    border: none;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  #fea-ai-send:hover {
+    background: #7dd3fc;
+  }
+</style>
+
+<!-- Floating Button -->
+<button id="fea-ai-toggle" title="Ask FEA Assistant">✦</button>
+
+<!-- Chat Box -->
+<div id="fea-ai-window">
+  <div class="ai-header">
+    <div class="ai-title-wrap">
+      <div class="ai-status-dot"></div>
+      <div>
+        <h4>FEA Smart Assistant</h4>
+        <span>Session Memory Active</span>
+      </div>
+    </div>
+    <div class="ai-header-actions">
+      <button id="fea-ai-clear" title="Clear Chat">🗑️</button>
+      <button id="fea-ai-close" title="Close">✕</button>
+    </div>
+  </div>
+
+  <div id="fea-ai-messages"></div>
+
+  <div class="ai-chips">
+    <div class="chip" data-q="ID Verification kaise kare?">ID Verify</div>
+    <div class="chip" data-q="Latest Notice kya hai?">Notices</div>
+    <div class="chip" data-q="Membership details">Membership</div>
+    <div class="chip" data-q="Core Committee & Leadership">Leadership</div>
+    <div class="chip" data-q="Voting process">Voting</div>
+    <div class="chip" data-q="Contact support">Contact</div>
+  </div>
+
+  <div class="ai-input-box">
+    <input type="text" id="fea-ai-input" placeholder="Apna sawal ya keyword likhein..." autocomplete="off" />
+    <button id="fea-ai-send">Send</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  // 1. KEYWORD KNOWLEDGE BASE (Har keyword ke liye accurate jawab)
+  const knowledgeBase = [
+    {
+      keywords: ["hi", "hello", "hey", "namaste", "hii", "helo"],
+      answer: "Namaste! Main **FEA Uttarakhand AI Assistant** hoon. Aap ID verification, Notices, Membership, Voting, ya Leadership se juda koi bhi keyword puch sakte hain."
+    },
+    {
+      keywords: ["verify", "verification", "id card", "id", "card", "download", "last 4", "login"],
+      answer: "**Member ID Verification:**<br>1. **Verify** tab par jayein.<br>2. Apna unique **Member ID** (jisme aapki ID ke last 4 digits shamil hain) aur **Password** enter karein.<br>3. Login ke baad aap apna verified ID card view aur download kar sakte hain."
+    },
+    {
+      keywords: ["notice", "notices", "circular", "mandatory", "announcement", "update", "deadline"],
+      answer: "**Official Notices & Circulars:**<br>Sabhi **Mandatory**, **Circular**, aur general announcements website ke **Notices** section mein color-coded format mein live rehte hain. Har official notice Secretary aur Executive Director dwara jari kiya jata hai."
+    },
+    {
+      keywords: ["member", "membership", "join", "registration", "register", "new member", "kaise jude"],
+      answer: "**Membership & Joining:**<br>Film Editor's Association, Uttarakhand se judne ke liye **Join / Membership** tab par apni details aur editing portfolio submit karein. Core Committee review ke baad aapka unique Member ID generate hota hai."
+    },
+    {
+      keywords: ["vote", "voting", "titles", "award", "awards", "nominee", "poll"],
+      answer: "**FEA Uttarakhand Titles & Voting:**<br>Voting tab mein jakar aap apni pasandida category aur nominee ko vote de sakte hain. Results real-time database mein record hote hain."
+    },
+    {
+      keywords: ["leader", "leadership", "committee", "executive", "director", "secretary", "chairperson", "sarvesh", "shivani", "sumit", "team"],
+      answer: "**FEA Uttarakhand Leadership:**<br>• **Chairperson:** Shivani Joshi<br>• **Executive Director & Secretary:** Sarvesh Kushwaha<br>• **General Secretary:** Sumit<br>Poori team Uttarakhand ke film aur video editors ke welfare aur growth ke liye kaam karti hai."
+    },
+    {
+      keywords: ["password", "forgot", "reset", "problem", "error", "issue", "help", "support", "contact"],
+      answer: "**Technical Support & Password Reset:**<br>Agar aap apna Member password bhul gaye hain ya login mein koi diktat aa rahi hai, toh official WhatsApp Community group mein message karein ya Core Committee se sampark karein."
+    },
+    {
+      keywords: ["about", "fea", "association", "kya hai", "uttarakhand", "portal"],
+      answer: "**Film Editor's Association (FEA), Uttarakhand** video editors, filmmakers, aur post-production artists ka official sangathan hai, jo workshops, recognition awards, aur verified identity provide karta hai."
+    }
+  ];
+
+  // 2. SESSION STORAGE KEYS (Tab change hone par bhi memory safe rahegi)
+  const STORAGE_KEY_CHAT = "fea_ai_chat_history_v1";
+  const STORAGE_KEY_OPEN = "fea_ai_is_open_v1";
+  const STORAGE_KEY_TOPIC = "fea_ai_last_topic_v1";
+
+  const toggleBtn = document.getElementById("fea-ai-toggle");
+  const chatWindow = document.getElementById("fea-ai-window");
+  const closeBtn = document.getElementById("fea-ai-close");
+  const clearBtn = document.getElementById("fea-ai-clear");
+  const msgContainer = document.getElementById("fea-ai-messages");
+  const inputField = document.getElementById("fea-ai-input");
+  const sendBtn = document.getElementById("fea-ai-send");
+
+  // Load saved state across tabs
+  let chatHistory = JSON.parse(sessionStorage.getItem(STORAGE_KEY_CHAT)) || [
+    { sender: "bot", text: "Welcome to **FEA Uttarakhand**! Main aapki kya madad kar sakta hoon? Koi bhi keyword likhein (jaise *Verify, Notice, Membership, Voting*)." }
+  ];
+
+  if (sessionStorage.getItem(STORAGE_KEY_OPEN) === "true") {
+    chatWindow.style.display = "flex";
+  }
+
+  function renderMessages() {
+    msgContainer.innerHTML = "";
+    chatHistory.forEach(item => {
+      const div = document.createElement("div");
+      div.className = `msg ${item.sender}`;
+      // Convert **bold** and *italic* cleanly
+      div.innerHTML = item.text
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+      msgContainer.appendChild(div);
+    });
+    msgContainer.scrollTop = msgContainer.scrollHeight;
+  }
+
+  function saveAndRender(sender, text) {
+    chatHistory.push({ sender, text });
+    sessionStorage.setItem(STORAGE_KEY_CHAT, JSON.stringify(chatHistory));
+    renderMessages();
+  }
+
+  // 3. KEYWORD MATCHING ENGINE (Exact keyword priority)
+  function getBotReply(query) {
+    const cleanQuery = query.toLowerCase().trim();
+
+    // Context follow-up check (agar user sirf "kaise?" ya "aur batao" likhe)
+    if (["kaise", "how", "more", "details", "aur batao", "process"].includes(cleanQuery)) {
+      const lastTopic = sessionStorage.getItem(STORAGE_KEY_TOPIC);
+      if (lastTopic) {
+        return `Pichhle topic (**${lastTopic}**) ke liye aap website ke header menu mein diye gaye direct tab par click karke poora form/dashboard dekh sakte hain.`;
+      }
+    }
+
+    // Score each knowledge entry by matching keywords
+    let bestMatch = null;
+    let highestScore = 0;
+
+    knowledgeBase.forEach(entry => {
+      let score = 0;
+      entry.keywords.forEach(kw => {
+        if (cleanQuery.includes(kw)) {
+          // Longer exact keywords get higher priority
+          score += kw.length;
+        }
+      });
+      if (score > highestScore) {
+        highestScore = score;
+        bestMatch = entry;
+      }
+    });
+
+    if (bestMatch) {
+      sessionStorage.setItem(STORAGE_KEY_TOPIC, bestMatch.keywords[0].toUpperCase());
+      return bestMatch.answer;
+    }
+
+    return `Mujhe **"${query}"** se juda exact data nahi mila. Aap in keywords mein se kuch try kar sakte hain:<br>• **Verify / ID Card**<br>• **Notice / Circular**<br>• **Membership / Join**<br>• **Voting / Awards**<br>• **Leadership / Contact**`;
+  }
+
+  function handleSend(customText = null) {
+    const text = customText || inputField.value.trim();
+    if (!text) return;
+
+    saveAndRender("user", text);
+    if (!customText) inputField.value = "";
+
+    // Natural typing delay
+    setTimeout(() => {
+      const reply = getBotReply(text);
+      saveAndRender("bot", reply);
+    }, 320);
+  }
+
+  // Event Listeners
+  toggleBtn.addEventListener("click", () => {
+    const isHidden = chatWindow.style.display === "none" || chatWindow.style.display === "";
+    chatWindow.style.display = isHidden ? "flex" : "none";
+    sessionStorage.setItem(STORAGE_KEY_OPEN, isHidden ? "true" : "false");
+    if (isHidden) {
+      renderMessages();
+      inputField.focus();
+    }
+  });
+
+  closeBtn.addEventListener("click", () => {
+    chatWindow.style.display = "none";
+    sessionStorage.setItem(STORAGE_KEY_OPEN, "false");
+  });
+
+  clearBtn.addEventListener("click", () => {
+    chatHistory = [
+      { sender: "bot", text: "Memory reset ho gayi hai. Naya sawal ya keyword puchiye!" }
+    ];
+    sessionStorage.removeItem(STORAGE_KEY_TOPIC);
+    sessionStorage.setItem(STORAGE_KEY_CHAT, JSON.stringify(chatHistory));
+    renderMessages();
+  });
+
+  sendBtn.addEventListener("click", () => handleSend());
+  inputField.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") handleSend();
+  });
+
+  document.querySelectorAll(".chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      handleSend(chip.getAttribute("data-q"));
+    });
+  });
+
+  // Initial Render
+  renderMessages();
+})();
+</script>

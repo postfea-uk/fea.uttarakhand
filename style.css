@@ -4387,7 +4387,8 @@ body {
 .back-to-top,
 #fea-pwa-install-pill,
 .fea-floating-nav {
-    bottom: 24px !important;
+    bottom: 22px;
+    transition: bottom 0.12s ease, opacity 0.25s ease, transform 0.25s ease;
 }
 
 /* Page-specific theme variables where missing so footer theme changes on every page */
@@ -4451,6 +4452,6 @@ body.theme-idgen {
     .back-to-top,
     #fea-pwa-install-pill,
     .fea-floating-nav {
-        bottom: 18px !important;
+        bottom: 18px;
     }
 }

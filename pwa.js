@@ -55,6 +55,29 @@
     document.getElementById("fea-close-pc-tip")?.addEventListener("click", () => tip.remove());
   }
 
+
+  function syncFloatingButtonsAboveFooter() {
+    const footerEl = document.querySelector("footer");
+    const installBtn = document.getElementById("fea-pwa-install-pill");
+    const topBtn = document.querySelector(".back-to-top");
+    let bottomOffset = 22;
+
+    if (footerEl) {
+      const rect = footerEl.getBoundingClientRect();
+      const visibleFooterHeight = Math.max(0, window.innerHeight - rect.top);
+      if (visibleFooterHeight > 0) {
+        bottomOffset = Math.ceil(visibleFooterHeight) + 14;
+      }
+    }
+
+    if (installBtn) {
+      installBtn.style.bottom = bottomOffset + "px";
+    }
+    if (topBtn) {
+      topBtn.style.bottom = bottomOffset + "px";
+    }
+  }
+
   function mountInstallButton() {
     if (isStandalone()) return;
     if (document.getElementById("fea-pwa-install-pill")) return;
@@ -95,6 +118,7 @@
     });
 
     document.body.appendChild(btn);
+    syncFloatingButtonsAboveFooter();
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
@@ -105,6 +129,10 @@
 
   window.addEventListener("DOMContentLoaded", () => {
     mountInstallButton();
+    syncFloatingButtonsAboveFooter();
+    window.addEventListener("scroll", syncFloatingButtonsAboveFooter, { passive: true });
+    window.addEventListener("resize", syncFloatingButtonsAboveFooter, { passive: true });
+    setTimeout(syncFloatingButtonsAboveFooter, 250);
   });
 
   window.addEventListener("resize", () => {
