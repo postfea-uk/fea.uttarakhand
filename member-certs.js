@@ -3,14 +3,14 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     "role": "President",
     "contributions": [
       "Foundational Establishment (2021): Founded FEA Uttarakhand to unite post-production professionals across Garhwal and Kumaon.",
-      "State-Wide Policy & Governance: Led institutional representation and guild recognition across all 13 districts of Uttarakhand."
+      "State Policy & Governance: Led institutional representation and guild recognition across all 13 districts of Uttarakhand."
     ]
   },
   "Ronish": {
     "role": "Vice President",
     "contributions": [
-      "Commercial Pay Standardization: Structured standardized studio rate cards and fair freelance payment terms.",
-      "Inter-Directorate Operations: Streamlined operational coordination between Core Committee and all technical wings."
+      "Commercial Pay Charter: Structured standardized studio rate cards and fair freelance payment terms.",
+      "Wing Operations Alignment: Streamlined operational coordination between Core Committee and all technical wings."
     ]
   },
   "Sumit": {
@@ -23,49 +23,49 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   "Hemchand Pandey": {
     "role": "Joint Secretary",
     "contributions": [
-      "Kumaon Chapter Expansion: Connected regional Kumaon studios and grassroots artists into the main FEA network.",
-      "Member Onboarding & Support: Facilitated regional verification drives and mentorship onboarding for emerging editors."
+      "Kumaon Chapter Growth: Connected regional Kumaon studios and grassroots artists into the main FEA network.",
+      "Member Onboarding: Facilitated regional verification drives and mentorship onboarding for emerging editors."
     ]
   },
   "Karanveer Rawat": {
     "role": "Secretary",
     "contributions": [
-      "FEA Office & Documentation Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.",
-      "All-Wing FEA Office Alignment: Streamlined official circular issuance and administrative communication across all 7 wings and the Executive Council."
+      "Office & Records Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.",
+      "All-Wing Alignment: Streamlined official circular issuance and administrative communication across all 7 wings and the Executive Council."
     ]
   },
   "Sarvesh Kushwaha": {
     "role": "Executive Director & Vice Chairperson (Executive Council)",
     "contributions": [
-      "Exponential Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.",
+      "15,000+ Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.",
       "170 GB Resource Library: Contributed his complete personal archive (170 GB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."
     ]
   },
   "Raghavendra Negi": {
     "role": "Deputy Executive Director",
     "contributions": [
-      "Studio Pipeline Coordination: Standardized multi-editor timeline handoffs and deputy editorial governance across Dehradun and Kumaon post-houses.",
+      "Studio Pipeline Sync: Standardized multi-editor timeline handoffs and deputy editorial governance across Dehradun and Kumaon post-houses.",
       "Editorial Quality Audits: Mentored emerging offline editors to meet feature and commercial delivery benchmarks."
     ]
   },
   "Tanmay Pant": {
     "role": "Chief Grading Architect",
     "contributions": [
-      "ACEScct & HDR Pipeline Architecture: Designed end-to-end wide-gamut color workflows for regional features and OTT originals.",
-      "Custom Show LUT Engineering: Built camera-matched LUT libraries across ARRI, RED, and Sony RAW sensors."
+      "ACEScct & HDR Pipeline: Designed end-to-end wide-gamut color workflows for regional features and OTT originals.",
+      "Custom Show LUTs: Built camera-matched LUT libraries across ARRI, RED, and Sony RAW sensors."
     ]
   },
   "Ritika Bisht": {
     "role": "Junior Colorist",
     "contributions": [
-      "Multi-Camera Shot Matching: Standardized primary exposure balancing and skin-tone isolation across commercial timelines.",
-      "Rec.709 Finishing Support: Assisted senior DI colorists in maintaining consistent tonal continuity across episodes."
+      "Multi-Cam Shot Matching: Standardized primary exposure balancing and skin-tone isolation across commercial timelines.",
+      "Rec.709 Finishing: Assisted senior DI colorists in maintaining consistent tonal continuity across episodes."
     ]
   },
   "Deepak": {
     "role": "Post-Production Supervisor",
     "contributions": [
-      "Post-Production Workflow Design: Streamlined data ingestion, edit-bay storage, and cross-department handoffs in Dehradun studios.",
+      "Workflow Architecture: Streamlined data ingestion, edit-bay storage, and cross-department handoffs in Dehradun studios.",
       "Technical Troubleshooting: Resolved complex codec, frame-rate, and conform bottlenecks across high-pressure release slates."
     ]
   },
@@ -135,343 +135,343 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   "Shivani Joshi": {
     "role": "Chairperson (Executive Council) & Creative Director",
     "contributions": [
-      "Executive Council Chair & Creative Governance: Presides over the FEA Executive Council while setting unified design and visual identity standards across Uttarakhand.",
+      "Council Chair & Visuals: Presides over the FEA Executive Council while setting unified design and visual identity standards across Uttarakhand.",
       "Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding."
     ]
   },
   "Sneha Rana": {
     "role": "Deputy Creative Director",
     "contributions": [
-      "Multi-Platform Campaign Execution: Directed digital poster rollouts, festival lookbooks, and promotional visual systems.",
-      "Creative Pipeline Coordination: Streamlined collaborative artist reviews across the Creative Directorate."
+      "Campaign Rollouts: Directed digital poster rollouts, festival lookbooks, and promotional visual systems.",
+      "Creative Pipeline Sync: Streamlined collaborative artist reviews across the Creative Directorate."
     ]
   },
   "Harshit Kandpal": {
     "role": "Shader Artist",
     "contributions": [
-      "Procedural PBR Shader Libraries: Created physically accurate weathered surface materials and node shaders in Blender and Octane.",
-      "3D LookDev Standardization: Elevated tactile realism across 3D title sequences and virtual assets."
+      "Procedural PBR Shaders: Created physically accurate weathered surface materials and node shaders in Blender and Octane.",
+      "3D LookDev Standards: Elevated tactile realism across 3D title sequences and virtual assets."
     ]
   },
   "Ananya Nautiyal": {
     "role": "Layout Designer",
     "contributions": [
-      "Editorial Grids & Festival Lookbooks: Designed structured Swiss-grid pitch decks, billing blocks, and production treatments.",
-      "Typographic Hierarchy Systems: Standardized multi-page visual presentation layouts across the Creative Directorate."
+      "Editorial Grids & Decks: Designed structured Swiss-grid pitch decks, billing blocks, and production treatments.",
+      "Typography Systems: Standardized multi-page visual presentation layouts across the Creative Directorate."
     ]
   },
   "Devendra Joshi": {
     "role": "Virtual Set Designer",
     "contributions": [
-      "Unreal Engine 5 Virtual Sets: Built real-time Himalayan exterior and interior stages for LED volume virtual production.",
+      "UE5 Virtual Sets: Built real-time Himalayan exterior and interior stages for LED volume virtual production.",
       "3D Pre-Visualization Environments: Enabled directors to block camera angles prior to physical location shoots."
     ]
   },
   "Sachin": {
     "role": "Production Artist",
     "contributions": [
-      "CMYK Pre-Press & Outdoor Print Standards: Calibrated 300-DPI theatrical one-sheets, billboards, and festival print collateral.",
+      "CMYK Print Standards: Calibrated 300-DPI theatrical one-sheets, billboards, and festival print collateral.",
       "Vector Output Optimization: Ensured zero-defect print production across large-format film campaigns."
     ]
   },
   "Devika Bora": {
     "role": "Resource Person / Post-Production",
     "contributions": [
-      "FEA Design Asset Vault Curation: Organized shared texture packs, overlays, and design templates for Creative Directorate artists.",
+      "Design Asset Vault: Organized shared texture packs, overlays, and design templates for Creative Directorate artists.",
       "Final Artwork Polish: Led finishing retouches and visual quality checks on key theatrical campaigns."
     ]
   },
   "Priyanshi Joshi": {
     "role": "Concept Artist",
     "contributions": [
-      "Script-to-Screen Concept Art: Translated early screenplays into evocative character designs and atmospheric lighting studies.",
+      "Concept Art & Moodboards: Translated early screenplays into evocative character designs and atmospheric lighting studies.",
       "Visual Moodboard Direction: Established cohesive color and costume palettes during pre-production."
     ]
   },
   "Udit Sharma": {
     "role": "Concept Artist",
     "contributions": [
-      "Himalayan World-Building & Environment Art: Designed expansive digital landscapes and architectural concepts for regional cinema.",
+      "Environment Art: Designed expansive digital landscapes and architectural concepts for regional cinema.",
       "Matte Concept Blueprints: Collaborated with VFX teams to establish consistent environmental scale."
     ]
   },
   "Divyansh": {
     "role": "Visualizer",
     "contributions": [
-      "3D Pre-Visualization Animatics: Created camera-blocked animatics helping directors test scene pacing before shoot days.",
+      "3D Pre-Viz Animatics: Created camera-blocked animatics helping directors test scene pacing before shoot days.",
       "Action Sequence Mockups: Built rapid 3D spatial layouts for complex stunt and VFX setups."
     ]
   },
   "Sanyam": {
     "role": "Associate Graphic Designer",
     "contributions": [
-      "Digital Campaign & Social Identity Systems: Crafted cohesive poster rollouts and typographic social kits for film releases.",
-      "Custom Display Typography: Developed high-impact promotional lettering treatments for regional music and cinema."
+      "Social & Campaign Kits: Crafted cohesive poster rollouts and typographic social kits for film releases.",
+      "Display Typography: Developed high-impact promotional lettering treatments for regional music and cinema."
     ]
   },
   "Shailendra Singh": {
     "role": "Assistant Graphic Designer",
     "contributions": [
-      "High-Precision Retouching & Masking: Executed complex subject extractions, skin retouching, and clean plate prep for key art.",
-      "Vector Cleanup & Asset Prep: Standardized layered PSD and vector deliverables for multi-format campaign resizing."
+      "Retouching & Masking: Executed complex subject extractions, skin retouching, and clean plate prep for key art.",
+      "Vector & Asset Prep: Standardized layered PSD and vector deliverables for multi-format campaign resizing."
     ]
   },
   "Priya Rawat": {
     "role": "Chief Legal Advisor",
     "contributions": [
       "Freelance Contract Charter: Authored FEA's standard agreement protecting milestone payouts and guaranteed on-screen credits.",
-      "Workprint Security Protocols: Established NDA and intellectual property safeguards for post-production studios."
+      "Workprint Security: Established NDA and intellectual property safeguards for post-production studios."
     ]
   },
   "Rohit Chauhan": {
     "role": "Membership Director",
     "contributions": [
-      "Verified Member ID System: Built and audited FEA's authenticated credential database for studios and agencies.",
-      "13-District Verification Drives: Led annual registry validation and membership onboarding across Uttarakhand."
+      "Verified Member IDs: Built and audited FEA's authenticated credential database for studios and agencies.",
+      "13-District Verification: Led annual registry validation and membership onboarding across Uttarakhand."
     ]
   },
   "Vivek Singh": {
     "role": "Event Logistics Head",
     "contributions": [
-      "Annual Awards Gala Execution: Orchestrated red-carpet showreel screenings and venue logistics in Dehradun.",
-      "State-Wide Editing Clinics: Organized hands-on technical workshops and post-production summits."
+      "Awards Gala Execution: Orchestrated red-carpet showreel screenings and venue logistics in Dehradun.",
+      "Editing Clinics: Organized hands-on technical workshops and post-production summits."
     ]
   },
   "Neha Karki": {
     "role": "PR & Communications Head",
     "contributions": [
-      "Production House Partnerships: Forged media and talent collaborations with regional and national film banners.",
-      "Public & Press Outreach: Amplified FEA's initiatives, awards, and member achievements across media channels."
+      "Studio Partnerships: Forged media and talent collaborations with regional and national film banners.",
+      "Press & Media Outreach: Amplified FEA's initiatives, awards, and member achievements across media channels."
     ]
   },
   "Ankit Khanduri": {
     "role": "Lead Narrative Assembly Editor",
     "contributions": [
-      "Theatrical Offline Narrative Assembly: Sculpted emotionally resonant feature cuts and dramatic scene transitions.",
-      "Story Structure & Pacing Clinics: Led editorial workshops on narrative rhythm and tension building."
+      "Narrative Assembly: Sculpted emotionally resonant feature cuts and dramatic scene transitions.",
+      "Story & Pacing Clinics: Led editorial workshops on narrative rhythm and tension building."
     ]
   },
   "Anurag Shukla": {
     "role": "Trailer & Promo Editorial Supervisor",
     "contributions": [
-      "High-Retention Theatrical Trailers & Teasers: Crafted three-act promotional trailers and dual-format 16:9 / 9:16 teaser cuts.",
-      "Promotional Pacing Benchmarks: Set structural trailer guidelines for Uttarakhand film releases."
+      "Trailers & Teasers: Crafted three-act promotional trailers and dual-format 16:9 / 9:16 teaser cuts.",
+      "Trailer Pacing Guide: Set structural trailer guidelines for Uttarakhand film releases."
     ]
   },
   "Meenakshi Bhatt": {
     "role": "Archival & Documentary Lead Editor",
     "contributions": [
-      "Himalayan Documentary & Archival Restoration: Digitized, stabilized, and structured long-form non-fiction heritage films.",
-      "Cultural Preservation Indexing: Cataloged regional archival reels with timecoded transcripts and metadata."
+      "Documentary Restoration: Digitized, stabilized, and structured long-form non-fiction heritage films.",
+      "Archival Indexing: Cataloged regional archival reels with timecoded transcripts and metadata."
     ]
   },
   "Abhishek Yadav": {
     "role": "Master Conform & Finishing Supervisor",
     "contributions": [
-      "Online RAW Conform & Multiplex DCP Mastering: Executed frame-accurate XML/AAF roundtrips and zero-error DCP deliverables.",
-      "VFX Plate Roundtrip Governance: Streamlined color-managed plate exchanges between editorial and compositing."
+      "RAW Conform & DCP: Executed frame-accurate XML/AAF roundtrips and zero-error DCP deliverables.",
+      "VFX Plate Roundtrips: Streamlined color-managed plate exchanges between editorial and compositing."
     ]
   },
   "Saurabh Panwar": {
     "role": "Multi-Cam & Live Production Editorial Lead",
     "contributions": [
-      "Multi-Cam Live Concert & Event Syncing: Engineered timecode-locked multi-camera workflows for cultural festivals and live shows.",
-      "Live Broadcast Editorial Turnarounds: Delivered rapid multi-angle highlights for regional broadcast."
+      "Live Multi-Cam Sync: Engineered timecode-locked multi-camera workflows for cultural festivals and live shows.",
+      "Live Broadcast Cuts: Delivered rapid multi-angle highlights for regional broadcast."
     ]
   },
   "Ritu Srivastava": {
     "role": "QC & Delivery Supervisor",
     "contributions": [
-      "Zero-Artifact QC Audit Framework: Enforced broadcast/OTT compliance, lip-sync tolerance, and color-space verification.",
-      "Festival Screener Certification: Cleared regional features for national film festival submissions."
+      "Master QC & Compliance: Enforced broadcast/OTT compliance, lip-sync tolerance, and color-space verification.",
+      "Festival QC Standards: Cleared regional features for national film festival submissions."
     ]
   },
   "Rohan Mishra": {
     "role": "Lead Matte Painter",
     "contributions": [
-      "Photorealistic 2.5D Matte Painting: Crafted seamless Himalayan mountain-ridge and architectural set extensions in Photoshop and Nuke.",
-      "Atmospheric Depth Matching: Standardized lens distortion and haze integration across matte plates."
+      "2.5D Matte Painting: Crafted seamless Himalayan mountain-ridge and architectural set extensions in Photoshop and Nuke.",
+      "Atmospheric Depth: Standardized lens distortion and haze integration across matte plates."
     ]
   },
   "Simran Bisht": {
     "role": "UI/UX Screen Designer",
     "contributions": [
-      "FUI & Holographic Screen Interfaces: Designed diegetic HUDs, mobile screens, and futuristic UI graphics for cinema and web series.",
-      "Interactive Data Visualization Graphics: Built clean on-screen motion interfaces tailored to narrative context."
+      "FUI & Screen Graphics: Designed diegetic HUDs, mobile screens, and futuristic UI graphics for cinema and web series.",
+      "On-Screen Data UI: Built clean on-screen motion interfaces tailored to narrative context."
     ]
   },
   "Kunal Pandey": {
     "role": "Cinematic Calligrapher",
     "contributions": [
-      "Devanagari & Regional Script Calligraphy: Created bespoke Garhwali, Kumaoni, and Hindi theatrical title calligraphy.",
-      "Regional Typography Stylebook: Authored FEA's display lettering standards for cinema and digital thumbnails."
+      "Regional Calligraphy: Created bespoke Garhwali, Kumaoni, and Hindi theatrical title calligraphy.",
+      "Display Type Stylebook: Authored FEA's display lettering standards for cinema and digital thumbnails."
     ]
   },
   "Kavita Rautela": {
     "role": "Storyboard Illustrator",
     "contributions": [
-      "Shot-Blocking Storyboards & Animatics: Translated complex action and VFX scenes into frame-by-frame visual blueprints.",
-      "Pre-Production Director Alignment: Enabled cinematographers and VFX leads to lock framing before shoot day."
+      "Storyboards & Animatics: Translated complex action and VFX scenes into frame-by-frame visual blueprints.",
+      "Shot-Blocking Pre-Viz: Enabled cinematographers and VFX leads to lock framing before shoot day."
     ]
   },
   "Amit Rajput": {
     "role": "Texture & LookDev Artist",
     "contributions": [
-      "PBR 3D Texturing & LookDev: Built realistic surface materials and weathered textures in Substance Painter for CG assets.",
-      "Material Consistency Standards: Unified shader and texture maps across collaborative 3D production pipelines."
+      "PBR 3D Texturing: Built realistic surface materials and weathered textures in Substance Painter for CG assets.",
+      "Shader & Map Standards: Unified shader and texture maps across collaborative 3D production pipelines."
     ]
   },
   "Mallika Arora": {
     "role": "Director of Audio & Sound",
     "contributions": [
-      "Audio & Sound Directorate Launch: Unified regional foley artists, dialogue editors, BGM composers, and surround mixing engineers under FEA-SD.",
-      "Broadcast Loudness Standards: Instituted LUFS and theatrical surround mastering benchmarks for Uttarakhand films."
+      "Audio Directorate Launch: Unified regional foley artists, dialogue editors, BGM composers, and surround mixing engineers under FEA-SD.",
+      "Loudness & Mix Standards: Instituted LUFS and theatrical surround mastering benchmarks for Uttarakhand films."
     ]
   },
   "Raghavendra Joshi": {
     "role": "Lead Sound Designer",
     "contributions": [
-      "Theatrical Soundscape Architecture: Designed layered ambient beds, cinematic impacts, and signature SFX for regional features.",
-      "Pro Tools SFX Libraries: Built curated Himalayan environmental sound packs for FEA-SD members."
+      "Theatrical Soundscapes: Designed layered ambient beds, cinematic impacts, and signature SFX for regional features.",
+      "Pro Tools SFX Vault: Built curated Himalayan environmental sound packs for FEA-SD members."
     ]
   },
   "Devansh Nautiyal": {
     "role": "Senior Foley Artist",
     "contributions": [
-      "Organic Foley Staging & Acoustic Sync: Recorded frame-accurate footsteps, prop interactions, and natural mountain textures.",
-      "Studio Foley Pit Standards: Elevated physical sonic realism across Uttarakhand post-production."
+      "Organic Foley Craft: Recorded frame-accurate footsteps, prop interactions, and natural mountain textures.",
+      "Foley Pit Standards: Elevated physical sonic realism across Uttarakhand post-production."
     ]
   },
   "Shreya Semwal": {
     "role": "Dialogue & ADR Editor",
     "contributions": [
-      "Location Dialogue Restoration & ADR: Cleaned outdoor wind/noise artifacts using iZotope RX and integrated seamless ADR loops.",
-      "Vocal Clarity Standards: Preserved natural actor performances recorded across challenging outdoor terrains."
+      "Dialogue & ADR Cleanup: Cleaned outdoor wind/noise artifacts using iZotope RX and integrated seamless ADR loops.",
+      "Location Vocal Clarity: Preserved natural actor performances recorded across challenging outdoor terrains."
     ]
   },
   "Manish Kandari": {
     "role": "Re-Recording & Surround Mixer",
     "contributions": [
-      "5.1 / 7.1 Theatrical Surround Mixing: Balanced dialogue, foley, SFX, and scores to -24 LKFS broadcast and cinema standards.",
+      "5.1 / 7.1 Surround Mix: Balanced dialogue, foley, SFX, and scores to -24 LKFS broadcast and cinema standards.",
       "Final Stem Mastering: Delivered multiplex-ready and OTT-compliant final audio mixes."
     ]
   },
   "Aarav Uniyal": {
     "role": "Background Score (BGM) Composer",
     "contributions": [
-      "Original Theatrical Background Scores: Composed orchestral and Garhwali-Kumaoni folk-hybrid scores for regional films.",
-      "Independent Composer Onboarding: Helped unite regional music producers under FEA-SD."
+      "Original Film Scores: Composed orchestral and Garhwali-Kumaoni folk-hybrid scores for regional films.",
+      "Composer Onboarding: Helped unite regional music producers under FEA-SD."
     ]
   },
   "Kanika Bahuguna": {
     "role": "Audio Mastering Engineer",
     "contributions": [
-      "Broadcast & OTT Loudness Mastering: Verified integrated LUFS, true-peak limits, and stem integrity for digital releases.",
-      "Streaming Audio Compliance: Eliminated loudness rejection issues across YouTube cinema and OTT platforms."
+      "LUFS Loudness Mastering: Verified integrated LUFS, true-peak limits, and stem integrity for digital releases.",
+      "Streaming Audio QC: Eliminated loudness rejection issues across YouTube cinema and OTT platforms."
     ]
   },
   "Siddharth Gairola": {
     "role": "Spatial & Dolby Atmos Specialist",
     "contributions": [
-      "Dolby Atmos & 3D Spatial Audio Mixing: Engineered object-based surround mixes and binaural headphone fold-downs.",
-      "Next-Gen Spatial Workflows: Introduced immersive audio positioning to Uttarakhand studios."
+      "Dolby Atmos Mixing: Engineered object-based surround mixes and binaural headphone fold-downs.",
+      "3D Spatial Workflows: Introduced immersive audio positioning to Uttarakhand studios."
     ]
   },
   "Yashika Dobhal": {
     "role": "Sync & Location Sound Lead",
     "contributions": [
-      "Multi-Track Location Sound & Timecode Sync: Captured clean production dialogue and jammed timecode on set for zero-drift edits.",
-      "Field Recording Protocols: Standardized on-set mic placement and sound report logs."
+      "Location Sound & Sync: Captured clean production dialogue and jammed timecode on set for zero-drift edits.",
+      "Field Sound Protocols: Standardized on-set mic placement and sound report logs."
     ]
   },
   "Sunita Dandriyal": {
     "role": "Director of VFX & CGI",
     "contributions": [
-      "VFX & CGI Wing Architecture: Established standardized Nuke compositing, 3D matchmove, and AI visual workflow protocols across Uttarakhand.",
-      "Regional VFX Mentorship: Trained emerging compositors and rotoscoping artists for theatrical and OTT deliverables."
+      "VFX Wing Architecture: Established standardized Nuke compositing, 3D matchmove, and AI visual workflow protocols across Uttarakhand.",
+      "VFX Mentorship: Trained emerging compositors and rotoscoping artists for theatrical and OTT deliverables."
     ]
   },
   "Prashant": {
     "role": "Lead Motion & Title Animator",
     "contributions": [
-      "Theatrical Opening Title Animation: Directed high-impact 2D/3D title sequences and kinetic motion packages under FEA-VX.",
-      "Keyframe Choreography Standards: Mentored motion artists on smooth graph-editor easing and visual rhythm."
+      "Opening Title Motion: Directed high-impact 2D/3D title sequences and kinetic motion packages under FEA-VX.",
+      "Keyframe Choreography: Mentored motion artists on smooth graph-editor easing and visual rhythm."
     ]
   },
   "Arjun Bisht": {
     "role": "Lead 3D & CGI Generalist",
     "contributions": [
-      "3D CGI Asset & Environment Production: Built photorealistic 3D models, volumetric scenes, and CGI shots in Blender and Unreal.",
-      "CGI Pipeline Mentorship: Trained regional artists in 3D scene optimization and rendering."
+      "3D CGI & Environments: Built photorealistic 3D models, volumetric scenes, and CGI shots in Blender and Unreal.",
+      "3D Pipeline Mentorship: Trained regional artists in 3D scene optimization and rendering."
     ]
   },
   "Keshav Rawat": {
     "role": "Camera Matchmove & Tracking Lead",
     "contributions": [
-      "Sub-Pixel 3D Camera Matchmove: Solved complex handheld camera tracks and planar inserts in SynthEyes and Mocha Pro.",
-      "VFX Tracking Precision: Enabled seamless 3D CGI and set-extension locking on live-action plates."
+      "3D Camera Matchmove: Solved complex handheld camera tracks and planar inserts in SynthEyes and Mocha Pro.",
+      "Planar & Camera Tracking: Enabled seamless 3D CGI and set-extension locking on live-action plates."
     ]
   },
   "Vikrant Rawat": {
     "role": "Senior Nuke Compositor",
     "contributions": [
-      "Senior Nuke Node Compositing: Integrated multi-pass CG renders, chroma-key plates, and atmospheric depth into final shots.",
-      "Compositing Quality Benchmarks: Standardized ACES color-managed Nuke scripts across FEA-VX."
+      "Nuke Node Compositing: Integrated multi-pass CG renders, chroma-key plates, and atmospheric depth into final shots.",
+      "Compositing Standards: Standardized ACES color-managed Nuke scripts across FEA-VX."
     ]
   },
   "Tanya Bisht": {
     "role": "Rotoscoping & Clean-Up Lead",
     "contributions": [
-      "Frame-Accurate Rotoscoping & Wire Removal: Led Silhouette roto mattes, rig clean-ups, and invisible clean-plate reconstruction.",
-      "Clean-Plate Prep Workflows: Delivered hair-detail mattes for complex compositing shots."
+      "Rotoscoping & Clean-Up: Led Silhouette roto mattes, rig clean-ups, and invisible clean-plate reconstruction.",
+      "Clean-Plate Workflows: Delivered hair-detail mattes for complex compositing shots."
     ]
   },
   "Harshita Negi": {
     "role": "AI Visual Workflow Specialist",
     "contributions": [
-      "Ethical AI Visual & ComfyUI Workflows: Integrated neural upscaling, AI pre-viz, and assisted roto into modern VFX pipelines.",
-      "AI Tool Benchmarking: Trained FEA-VX members on responsible generative visual tools."
+      "AI & ComfyUI Pipelines: Integrated neural upscaling, AI pre-viz, and assisted roto into modern VFX pipelines.",
+      "Generative AI Workflows: Trained FEA-VX members on responsible generative visual tools."
     ]
   },
   "Nitin Bhatt": {
     "role": "FX & Houdini Simulation Artist",
     "contributions": [
-      "Procedural Houdini FX Simulations: Created realistic mountain mist, snow, fire, and particle simulations for cinema.",
+      "Houdini FX Simulations: Created realistic mountain mist, snow, fire, and particle simulations for cinema.",
       "Dynamic FX Caching: Optimized VDB simulation pipelines for studio workstations."
     ]
   },
   "Saurav Joshi": {
     "role": "CG Lighting & LookDev Lead",
     "contributions": [
-      "HDRI CG Lighting & ACES LookDev: Matched on-set HDRI lighting probes with 3D renders for photorealistic integration.",
-      "Render Pass Optimization: Streamlined multi-AOV lighting deliverables for Nuke compositors."
+      "HDRI Lighting & LookDev: Matched on-set HDRI lighting probes with 3D renders for photorealistic integration.",
+      "AOV Render Optimization: Streamlined multi-AOV lighting deliverables for Nuke compositors."
     ]
   },
   "Devansh Bhatt": {
     "role": "Director of Editing Craft & Finishing",
     "contributions": [
-      "Top-3 Editing Pillars Architecture: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under FEA-EC.",
-      "Finishing Pipeline Discipline: Standardized cut-to-grade and final delivery handoffs for regional productions."
+      "Editing Craft Pillars: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under FEA-EC.",
+      "Finishing Pipeline: Standardized cut-to-grade and final delivery handoffs for regional productions."
     ]
   },
   "Kavya Rawat": {
     "role": "Lead Narrative Cut & Pacing Editor",
     "contributions": [
       "Narrative Cut & Pacing: Sculpted emotional arc, scene rhythm, and dramatic tension across feature and short timelines.",
-      "Rough-to-Fine Cut Precision: Refined pacing beats so every cut serves story momentum."
+      "Rough-to-Fine Cuts: Refined pacing beats so every cut serves story momentum."
     ]
   },
   "Siddharth Joshi": {
     "role": "Senior Story & Rhythm Assembly Editor",
     "contributions": [
-      "Story & Rhythm Assembly: Built tight scene assemblies and dialogue/action tempo across multi-reel edits.",
-      "Cut Continuity: Maintained clean dramatic beats from assembly through picture lock."
+      "Story & Rhythm Cuts: Built tight scene assemblies and dialogue/action tempo across multi-reel edits.",
+      "Editorial Continuity: Maintained clean dramatic beats from assembly through picture lock."
     ]
   },
   "Megha Bisht": {
     "role": "Lead Color Grading & DI Artist",
     "contributions": [
-      "Color Grading & DI Finishing: Crafted cinema-grade tonal palettes, skin-tone balance, and mood consistency in DI.",
+      "DI Color Finishing: Crafted cinema-grade tonal palettes, skin-tone balance, and mood consistency in DI.",
       "Finishing Look Control: Delivered calibrated visual looks across theatrical and digital masters."
     ]
   },
@@ -479,20 +479,20 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     "role": "HDR / SDR LookDev & Finishing Colorist",
     "contributions": [
       "HDR / SDR LookDev: Built camera-matched look profiles and highlight/shadow roll-off across HDR and SDR deliverables.",
-      "Finishing Consistency: Ensured unified color response across sequences and camera sources."
+      "Color Consistency: Ensured unified color response across sequences and camera sources."
     ]
   },
   "Aarohi Negi": {
     "role": "Lead Sound Sync & Mix Integrator",
     "contributions": [
-      "Sound Sync & Mix Integration: Aligned dialogue sync, SFX stems, and music levels with picture cuts before final export.",
-      "Sonic Clarity Check: Prevented phase, sync, or level jumps during timeline finishing."
+      "Sound Sync & Mix: Aligned dialogue sync, SFX stems, and music levels with picture cuts before final export.",
+      "Audio-Cut Clarity: Prevented phase, sync, or level jumps during timeline finishing."
     ]
   },
   "Harshvardhan Pant": {
     "role": "Motion Titles & Kinetic Typography Lead",
     "contributions": [
-      "Motion Titles & Kinetic Typography: Designed clean title cards, lower-thirds, and motion accents integrated with edit pacing.",
+      "Motion Titles & Type: Designed clean title cards, lower-thirds, and motion accents integrated with edit pacing.",
       "Title Finishing: Kept motion graphics crisp and readable over graded picture."
     ]
   },
@@ -500,91 +500,91 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     "role": "Cut-to-Color Conform & XML Specialist",
     "contributions": [
       "Cut-to-Color Conform: Executed accurate EDL/XML roundtrips and frame-accurate conform between edit and grade.",
-      "Version Tracking: Kept reel timings and shot counts synchronized across finishing stages."
+      "Reel Version Tracking: Kept reel timings and shot counts synchronized across finishing stages."
     ]
   },
   "Prateek Uniyal": {
     "role": "Trailer, Teaser & Promo Cut Specialist",
     "contributions": [
-      "Trailer, Teaser & Promo Cuts: Built punchy hook structures, pacing builds, and sound/title hits for promo releases.",
-      "Promotional Finishing: Tuned high-impact cutdowns tailored for audience retention."
+      "Trailers & Promo Cuts: Built punchy hook structures, pacing builds, and sound/title hits for promo releases.",
+      "Promo Cut Finishing: Tuned high-impact cutdowns tailored for audience retention."
     ]
   },
   "Tanvi Dobhal": {
     "role": "Master QC & Final Delivery Engineer",
     "contributions": [
       "Master QC & Delivery: Checked frame rates, loudness, resolution, and export integrity prior to final release.",
-      "Delivery Standards: Maintained clean master checklists across finishing deliverables."
+      "Delivery Checklist: Maintained clean master checklists across finishing deliverables."
     ]
   },
   "Ritika Nautiyal": {
     "role": "Director of Graphic Craft & Visual Identity",
     "contributions": [
-      "Top-3 Graphic Pillars Architecture: United Key Art & Poster Design, Typography & Brand Identity, and Layout & Visual Composition under FEA-GC.",
-      "Visual System Standards: Established cohesive poster, title, and layout guidelines across regional releases."
+      "Graphic Craft Pillars: United Key Art & Poster Design, Typography & Brand Identity, and Layout & Visual Composition under FEA-GC.",
+      "Visual System Rules: Established cohesive poster, title, and layout guidelines across regional releases."
     ]
   },
   "Aryan Semwal": {
     "role": "Lead Key Art & Theatrical Poster Designer",
     "contributions": [
-      "Key Art & Theatrical Posters: Designed flagship theatrical one-sheets, teaser posters, and digital key art.",
-      "Visual Hook Composition: Crafted iconic focal hierarchy for film and web releases."
+      "Key Art & Posters: Designed flagship theatrical one-sheets, teaser posters, and digital key art.",
+      "Key Art Hierarchy: Crafted iconic focal hierarchy for film and web releases."
     ]
   },
   "Nandini Pant": {
     "role": "Senior Campaign & Cover Art Designer",
     "contributions": [
       "Campaign & Cover Art: Produced cohesive promotional rollouts, album covers, and digital banners.",
-      "Multi-Format Adaptation: Maintained visual consistency across vertical and widescreen formats."
+      "Multi-Format Key Art: Maintained visual consistency across vertical and widescreen formats."
     ]
   },
   "Karan Bisht": {
     "role": "Lead Typography & Custom Lettering Artist",
     "contributions": [
-      "Typography & Custom Lettering: Crafted bespoke Hindi, Garhwali, Kumaoni, and English title logotypes.",
-      "Type Hierarchy: Defined expressive display typography for theatrical and digital titles."
+      "Typography & Lettering: Crafted bespoke Hindi, Garhwali, Kumaoni, and English title logotypes.",
+      "Display Type Hierarchy: Defined expressive display typography for theatrical and digital titles."
     ]
   },
   "Shruti Kandari": {
     "role": "Brand Identity & Visual System Architect",
     "contributions": [
-      "Brand Identity & Visual Systems: Built unified logos, color palettes, and style guides for studios and productions.",
-      "Identity Governance: Ensured consistent visual language across print and digital touchpoints."
+      "Brand Identity Systems: Built unified logos, color palettes, and style guides for studios and productions.",
+      "Brand Consistency: Ensured consistent visual language across print and digital touchpoints."
     ]
   },
   "Manan Joshi": {
     "role": "Lead Editorial Layout & Grid Designer",
     "contributions": [
-      "Editorial Layout & Grid Systems: Structured clean multi-page lookbooks, pitch decks, and festival brochures.",
-      "Balanced Grid Precision: Applied Swiss-grid spacing and alignment across visual publications."
+      "Editorial Grid Layout: Structured clean multi-page lookbooks, pitch decks, and festival brochures.",
+      "Swiss-Grid Precision: Applied Swiss-grid spacing and alignment across visual publications."
     ]
   },
   "Pallavi Rawat": {
     "role": "Senior Digital Illustration & Concept Lead",
     "contributions": [
-      "Digital Illustration & Concept Art: Created custom vector and painted illustrations for posters and title sequences.",
-      "Visual Storytelling Art: Developed bespoke character and scenic artwork."
+      "Illustration & Concept: Created custom vector and painted illustrations for posters and title sequences.",
+      "Visual Storytelling: Developed bespoke character and scenic artwork."
     ]
   },
   "Yashvardhan Negi": {
     "role": "Visual Composition & Photo-Manipulation Artist",
     "contributions": [
-      "Visual Composition & Photo-Manipulation: Blended multi-layer composites, lighting grades, and atmospheric depth for key art.",
-      "Retouching Polish: Delivered clean high-resolution composite artwork."
+      "Photo Compositing: Blended multi-layer composites, lighting grades, and atmospheric depth for key art.",
+      "Composite Polish: Delivered clean high-resolution composite artwork."
     ]
   },
   "Ankita Bahuguna": {
     "role": "Packaging, Print & Pre-Press Specialist",
     "contributions": [
-      "Packaging, Print & Pre-Press: Prepared CMYK print-ready files, bleed margins, and physical collateral specs.",
-      "Print Quality Assurance: Ensured color accuracy across physical banners, cards, and sleeves."
+      "Print & Pre-Press: Prepared CMYK print-ready files, bleed margins, and physical collateral specs.",
+      "Print QA Standards: Ensured color accuracy across physical banners, cards, and sleeves."
     ]
   },
   "Dhruv Gairola": {
     "role": "Motion Graphic & Title Card Stylist",
     "contributions": [
-      "Motion Graphic & Title Card Styling: Translated static key art and typography into animated title cards.",
-      "Visual Continuity: Kept animated graphic stings aligned with poster brand identity."
+      "Title Card Motion: Translated static key art and typography into animated title cards.",
+      "Motion Brand Continuity: Kept animated graphic stings aligned with poster brand identity."
     ]
   }
 };
@@ -623,19 +623,19 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   };
 
   const EXECUTIVE_COUNCIL_LIST = [
-    { name: "Shivani Joshi", role: "Chairperson (Executive Council)", id: "FEA-GD5786", councilContrib: "Executive Council Chairmanship & Strategic Alignment: Presided over Executive Council sessions, inter-wing policy approvals, and unified institutional governance across Uttarakhand." },
-    { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)", id: "FEA-ED2322", councilContrib: "Executive Council Vice Chairmanship & Cross-Wing Expansion: Co-led council initiatives, technical directorate scaling, and state-wide post-production unification." },
-    { name: "Narendra Negi", role: "Director of Founding & Policy", id: "FEA-CC2951", councilContrib: "Foundational Charter & Institutional Policy Governance: Guided foundational association principles, long-term policy direction, and state-level guild representation." },
-    { name: "Ronish", role: "Director of Operations", id: "FEA-CC6234", councilContrib: "Council Operational Governance & Studio Standards: Directed operational execution, inter-wing workflows, and standardized commercial pay charters." },
-    { name: "Sunita Dandriyal", role: "Director of Council Coordination", id: "FEA-VX6577", councilContrib: "Inter-Council Execution & Technical Review Cycles: Coordinated council-backed initiatives, review benchmarks, and VFX/Motion wing integration." },
-    { name: "Mallika Arora", role: "Director of Member Standards", id: "FEA-SD2250", councilContrib: "Professional Member Benchmarks & Guild Quality Standards: Established member quality guidelines, conduct benchmarks, and Audio & Sound wing standards." },
-    { name: "Sneha Rana", role: "Director of Outreach & Programs", id: "FEA-GD3190", councilContrib: "State-Wide Creative Outreach & Community Programs: Led council-backed outreach initiatives, artist mentorship programs, and regional engagement." },
-    { name: "Sumit", role: "Director of Governance & FEA Office", id: "FEA-CC2681", councilContrib: "Executive Secretariat & Official Directives Governance: Managed formal council resolutions, official directives, and institutional documentation records." },
-    { name: "Hemchand Pandey", role: "Director of Regional Chapters", id: "FEA-CC9385", councilContrib: "District Chapter Unification Across Garhwal & Kumaon: Connected regional chapters and district-level post-production networks under the Executive Council." },
-    { name: "Priya Rawat", role: "Director of Legal & Rights Governance", id: "FEA-CC9042", councilContrib: "Creator Rights, Contracts & Legal Compliance Charter: Safeguarded member contracts, credit protection policies, and legal governance across Uttarakhand." },
-    { name: "Rohit Chauhan", role: "Director of Registry & Member Affairs", id: "FEA-CC8226", councilContrib: "Unified Single-ID Registry & 2027 Verification Audits: Oversaw official member registry validation, credential audits, and member affairs." },
-    { name: "Vivek Singh", role: "Director of Events & Gala Operations", id: "FEA-CC4931", councilContrib: "Annual Awards Gala & State-Wide Showreel Operations: Directed flagship council events, annual gala logistics, and regional technical clinics." },
-    { name: "Neha Karki", role: "Director of Public Relations & Partnerships", id: "FEA-CC1041", councilContrib: "Production House Alliances & Media Communications: Led external partnerships, press relations, and institutional outreach for FEA Uttarakhand." }
+    { name: "Shivani Joshi", role: "Chairperson (Executive Council)", id: "FEA-GD5786", councilContrib: "Council Chairmanship: Presided over Executive Council sessions, inter-wing policy approvals, and unified institutional governance across Uttarakhand." },
+    { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)", id: "FEA-ED2322", councilContrib: "Council Vice Chair: Co-led council initiatives, technical directorate scaling, and state-wide post-production unification." },
+    { name: "Narendra Negi", role: "Director of Founding & Policy", id: "FEA-CC2951", councilContrib: "Charter & Policy: Guided foundational association principles, long-term policy direction, and state-level guild representation." },
+    { name: "Ronish", role: "Director of Operations", id: "FEA-CC6234", councilContrib: "Operations Governance: Directed operational execution, inter-wing workflows, and standardized commercial pay charters." },
+    { name: "Sunita Dandriyal", role: "Director of Council Coordination", id: "FEA-VX6577", councilContrib: "Council Coordination: Coordinated council-backed initiatives, review benchmarks, and VFX/Motion wing integration." },
+    { name: "Mallika Arora", role: "Director of Member Standards", id: "FEA-SD2250", councilContrib: "Member Standards: Established member quality guidelines, conduct benchmarks, and Audio & Sound wing standards." },
+    { name: "Sneha Rana", role: "Director of Outreach & Programs", id: "FEA-GD3190", councilContrib: "Outreach & Programs: Led council-backed outreach initiatives, artist mentorship programs, and regional engagement." },
+    { name: "Sumit", role: "Director of Governance & FEA Office", id: "FEA-CC2681", councilContrib: "Governance & Office: Managed formal council resolutions, official directives, and institutional documentation records." },
+    { name: "Hemchand Pandey", role: "Director of Regional Chapters", id: "FEA-CC9385", councilContrib: "Regional Chapters: Connected regional chapters and district-level post-production networks under the Executive Council." },
+    { name: "Priya Rawat", role: "Director of Legal & Rights Governance", id: "FEA-CC9042", councilContrib: "Legal & Rights Charter: Safeguarded member contracts, credit protection policies, and legal governance across Uttarakhand." },
+    { name: "Rohit Chauhan", role: "Director of Registry & Member Affairs", id: "FEA-CC8226", councilContrib: "Registry & ID Audits: Oversaw official member registry validation, credential audits, and member affairs." },
+    { name: "Vivek Singh", role: "Director of Events & Gala Operations", id: "FEA-CC4931", councilContrib: "Awards Gala & Events: Directed flagship council events, annual gala logistics, and regional technical clinics." },
+    { name: "Neha Karki", role: "Director of Public Relations & Partnerships", id: "FEA-CC1041", councilContrib: "PR & Partnerships: Led external partnerships, press relations, and institutional outreach for FEA Uttarakhand." }
   ];
 
   // Exception rule: Narendra Negi's post ALWAYS shows "President"
@@ -759,27 +759,277 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     return `${String(dt.getDate()).padStart(2, "0")} ${MONTHS_UP[dt.getMonth()]} ${dt.getFullYear()}`;
   }
 
-  // Contribution-specific dates: 4-5 days AFTER the corresponding association certificate date
-  function getIndividualContributionDate(title, detail) {
-    const text = `${title || ""} ${detail || ""}`.toLowerCase();
-    // Network unification / 15,000+ association certificate is 07 DEC 2026 -> +5 days = 12 DEC 2026
-    if (/network growth|15,000\+|network unification/.test(text)) {
-      return addDaysFormatted(2026, 11, 7, 5); // 12 DEC 2026
+  const FEA_CATEGORY_CONTRIB_DATES = {
+  "narendra negi||foundational establishment (2021)": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "17 AUG 2025"
+  },
+  "narendra negi||state-wide policy & governance": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "18 AUG 2025"
+  },
+  "ronish||commercial pay standardization": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "19 AUG 2025"
+  },
+  "ronish||inter-directorate operations": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "20 AUG 2025"
+  },
+  "sumit||fea office governance": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "17 AUG 2025"
+  },
+  "sumit||institutional audits": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "18 AUG 2025"
+  },
+  "hemchand pandey||kumaon chapter expansion": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "19 AUG 2025"
+  },
+  "hemchand pandey||member onboarding & support": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "20 AUG 2025"
+  },
+  "karanveer rawat||fea office & documentation governance": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "karanveer rawat||all-wing fea office alignment": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "sarvesh kushwaha||exponential network growth": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "18 AUG 2025"
+  },
+  "sarvesh kushwaha||170 gb resource library": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "20 AUG 2025"
+  },
+  "raghavendra negi||studio pipeline coordination": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "raghavendra negi||editorial quality audits": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "tanmay pant||acescct & hdr pipeline architecture": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "tanmay pant||custom show lut engineering": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "ritika bisht||multi-camera shot matching": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "ritika bisht||rec.709 finishing support": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "deepak||post-production workflow design": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "deepak||technical troubleshooting": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "sneha rana||multi-platform campaign execution": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "17 AUG 2025"
+  },
+  "sneha rana||creative pipeline coordination": {
+    "feaDate": "13 AUG 2025",
+    "issueDate": "18 AUG 2025"
+  },
+  "harshit kandpal||procedural pbr shader libraries": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "harshit kandpal||3d lookdev standardization": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "raghavendra joshi||theatrical soundscape architecture": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "raghavendra joshi||pro tools sfx libraries": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "devansh nautiyal||organic foley staging & acoustic sync": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "devansh nautiyal||studio foley pit standards": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "shreya semwal||location dialogue restoration & adr": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "shreya semwal||vocal clarity standards": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "manish kandari||5.1 / 7.1 theatrical surround mixing": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "manish kandari||final stem mastering": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "aarav uniyal||original theatrical background scores": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "aarav uniyal||independent composer onboarding": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "kanika bahuguna||broadcast & ott loudness mastering": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "kanika bahuguna||streaming audio compliance": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "siddharth gairola||dolby atmos & 3d spatial audio mixing": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "siddharth gairola||next-gen spatial workflows": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "yashika dobhal||multi-track location sound & timecode sync": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "yashika dobhal||field recording protocols": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "prashant||theatrical opening title animation": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "prashant||keyframe choreography standards": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "arjun bisht||3d cgi asset & environment production": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "arjun bisht||cgi pipeline mentorship": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "keshav rawat||sub-pixel 3d camera matchmove": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "keshav rawat||vfx tracking precision": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "vikrant rawat||senior nuke node compositing": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "vikrant rawat||compositing quality benchmarks": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "tanya bisht||frame-accurate rotoscoping & wire removal": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "tanya bisht||clean-plate prep workflows": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "harshita negi||ethical ai visual & comfyui workflows": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "harshita negi||ai tool benchmarking": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  },
+  "nitin bhatt||procedural houdini fx simulations": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "17 DEC 2026"
+  },
+  "nitin bhatt||dynamic fx caching": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "18 DEC 2026"
+  },
+  "saurav joshi||hdri cg lighting & aces lookdev": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "19 DEC 2026"
+  },
+  "saurav joshi||render pass optimization": {
+    "feaDate": "13 DEC 2026",
+    "issueDate": "20 DEC 2026"
+  }
+};
+
+  // Matches the person's key contribution in their dossier to the matching category certificate in Certifications tab,
+  // and issues the individual's certificate strictly within 1 week (+3 to +6 days) AFTER FEA received that category certificate.
+  function getIndividualContributionDate(personName, title, detail, primaryDir, itemIdx) {
+    const pLow = String(personName || "").trim().toLowerCase();
+    const tLow = String(title || "").trim().toLowerCase();
+    const dLow = String(detail || "").trim().toLowerCase();
+    const dirLow = String(primaryDir || "").trim().toLowerCase();
+
+    // 1. Direct match from Certifications tab key contribution record
+    const directKey = `${pLow}||${tLow}`;
+    if (FEA_CATEGORY_CONTRIB_DATES[directKey]) {
+      return FEA_CATEGORY_CONTRIB_DATES[directKey].issueDate;
     }
-    // 170 GB resource library -> +4 days after 07 DEC 2026 = 11 DEC 2026
-    if (/170 gb|resource library/.test(text)) {
-      return addDaysFormatted(2026, 11, 7, 4); // 11 DEC 2026
+
+    // 2. Partial match on contribution title/detail for same person in Certifications tab
+    for (const [k, v] of Object.entries(FEA_CATEGORY_CONTRIB_DATES)) {
+      const [rkPerson, rkTitle] = k.split("||");
+      if (rkPerson === pLow && (tLow.includes(rkTitle) || rkTitle.includes(tLow) || dLow.includes(rkTitle))) {
+        return v.issueDate;
+      }
     }
-    // 2027 New Directorates Expansion notice passed 09 DEC 2026 -> +4 days = 13 DEC 2026
-    if (/2027 new directorates|expansion/.test(text)) {
-      return addDaysFormatted(2026, 11, 9, 4); // 13 DEC 2026
+
+    // 3. Directorate / category-based FEA date + within 1 week (+3 to +6 days)
+    const offset = 3 + ((Number(itemIdx) || 0) % 4);
+    if (/15,000\+|network growth|network unification/.test(`${tLow} ${dLow}`)) {
+      return addDaysFormatted(2026, 11, 7, offset); // FEA 07 DEC 2026 -> within 1 week
     }
-    // Foundational / Governance / Pay / Operations / Kumaon / Campaign milestones (association 13 AUG 2025 -> +5 days = 18 AUG 2025)
-    if (/foundational|state-wide policy|commercial pay|inter-directorate|fea office governance|institutional audits|kumaon chapter|member onboarding|multi-platform campaign|creative pipeline/.test(text)) {
-      return addDaysFormatted(2025, 7, 13, 5); // 18 AUG 2025
+    if (/170 gb|resource library/.test(`${tLow} ${dLow}`)) {
+      return addDaysFormatted(2026, 11, 7, offset); // FEA 07 DEC 2026 -> within 1 week
     }
-    // Other directorate & technical contributions (association 05 DEC 2026 -> +4 days = 09 DEC 2026)
-    return addDaysFormatted(2026, 11, 5, 4); // 09 DEC 2026
+    if (/foundational|state-wide policy|commercial pay|fea office governance|institutional audits|kumaon|campaign/.test(`${tLow} ${dLow}`)) {
+      return addDaysFormatted(2025, 7, 13, offset); // FEA 13 AUG 2025 -> within 1 week
+    }
+    if (/audio|sound|foley|dialogue|surround|bgm|mastering|atmos/.test(`${dirLow} ${tLow} ${dLow}`)) {
+      return addDaysFormatted(2026, 11, 6, offset); // Audio & Sound FEA date -> within 1 week
+    }
+    if (/vfx|cgi|motion|nuke|matchmove|rotoscoping|houdini|lighting/.test(`${dirLow} ${tLow} ${dLow}`)) {
+      return addDaysFormatted(2026, 11, 6, offset); // VFX & Motion FEA date -> within 1 week
+    }
+    if (/creative|graphic|shader|layout|virtual set|concept|calligraph/.test(`${dirLow} ${tLow} ${dLow}`)) {
+      return addDaysFormatted(2026, 11, 5, offset); // Creative FEA date -> within 1 week
+    }
+
+    return addDaysFormatted(2026, 11, 5, offset);
   }
 
   let customMemberCerts = [];
@@ -883,7 +1133,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
 
       items.forEach((it, idx) => {
         const certId = buildCertCode(`${name}|${p.memberId}|${it.title}|${idx}`);
-        const issueDate = getIndividualContributionDate(it.title, it.detail);
+        const issueDate = getIndividualContributionDate(p.name, it.title, it.detail, primaryDir, idx);
         certs.push({
           certId,
           memberId: p.memberId,
@@ -976,36 +1226,201 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.restore();
   }
 
-  function drawQrMatrix(ctx, x, y, size, seedStr) {
-    const cells = 21;
-    const cs = size / cells;
-    let hash = 2166136261;
-    for (let i = 0; i < seedStr.length; i++) {
-      hash ^= seedStr.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    const finder = (fx, fy) => {
-      ctx.fillStyle = "#092631";
-      ctx.fillRect(x + fx * cs, y + fy * cs, 7 * cs, 7 * cs);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(x + (fx + 1) * cs, y + (fy + 1) * cs, 5 * cs, 5 * cs);
-      ctx.fillStyle = "#092631";
-      ctx.fillRect(x + (fx + 2) * cs, y + (fy + 2) * cs, 3 * cs, 3 * cs);
+  // Real scannable QR Code encoder (ISO/IEC 18004, Version 3 29x29, Byte mode, Mask 0)
+  function buildRealQrMatrix(text) {
+    const N = 29;
+    const mat = Array.from({ length: N }, () => Array(N).fill(null));
+    const isFunc = Array.from({ length: N }, () => Array(N).fill(false));
+
+    const setMod = (r, c, dark, func = true) => {
+      if (r >= 0 && r < N && c >= 0 && c < N) {
+        mat[r][c] = dark ? 1 : 0;
+        if (func) isFunc[r][c] = true;
+      }
     };
+
+    const placeFinder = (tr, tc) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = tr + r, cc = tc + c;
+          if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
+          const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const border = r === 0 || r === 6 || c === 0 || c === 6;
+          const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+          setMod(rr, cc, inBox && (border || inner), true);
+        }
+      }
+    };
+
+    placeFinder(0, 0);
+    placeFinder(0, N - 7);
+    placeFinder(N - 7, 0);
+
+    // Alignment pattern at (22, 22) for Version 3
+    const ar = 22, ac = 22;
+    for (let r = -2; r <= 2; r++) {
+      for (let c = -2; c <= 2; c++) {
+        const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+        setMod(ar + r, ac + c, dark, true);
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < N - 8; i++) {
+      const dark = i % 2 === 0;
+      setMod(6, i, dark, true);
+      setMod(i, 6, dark, true);
+    }
+    setMod(N - 8, 8, true, true);
+
+    // GF(256) with primitive polynomial 0x11d for Reed-Solomon ECC (Version 3-M has 55 total codewords, 41 data + 14 ECC)
+    const exp = new Array(256), log = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      exp[i] = x;
+      log[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+
+    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : exp[(log[a] + log[b]) % 255];
+
+    const rsGenPoly = (eccLen) => {
+      let poly = [1];
+      for (let i = 0; i < eccLen; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= gfMul(poly[j], exp[i]);
+        }
+        poly = next;
+      }
+      return poly.slice(1);
+    };
+
+    const rsEcc = (data, eccLen) => {
+      const gen = rsGenPoly(eccLen);
+      const rem = new Array(eccLen).fill(0);
+      for (let i = 0; i < data.length; i++) {
+        const factor = data[i] ^ rem[0];
+        rem.shift();
+        rem.push(0);
+        for (let j = 0; j < eccLen; j++) {
+          rem[j] ^= gfMul(gen[j], factor);
+        }
+      }
+      return rem;
+    };
+
+    // Encode byte mode payload into bits
+    const bytes = [];
+    const utf8 = unescape(encodeURIComponent(String(text || "https://fea-uttarakhand.github.io/verify.html")));
+    for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
+
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1);
+    };
+
+    // Mode 0100 (byte) + 8-bit char count for Version 3
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    bytes.forEach(byte => pushBits(byte, 8));
+
+    const totalDataBytes = 55; // Version 3-M total codewords = 70, 55 data + 15 ECC
+    const eccLen = 15;
+    const maxDataBits = totalDataBytes * 8;
+    const termLen = Math.min(4, maxDataBits - bits.length);
+    if (termLen > 0) pushBits(0, termLen);
+    while (bits.length % 8 !== 0 && bits.length < maxDataBits) bits.push(0);
+
+    const dataBytes = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let byte = 0;
+      for (let k = 0; k < 8; k++) byte = (byte << 1) | (bits[i + k] || 0);
+      dataBytes.push(byte);
+    }
+    const pads = [0xec, 0x11];
+    let pIdx = 0;
+    while (dataBytes.length < totalDataBytes) {
+      dataBytes.push(pads[pIdx % 2]);
+      pIdx++;
+    }
+
+    const eccBytes = rsEcc(dataBytes, eccLen);
+    const fullCodewords = [...dataBytes, ...eccBytes];
+    const cwBits = [];
+    fullCodewords.forEach(cw => {
+      for (let b = 7; b >= 0; b--) cwBits.push((cw >>> b) & 1);
+    });
+
+    // Place data bits in zig-zag columns from right to left
+    let bitIdx = 0;
+    let upward = true;
+    for (let col = N - 1; col >= 1; col -= 2) {
+      if (col === 6) col = 5;
+      for (let step = 0; step < N; step++) {
+        const r = upward ? (N - 1 - step) : step;
+        for (let cOff = 0; cOff >= -1; cOff--) {
+          const c = col + cOff;
+          if (!isFunc[r][c]) {
+            const bit = cwBits[bitIdx++] || 0;
+            // Mask 0: (r + c) % 2 === 0
+            const masked = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+            mat[r][c] = masked;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Format info for M (00) + Mask 0 (000) -> 5-bit value 0b00000 with BCH(15,5) generator 0x537 and mask 0x5412
+    const fmtData = 0b00000;
+    let d = fmtData << 10;
+    const g = 0x537;
+    for (let i = 14; i >= 10; i--) {
+      if ((d >>> i) & 1) d ^= (g << (i - 10));
+    }
+    const fmtBits = (((fmtData << 10) | d) ^ 0x5412) & 0x7fff;
+
+    const getFmtBit = (idx) => ((fmtBits >>> (14 - idx)) & 1) === 1;
+
+    // Place 15 format bits around finders
+    for (let i = 0; i <= 5; i++) setMod(8, i, getFmtBit(i), true);
+    setMod(8, 7, getFmtBit(6), true);
+    setMod(8, 8, getFmtBit(7), true);
+    setMod(7, 8, getFmtBit(8), true);
+    for (let i = 9; i <= 14; i++) setMod(14 - i, 8, getFmtBit(i), true);
+
+    for (let i = 0; i <= 7; i++) setMod(N - 1 - i, 8, getFmtBit(i), true);
+    for (let i = 8; i <= 14; i++) setMod(8, N - 15 + i, getFmtBit(i), true);
+
+    return mat;
+  }
+
+  function drawQrMatrix(ctx, x, y, size, seedStr) {
+    const pad = Math.max(8, size * 0.1);
+    ctx.save();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x, y, size, size);
+
+    const mat = buildRealQrMatrix(String(seedStr || ""));
+    const cells = mat.length;
+    const innerX = x + pad;
+    const innerY = y + pad;
+    const innerSize = size - pad * 2;
+    const cs = innerSize / cells;
+
     ctx.fillStyle = "#092631";
     for (let r = 0; r < cells; r++) {
       for (let c = 0; c < cells; c++) {
-        if ((r < 8 && c < 8) || (r < 8 && c > cells - 9) || (r > cells - 9 && c < 8)) continue;
-        hash ^= (r * 31 + c * 17);
-        hash = Math.imul(hash, 16777619);
-        if ((hash >>> 0) % 2 === 0) {
-          ctx.fillRect(x + c * cs, y + r * cs, cs - 0.25, cs - 0.25);
+        if (mat[r][c] === 1) {
+          ctx.fillRect(innerX + c * cs, innerY + r * cs, Math.ceil(cs), Math.ceil(cs));
         }
       }
     }
-    finder(0, 0);
-    finder(cells - 7, 0);
-    finder(0, cells - 7);
+    ctx.restore();
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -1125,9 +1540,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.font = `bold ${58 * S}px "Segoe UI", Arial, sans-serif`;
     ctx.fillText(String(cert.name || ""), L, 342 * S);
 
-    ctx.fillStyle = "#0d5c75";
-    ctx.font = `bold ${19 * S}px "Segoe UI", Arial, sans-serif`;
-    ctx.fillText(`${String(cert.highestPost || "Verified FEA Member")}  •  ${(cert.directorates || []).join(" | ") || "FEA Uttarakhand"}`, L, 378 * S);
+    // Recipient post intentionally omitted on individual certificate
 
     ctx.fillStyle = "#c59b27";
     ctx.fillRect(L, 398 * S, 150 * S, 5 * S);
@@ -1136,9 +1549,11 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.font = `400 ${20.5 * S}px "Segoe UI", Arial, sans-serif`;
     ctx.fillText("is hereby conferred this official recognition for distinguished key contribution in", L, 452 * S);
 
+    const rawTitle = String(cert.contributionTitle || "").trim();
+    const shortTitle = rawTitle.length > 52 ? (rawTitle.slice(0, 49).trim() + "...") : rawTitle;
     ctx.fillStyle = "#092631";
-    ctx.font = `bold ${31 * S}px "Segoe UI", Arial, sans-serif`;
-    const titleWords = String(cert.contributionTitle || "").split(" ");
+    ctx.font = `bold ${27 * S}px "Segoe UI", Arial, sans-serif`;
+    const titleWords = shortTitle.split(" ");
     let tLine = "";
     let ty = 504 * S;
     titleWords.forEach(w => {
@@ -1194,8 +1609,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     };
 
     drawCleanMeta(L, "DATE OF ACHIEVEMENT", String(cert.issueDate || ""));
-    drawCleanMeta(L + 245 * S, "MEMBER REGISTRY ID", String(cert.memberId || ""));
-    drawCleanMeta(L + 490 * S, "TENURE & VALIDITY", `${String(cert.exp || "5+ Years")} • ${String(cert.validity || "Verified Upto 2027")}`);
+    drawCleanMeta(L + 310 * S, "MEMBER REGISTRY ID", String(cert.memberId || ""));
 
     const badgeCx = W - 310 * S;
     const badgeCy = 460 * S;
@@ -1280,7 +1694,8 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.strokeStyle = "#cbd5e1";
     ctx.lineWidth = 1.6 * S;
     ctx.strokeRect(qrX, qrY, qrSize, qrSize);
-    drawQrMatrix(ctx, qrX + 8 * S, qrY + 8 * S, qrSize - 16 * S, String(cert.certId || "FEA"));
+    const verifyTargetUrl = getCertificateVerifyUrl(cert.certId || "FEA");
+    drawQrMatrix(ctx, qrX + 6 * S, qrY + 6 * S, qrSize - 12 * S, verifyTargetUrl);
 
     ctx.textAlign = "center";
     ctx.fillStyle = "#64748b";
@@ -1302,7 +1717,8 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.textAlign = "right";
     ctx.fillStyle = "#0d5c75";
     ctx.font = `bold ${12.5 * S}px "Segoe UI", Arial, sans-serif`;
-    ctx.fillText(`Verify online: verify.html?cert=${cert.certId || ""}`, W - 110 * S, 1122 * S);
+    const certPublicUrl = getCertificateVerifyUrl(cert.certId || "");
+    ctx.fillText(`${certPublicUrl}`, W - 110 * S, 1122 * S);
     ctx.textAlign = "left";
 
     return canvas;
@@ -1381,23 +1797,86 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
       }, 20);
     });
 
+    const certUrl = getCertificateVerifyUrl(cert.certId || "");
+    const copyBtnId = `cert-copy-btn-${uid}`;
     return `
       <div style="width: 100%; max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
         <div id="${canvasSlotId}" style="width: 100%; min-height: 260px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #092631; font-weight: 700; font-size: 0.85rem;">Loading Certificate...</div>
-        <div style="display: flex; justify-content: flex-end;">
-          <a id="${btnId}" href="${initialDataUrl}" download="${esc(fname)}" class="apex-ribbon-btn ${btnClass}" data-cert-id="${esc(cert.certId || '')}" ${btnDataAttr} style="text-decoration:none; background:#092631; border-color:#092631; color:#ffffff; cursor:pointer; padding:10px 20px; border-radius:8px; font-size:0.74rem; font-weight:800; letter-spacing:0.8px; display:inline-flex; align-items:center; gap:6px;">⬇ Download Certificate (.JPG)</a>
+        <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:#0f172a;">
+          <div style="min-width:0; flex:1 1 260px;">
+            
+            <a href="${esc(certUrl)}" target="_blank" rel="noopener" style="font-family:monospace; font-size:0.76rem; font-weight:700; color:#0d3b4c; word-break:break-all; text-decoration:underline;">${esc(certUrl)}</a>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" id="${copyBtnId}" class="copy-cert-url-btn" data-cert-url="${esc(certUrl)}" style="background:#f1f5f9; border:1.5px solid #0d3b4c; color:#0d3b4c; cursor:pointer; padding:9px 14px; border-radius:8px; font-size:0.72rem; font-weight:800; letter-spacing:0.5px;">🔗 Copy Certificate URL</button>
+            <a id="${btnId}" href="${initialDataUrl}" download="${esc(fname)}" class="apex-ribbon-btn ${btnClass}" data-cert-id="${esc(cert.certId || '')}" ${btnDataAttr} style="text-decoration:none; background:#092631; border-color:#092631; color:#ffffff; cursor:pointer; padding:10px 20px; border-radius:8px; font-size:0.74rem; font-weight:800; letter-spacing:0.8px; display:inline-flex; align-items:center; gap:6px;">⬇ Download Certificate (.JPG)</a>
+          </div>
         </div>
       </div>
     `;
+  }
+
+
+  function getCertificateVerifyUrl(certId) {
+    const cleanId = encodeURIComponent(String(certId || "").trim());
+    try {
+      const loc = window.location;
+      if (loc && (loc.protocol === "https:" || loc.protocol === "http:")) {
+        const origin = loc.origin || "";
+        const parts = (loc.pathname || "/").split("/").filter(Boolean);
+        if (parts.length > 0 && parts[parts.length - 1].includes(".")) parts.pop();
+        const rootSeg = parts.length > 0 ? `/${parts[0]}` : "";
+        return `${origin}${rootSeg}/verify.html?cert=${cleanId}`;
+      }
+    } catch (e) {}
+    return `https://fea-uttarakhand.github.io/verify.html?cert=${cleanId}`;
+  }
+
+  function copyCertificateUrl(certId) {
+    const url = getCertificateVerifyUrl(certId);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(() => {});
+    }
+    return url;
   }
 
   window.FEA_MEMBER_CERTS = {
     getAll: () => buildAllIndividualCertificates(false),
     getAllRaw: () => buildAllIndividualCertificates(true),
     find: findCertificates,
+    getUrl: getCertificateVerifyUrl,
+    copyUrl: copyCertificateUrl,
     downloadJpg: downloadCertificateLandscapeJpg,
     renderCardHTML: renderCertificatePreviewCardHTML
   };
+
+  if (!window.__FEA_CERT_COPY_BOUND__) {
+    window.__FEA_CERT_COPY_BOUND__ = true;
+    document.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".copy-cert-url-btn");
+      if (!btn) return;
+      const url = btn.getAttribute("data-cert-url") || "";
+      if (!url) return;
+      const done = () => {
+        const prev = btn.textContent;
+        btn.textContent = "✓ Copied for LinkedIn";
+        setTimeout(() => { btn.textContent = prev || "🔗 Copy Certificate URL"; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(() => {
+          const inp = document.createElement("input");
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          inp.remove();
+          done();
+        });
+      } else {
+        done();
+      }
+    });
+  }
 
   (async function syncCustomMemberCerts() {
     try {

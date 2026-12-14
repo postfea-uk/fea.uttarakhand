@@ -28,10 +28,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Regional Film Production Policy Council"
             ],
             titles: [
-                "State Post-Production Guild Governance Accreditation",
-                "Standardized Freelance Milestone & Credit Protection Honor",
-                "Annual Official Registry Integrity Certification",
-                "Uttarakhand Regional Cinema Industry Representation Award"
+                "Guild Governance Seal",
+                "Freelance Credit Honor",
+                "Registry Integrity Seal",
+                "Regional Cinema Honor"
             ],
             reasons: "Establishing verified institutional representation, fair studio pay charters, and transparent member governance across all 13 districts of Uttarakhand.",
             purpose: "Safeguarding creative rights, contract transparency, and professional recognition for registered post-production artists."
@@ -50,11 +50,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "170 GB Shared Post-Production Asset Vault"
             ],
             titles: [
-                "ACEScct & Wide-Gamut DI Color Pipeline Certification",
-                "Theatrical Narrative Assembly & Continuity Standard",
-                "Zero-Artifact Broadcast & OTT Master QC Seal",
-                "High-Retention Trailer & Promo Editorial Excellence",
-                "170 GB Open Resource Library & Workflow Benchmark"
+                "ACEScct DI Pipeline Seal",
+                "Narrative Assembly Seal",
+                "Broadcast & OTT QC Seal",
+                "Trailer & Promo Honor",
+                "170 GB Asset Vault Seal"
             ],
             reasons: "Delivering frame-accurate editorial assembly, calibrated DI color grading, and multiplex-compliant finishing workflows across regional productions.",
             purpose: "Elevating Uttarakhand feature films, documentaries, and music videos to national theatrical and streaming delivery standards."
@@ -73,11 +73,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Unreal Engine 5 Virtual Set Design"
             ],
             titles: [
-                "300-DPI Theatrical Key-Art & Pre-Press Excellence Seal",
-                "Regional Script & Devanagari Title Calligraphy Honor",
-                "Pre-Production Concept Art & Storyboard Standard",
-                "Cinematic FUI & Diegetic Screen Interface Accreditation",
-                "Virtual Production Stage & Environment Design Certification"
+                "300-DPI Key-Art Seal",
+                "Script Calligraphy Honor",
+                "Concept & Storyboard Seal",
+                "Cinematic FUI Seal",
+                "Virtual Stage Seal"
             ],
             reasons: "Setting unified visual identity, typographic craft, and print/digital campaign benchmarks across regional cinema.",
             purpose: "Providing production houses with cohesive key art, visual pitch decks, and pre-production concept blueprints."
@@ -96,11 +96,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Dialogue Restoration & Original BGM"
             ],
             titles: [
-                "-24 LKFS Cinema & OTT Loudness Compliance Seal",
-                "5.1 / 7.1 Theatrical Surround Mix Architecture Honor",
-                "Dolby Atmos & Spatial Object Audio Certification",
-                "Organic Foley Staging & Acoustic Sync Standard",
-                "Location Dialogue Restoration & Folk-Orchestral BGM Award"
+                "-24 LKFS Loudness Seal",
+                "5.1 / 7.1 Surround Honor",
+                "Dolby Atmos Seal",
+                "Organic Foley Seal",
+                "Dialogue & BGM Honor"
             ],
             reasons: "Standardizing calibrated loudness mastering, clean location dialogue recovery, and immersive surround soundscapes.",
             purpose: "Eliminating streaming audio rejections and bringing theatrical sonic depth to Uttarakhand cinema."
@@ -119,11 +119,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Ethical AI Visual & ComfyUI Pipelines"
             ],
             titles: [
-                "ACES Color-Managed Nuke Node Compositing Seal",
-                "Sub-Pixel 3D Camera Matchmove & Tracking Certification",
-                "Invisible Clean-Plate & Silhouette Roto Standard",
-                "Procedural Houdini FX & HDRI CG Lighting Honor",
-                "Responsible Generative AI & Neural Upscaling Accreditation"
+                "Nuke Compositing Seal",
+                "3D Matchmove Seal",
+                "Roto & Clean-Plate Seal",
+                "Houdini & Lighting Honor",
+                "AI Visual Pipeline Seal"
             ],
             reasons: "Establishing node-based compositing discipline, accurate 3D camera tracking, and ethical AI-assisted visual workflows.",
             purpose: "Enabling seamless CGI integration, title animation, and atmospheric VFX across regional films."
@@ -142,11 +142,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Master QC & Final Export Delivery"
             ],
             titles: [
-                "Narrative Cut & Dramatic Pacing Excellence Seal",
-                "DI Color Finishing & Tonal Consistency Certification",
-                "Sound-Sync & Motion Title Integration Honor",
-                "Frame-Accurate Cut-to-Color Conform Accreditation",
-                "Master QC & Multi-Platform Delivery Benchmark"
+                "Narrative Pacing Seal",
+                "DI Finishing Seal",
+                "Sound & Title Honor",
+                "Cut-to-Color Conform Seal",
+                "Master QC Delivery Seal"
             ],
             reasons: "Uniting the top three pillars of editing — Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration — into one dedicated finishing workflow.",
             purpose: "Ensuring emotional story rhythm, calibrated visual tone, and locked audio-motion delivery on every cut."
@@ -165,11 +165,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 "CMYK Pre-Press & Animated Title Cards"
             ],
             titles: [
-                "Theatrical Key-Art & Focal Composition Certification",
-                "Custom Typography & Brand Visual System Seal",
-                "Swiss-Grid Editorial Layout & Lookbook Honor",
-                "Multi-Layer Composite & Illustration Craft Accreditation",
-                "CMYK Pre-Press & Motion Title Card Standard"
+                "Key-Art Composition Seal",
+                "Brand Typography Seal",
+                "Editorial Grid Honor",
+                "Composite & Art Seal",
+                "Print & Title Card Seal"
             ],
             reasons: "Uniting the top three pillars of graphic design — Key Art & Poster Design, Typography & Brand Identity, and Layout & Visual Composition — across all visual deliverables.",
             purpose: "Delivering iconic key art, unmistakable title typography, and structured brand systems across digital and print."
@@ -351,7 +351,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Narendra Negi for Foundational Establishment (2021).",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Narendra Negi"
+                "strictOwner": "Narendra Negi",
+                "hideRecipientPost": true,
+                "issueDate": "17 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC102-26",
@@ -369,7 +371,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Narendra Negi for State-Wide Policy & Governance.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Narendra Negi"
+                "strictOwner": "Narendra Negi",
+                "hideRecipientPost": true,
+                "issueDate": "18 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC103-26",
@@ -387,7 +391,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Ronish for Commercial Pay Standardization.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Ronish"
+                "strictOwner": "Ronish",
+                "hideRecipientPost": true,
+                "issueDate": "19 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC104-26",
@@ -405,7 +411,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Ronish for Inter-Directorate Operations.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Ronish"
+                "strictOwner": "Ronish",
+                "hideRecipientPost": true,
+                "issueDate": "20 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC105-26",
@@ -423,7 +431,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Sumit for FEA Office Governance.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Sumit"
+                "strictOwner": "Sumit",
+                "hideRecipientPost": true,
+                "issueDate": "17 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC106-26",
@@ -441,7 +451,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Sumit for Institutional Audits.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Sumit"
+                "strictOwner": "Sumit",
+                "hideRecipientPost": true,
+                "issueDate": "18 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC107-26",
@@ -459,7 +471,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Hemchand Pandey for Kumaon Chapter Expansion.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Hemchand Pandey"
+                "strictOwner": "Hemchand Pandey",
+                "hideRecipientPost": true,
+                "issueDate": "19 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC108-26",
@@ -477,7 +491,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Hemchand Pandey for Member Onboarding & Support.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Hemchand Pandey"
+                "strictOwner": "Hemchand Pandey",
+                "hideRecipientPost": true,
+                "issueDate": "20 AUG 2025"
         },
         {
                 "refNo": "UK-CC-KC109-26",
@@ -495,7 +511,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Karanveer Rawat for FEA Office & Documentation Governance.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Karanveer Rawat"
+                "strictOwner": "Karanveer Rawat",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-CC-KC110-26",
@@ -513,7 +531,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Karanveer Rawat for All-Wing FEA Office Alignment.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Karanveer Rawat"
+                "strictOwner": "Karanveer Rawat",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC111-26",
@@ -531,7 +551,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Sarvesh Kushwaha for Exponential Network Growth.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Sarvesh Kushwaha"
+                "strictOwner": "Sarvesh Kushwaha",
+                "hideRecipientPost": true,
+                "issueDate": "12 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC112-26",
@@ -549,7 +571,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Sarvesh Kushwaha for 170 GB Resource Library.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Sarvesh Kushwaha"
+                "strictOwner": "Sarvesh Kushwaha",
+                "hideRecipientPost": true,
+                "issueDate": "20 AUG 2025"
         },
         {
                 "refNo": "UK-ED-KC113-26",
@@ -567,7 +591,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Raghavendra Negi for Studio Pipeline Coordination.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Raghavendra Negi"
+                "strictOwner": "Raghavendra Negi",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC114-26",
@@ -585,7 +611,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Raghavendra Negi for Editorial Quality Audits.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Raghavendra Negi"
+                "strictOwner": "Raghavendra Negi",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC115-26",
@@ -603,7 +631,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Tanmay Pant for ACEScct & HDR Pipeline Architecture.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Tanmay Pant"
+                "strictOwner": "Tanmay Pant",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC116-26",
@@ -621,7 +651,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Tanmay Pant for Custom Show LUT Engineering.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Tanmay Pant"
+                "strictOwner": "Tanmay Pant",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC117-26",
@@ -639,7 +671,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Ritika Bisht for Multi-Camera Shot Matching.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Ritika Bisht"
+                "strictOwner": "Ritika Bisht",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC118-26",
@@ -657,7 +691,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Ritika Bisht for Rec.709 Finishing Support.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Ritika Bisht"
+                "strictOwner": "Ritika Bisht",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC119-26",
@@ -675,7 +711,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Deepak for Post-Production Workflow Design.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Deepak"
+                "strictOwner": "Deepak",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-ED-KC120-26",
@@ -693,7 +731,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Deepak for Technical Troubleshooting.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Deepak"
+                "strictOwner": "Deepak",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-GD-KC121-26",
@@ -711,7 +751,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Sneha Rana for Multi-Platform Campaign Execution.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Sneha Rana"
+                "strictOwner": "Sneha Rana",
+                "hideRecipientPost": true,
+                "issueDate": "17 AUG 2025"
         },
         {
                 "refNo": "UK-GD-KC122-26",
@@ -729,7 +771,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Sneha Rana for Creative Pipeline Coordination.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Sneha Rana"
+                "strictOwner": "Sneha Rana",
+                "hideRecipientPost": true,
+                "issueDate": "18 AUG 2025"
         },
         {
                 "refNo": "UK-GD-KC123-26",
@@ -747,7 +791,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Harshit Kandpal for Procedural PBR Shader Libraries.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Harshit Kandpal"
+                "strictOwner": "Harshit Kandpal",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-GD-KC124-26",
@@ -765,7 +811,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Harshit Kandpal for 3D LookDev Standardization.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Harshit Kandpal"
+                "strictOwner": "Harshit Kandpal",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC125-26",
@@ -783,7 +831,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Raghavendra Joshi for Theatrical Soundscape Architecture.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Raghavendra Joshi"
+                "strictOwner": "Raghavendra Joshi",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC126-26",
@@ -801,7 +851,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Raghavendra Joshi for Pro Tools SFX Libraries.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Raghavendra Joshi"
+                "strictOwner": "Raghavendra Joshi",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC127-26",
@@ -819,7 +871,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Devansh Nautiyal for Organic Foley Staging & Acoustic Sync.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Devansh Nautiyal"
+                "strictOwner": "Devansh Nautiyal",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC128-26",
@@ -837,7 +891,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Devansh Nautiyal for Studio Foley Pit Standards.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Devansh Nautiyal"
+                "strictOwner": "Devansh Nautiyal",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC129-26",
@@ -855,7 +911,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Shreya Semwal for Location Dialogue Restoration & ADR.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Shreya Semwal"
+                "strictOwner": "Shreya Semwal",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC130-26",
@@ -873,7 +931,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Shreya Semwal for Vocal Clarity Standards.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Shreya Semwal"
+                "strictOwner": "Shreya Semwal",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC131-26",
@@ -891,7 +951,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Manish Kandari for 5.1 / 7.1 Theatrical Surround Mixing.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Manish Kandari"
+                "strictOwner": "Manish Kandari",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC132-26",
@@ -909,7 +971,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Manish Kandari for Final Stem Mastering.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Manish Kandari"
+                "strictOwner": "Manish Kandari",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC133-26",
@@ -927,7 +991,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Aarav Uniyal for Original Theatrical Background Scores.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Aarav Uniyal"
+                "strictOwner": "Aarav Uniyal",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC134-26",
@@ -945,7 +1011,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Aarav Uniyal for Independent Composer Onboarding.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Aarav Uniyal"
+                "strictOwner": "Aarav Uniyal",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC135-26",
@@ -963,7 +1031,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Kanika Bahuguna for Broadcast & OTT Loudness Mastering.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Kanika Bahuguna"
+                "strictOwner": "Kanika Bahuguna",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC136-26",
@@ -981,7 +1051,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Kanika Bahuguna for Streaming Audio Compliance.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Kanika Bahuguna"
+                "strictOwner": "Kanika Bahuguna",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC137-26",
@@ -999,7 +1071,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Siddharth Gairola for Dolby Atmos & 3D Spatial Audio Mixing.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Siddharth Gairola"
+                "strictOwner": "Siddharth Gairola",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC138-26",
@@ -1017,7 +1091,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Siddharth Gairola for Next-Gen Spatial Workflows.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Siddharth Gairola"
+                "strictOwner": "Siddharth Gairola",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC139-26",
@@ -1035,7 +1111,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Yashika Dobhal for Multi-Track Location Sound & Timecode Sync.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Yashika Dobhal"
+                "strictOwner": "Yashika Dobhal",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-SD-KC140-26",
@@ -1053,7 +1131,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Yashika Dobhal for Field Recording Protocols.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Yashika Dobhal"
+                "strictOwner": "Yashika Dobhal",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC141-26",
@@ -1071,7 +1151,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Prashant for Theatrical Opening Title Animation.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Prashant"
+                "strictOwner": "Prashant",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC142-26",
@@ -1089,7 +1171,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Prashant for Keyframe Choreography Standards.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Prashant"
+                "strictOwner": "Prashant",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC143-26",
@@ -1107,7 +1191,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Arjun Bisht for 3D CGI Asset & Environment Production.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Arjun Bisht"
+                "strictOwner": "Arjun Bisht",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC144-26",
@@ -1125,7 +1211,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Arjun Bisht for CGI Pipeline Mentorship.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Arjun Bisht"
+                "strictOwner": "Arjun Bisht",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC145-26",
@@ -1143,7 +1231,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Keshav Rawat for Sub-Pixel 3D Camera Matchmove.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Keshav Rawat"
+                "strictOwner": "Keshav Rawat",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC146-26",
@@ -1161,7 +1251,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Keshav Rawat for VFX Tracking Precision.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Keshav Rawat"
+                "strictOwner": "Keshav Rawat",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC147-26",
@@ -1179,7 +1271,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Vikrant Rawat for Senior Nuke Node Compositing.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Vikrant Rawat"
+                "strictOwner": "Vikrant Rawat",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC148-26",
@@ -1197,7 +1291,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Vikrant Rawat for Compositing Quality Benchmarks.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Vikrant Rawat"
+                "strictOwner": "Vikrant Rawat",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC149-26",
@@ -1215,7 +1311,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Tanya Bisht for Frame-Accurate Rotoscoping & Wire Removal.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Tanya Bisht"
+                "strictOwner": "Tanya Bisht",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC150-26",
@@ -1233,7 +1331,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Tanya Bisht for Clean-Plate Prep Workflows.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Tanya Bisht"
+                "strictOwner": "Tanya Bisht",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC151-26",
@@ -1251,7 +1351,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Harshita Negi for Ethical AI Visual & ComfyUI Workflows.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Harshita Negi"
+                "strictOwner": "Harshita Negi",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC152-26",
@@ -1269,7 +1371,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Harshita Negi for AI Tool Benchmarking.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Harshita Negi"
+                "strictOwner": "Harshita Negi",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC153-26",
@@ -1287,7 +1391,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Nitin Bhatt for Procedural Houdini FX Simulations.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Nitin Bhatt"
+                "strictOwner": "Nitin Bhatt",
+                "hideRecipientPost": true,
+                "issueDate": "17 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC154-26",
@@ -1305,7 +1411,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Nitin Bhatt for Dynamic FX Caching.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Nitin Bhatt"
+                "strictOwner": "Nitin Bhatt",
+                "hideRecipientPost": true,
+                "issueDate": "18 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC155-26",
@@ -1323,7 +1431,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Saurav Joshi for HDRI CG Lighting & ACES LookDev.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Saurav Joshi"
+                "strictOwner": "Saurav Joshi",
+                "hideRecipientPost": true,
+                "issueDate": "19 DEC 2026"
         },
         {
                 "refNo": "UK-VX-KC156-26",
@@ -1341,7 +1451,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 "purpose": "Official key contribution certificate conferred solely to Saurav Joshi for Render Pass Optimization.",
                 "createdByWing": "Core Committee",
                 "isPersonContribution": true,
-                "strictOwner": "Saurav Joshi"
+                "strictOwner": "Saurav Joshi",
+                "hideRecipientPost": true,
+                "issueDate": "20 DEC 2026"
         }
 ];
     function getCombinedRecords() {
