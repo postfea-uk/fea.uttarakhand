@@ -405,7 +405,8 @@ document.addEventListener('DOMContentLoaded', () => {
         "Yashvardhan Negi": { contributions: ["Visual Composition & Photo-Manipulation: Blended multi-layer composites, lighting grades, and atmospheric depth for key art.", "Retouching Polish: Delivered clean high-resolution composite artwork."], role: "Visual Composition & Photo-Manipulation Artist", skills: ["Photo-Manipulation", "Composite Key Art", "Lighting & Color"], awards: "🏆 Visual Composition 2026", experience: "4 years", bio: "Yashvardhan specializes in multi-layer visual composition and photo-manipulation for key art and posters." },
         "Ankita Bahuguna": { contributions: ["Packaging, Print & Pre-Press: Prepared CMYK print-ready files, bleed margins, and physical collateral specs.", "Print Quality Assurance: Ensured color accuracy across physical banners, cards, and sleeves."], role: "Packaging, Print & Pre-Press Specialist", skills: ["Print & Pre-Press", "CMYK Color", "Packaging Layout"], awards: "🏆 Print Craft 2026", experience: "4 years", bio: "Ankita manages packaging, print layout, and pre-press readiness for FEA-GC deliverables." },
         "Dhruv Gairola": { contributions: ["Motion Graphic & Title Card Styling: Translated static key art and typography into animated title cards.", "Visual Continuity: Kept animated graphic stings aligned with poster brand identity."], role: "Motion Graphic & Title Card Stylist", skills: ["Title Card Styling", "Brand Motion", "Graphic Animation"], awards: "🏆 Graphic Motion 2026", experience: "3+ years", bio: "Dhruv bridges static graphic design and animated title cards within FEA-GC." }
-    };
+    }
+    window.FEA_MEMBER_PROFILES = memberProfiles;;
 
     // 4. About Us Modal Logic (Handled globally in components.js)
 

@@ -497,7 +497,7 @@
     // 12. Voting 2026
     if (/(vot|result|winner|ballot|35|title)/i.test(q)) {
       setTopicMemory("Voting 2026");
-      return "🗳️ **FEA Titles 2026 Results:** Certified standings and 9:16 Winner Declaration Letters across **35 categories** (19 Editorial + 16 Creative).\n• **Related Portals:** [Voting 2026](voting.html) • [Gala Portal](gala.html)";
+      return "🗳️ **FEA Titles 2026 Results:** Certified standings across **35 categories** (19 Editorial + 16 Creative).\n• **Related Portals:** [Voting 2026](voting.html) • [Gala Portal](gala.html)";
     }
 
     // 13. Verify ID

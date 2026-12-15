@@ -17,13 +17,11 @@
         ['index.html', 'Home'],
         ['board.html', 'Council'],
         ['notices.html', 'Notices'],
-        ['events.html', 'Events'],
-        ['voting.html', 'Voting'],
+['voting.html', 'Voting'],
         ['certifications.html', 'Certs'],
         ['verify.html', 'Verify'],
         ['charter.html', 'Charter'],
-        ['id-generator.html', 'ID Gen'],
-        ['admin.html', 'Admin']
+['admin.html', 'Admin']
     ];
     const mobileStripHTML = '<div class="fea-mobile-nav-strip" aria-label="Quick Mobile Navigation">' +
         mobileTabs.map(([href, label]) => '<a href="' + href + '"' + (currentPage === href ? ' class="active"' : '') + '>' + label + '</a>').join('') +
@@ -47,12 +45,10 @@
             <li><a href="#" class="about-trigger" data-type="about">About Us</a></li>
             <li><a href="board.html"${navActiveClass('board.html')}>Executive Council</a></li>
             <li><a href="notices.html"${navActiveClass('notices.html')}>Notices</a></li>
-            <li><a href="events.html"${navActiveClass('events.html')}>Events</a></li>
-            <li><a href="voting.html"${navActiveClass('voting.html')}>Voting 2026</a></li>
+<li><a href="voting.html"${navActiveClass('voting.html')}>Voting 2026</a></li>
             <li><a href="certifications.html"${navActiveClass('certifications.html')}>Certifications</a></li>
-            <li><a href="verify.html"${navActiveClass('verify.html')}>Verify ID</a></li>
-            <li><a href="id-generator.html"${navActiveClass('id-generator.html')}>ID Generator</a></li>
-            <li><a href="charter.html"${navActiveClass('charter.html')}>Rules &amp; Charter</a></li>
+            <li><a href="verify.html"${navActiveClass('verify.html')}>Verify</a></li>
+<li><a href="charter.html"${navActiveClass('charter.html')}>Rules &amp; Charter</a></li>
             <li><a href="admin.html"${navActiveClass('admin.html')}>Admin Portal</a></li>
         </ul>
     </nav>
@@ -459,16 +455,12 @@
       ["index.html", "Home"],
       ["board.html", "Executive Council"],
       ["notices.html", "Notices"],
-      ["events.html", "Events"],
-      ["voting.html", "Voting 2026"],
+["voting.html", "Voting 2026"],
       ["certifications.html", "Certifications"],
-      ["verify.html", "Verify ID"],
-      ["charter.html", "Rules & Charter"]
+      ["verify.html", "Verify"],
+["charter.html", "Rules & Charter"]
     ];
-    if (isAdmin()) {
-      list.push(["id-generator.html", "ID Generator"]);
-    }
-    list.push(["admin.html", "Admin Portal"]);
+list.push(["admin.html", "Admin Portal"]);
     return list;
   }
 

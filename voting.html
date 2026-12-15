@@ -6,7 +6,7 @@
     <title>Voting 2026 | FEA Uttarakhand Titles</title>
     <link rel="icon" type="image/png" href="1000021500-modified.png">
     <meta property="og:title" content="Voting 2026 | FEA Uttarakhand Titles">
-    <meta property="og:description" content="Official certified results and 9:16 declaration letters across 35 post-production categories for the FEA Uttarakhand Titles 2026.">
+    <meta property="og:description" content="Official certified results across 35 post-production categories for the FEA Uttarakhand Titles 2026.">
     <meta property="og:image" content="1000021500-modified.png">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css?v=119">
@@ -219,17 +219,6 @@
 
         body.theme-voting .winners-roll-grid {
             border-top-color: #e2e8f0 !important;
-        }
-
-        body.theme-voting .winner-roll-card .btn-dl-winner-card {
-            background: #7e22ce !important;
-            border-color: #7e22ce !important;
-            color: #ffffff !important;
-            border-radius: 8px !important;
-        }
-
-        body.theme-voting .winner-roll-card .btn-dl-winner-card:hover {
-            background: #6b21a8 !important;
         }
 
         /* =========================================================
@@ -539,17 +528,6 @@
             margin: 0 !important;
         }
 
-        body.theme-voting .btn-dl-ballot-winner {
-            background: #7e22ce !important;
-            border-color: #7e22ce !important;
-            color: #ffffff !important;
-            border-radius: 6px !important;
-        }
-
-        body.theme-voting .btn-dl-ballot-winner:hover {
-            background: #6b21a8 !important;
-        }
-
         @media (max-width: 980px) {
             .vault-workspace { grid-template-columns: 1fr; }
             .vault-sidebar { position: static; }
@@ -631,8 +609,6 @@
 </head>
 <body class="theme-voting">
 <div id="site-header"></div>
-
-<!-- Hidden Master Logo for 9:16 Winner Declaration Letter Canvas -->
 <img id="fea-winner-master-logo" src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="" style="display:none;">
 
 <!-- Editorial Archive Header -->
@@ -640,7 +616,7 @@
     <div>
         <div class="archive-kicker">✦ Official Titles Ballot & Certified Results • 2026</div>
         <h1>FEA Titles <span>2026 Results</span></h1>
-        <p class="archive-hero-sub">Official certified standings across all 35 post-production categories. Inspect category vote margins and download official 9:16 Winner Declaration Letters.</p>
+        <p class="archive-hero-sub">Official certified standings across all 35 post-production categories. Inspect category vote margins.</p>
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
@@ -664,7 +640,7 @@
         <div>
             <span class="apex-ribbon-tag">Official Election Registry • FEA Uttarakhand</span>
             <h2>FEA Uttarakhand 2026 Directorate Title Standings</h2>
-            <p>Click any category strip below to view full candidate standings, vote shares, and download the official 9:16 Winner Declaration Letter.</p>
+            <p>Click any category strip below to view full candidate standings, vote shares.</p>
         </div>
         <div id="voting-countdown-bar" class="voting-countdown-bar">
             <span id="countdown-status-label" class="countdown-status-label">Loading Ballot Status...</span>
@@ -677,24 +653,6 @@
         </div>
     </div>
 </div>
-
-<!-- Official 2026 Winners Roll (Appears Automatically Once Sealed) -->
-<section id="winner-reveal-banner" class="winner-reveal-section" style="display: none;">
-    <div class="winner-reveal-box">
-        <span class="corner-mark tl"></span>
-        <span class="corner-mark br"></span>
-        <div class="winner-reveal-header">
-            <div>
-                <span class="mm-tag" style="margin-bottom: 0;">Official Certified Results • FEA Titles 2026</span>
-                <h2>2026 Directorate Title Winners</h2>
-                <p>Final standings sealed and certified by the Core Committee, Film Editor's Association Uttarakhand.</p>
-            </div>
-            <button type="button" id="toggle-winners-grid-btn" class="glass-btn">View All 35 Winners ▾</button>
-        </div>
-        <div id="official-winners-grid" class="winners-roll-grid" style="display: none;"></div>
-    </div>
-</section>
-
 <!-- Split-Screen Voting Vault Workspace -->
 <div class="vault-workspace">
     <!-- Left Sticky White Filter Vault -->
@@ -717,7 +675,7 @@
 
         <div class="vault-note-box">
             <strong>Official Certification</strong>
-            Click any category strip on the right or expand the 35 Winners Roll above to download high-resolution 9:16 Winner Declaration Letters.
+            Click any category strip on the right or expand the 35 Winners Roll above.
         </div>
     </aside>
 
@@ -735,7 +693,6 @@
             <div class="ballot-top-bar">
                 <button type="button" id="back-to-banners" class="back-btn">← All 35 Categories</button>
                 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                    <button type="button" id="download-active-winner-btn" class="glass-btn" style="display: none; padding: 10px 18px;">⬇ Download 9:16 Winner Letter</button>
                     <button type="button" id="share-ballot-btn" class="share-ballot-btn">Share Category Link ↗</button>
                 </div>
             </div>

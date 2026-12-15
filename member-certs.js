@@ -1226,203 +1226,6 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.restore();
   }
 
-  // Real scannable QR Code encoder (ISO/IEC 18004, Version 3 29x29, Byte mode, Mask 0)
-  function buildRealQrMatrix(text) {
-    const N = 29;
-    const mat = Array.from({ length: N }, () => Array(N).fill(null));
-    const isFunc = Array.from({ length: N }, () => Array(N).fill(false));
-
-    const setMod = (r, c, dark, func = true) => {
-      if (r >= 0 && r < N && c >= 0 && c < N) {
-        mat[r][c] = dark ? 1 : 0;
-        if (func) isFunc[r][c] = true;
-      }
-    };
-
-    const placeFinder = (tr, tc) => {
-      for (let r = -1; r <= 7; r++) {
-        for (let c = -1; c <= 7; c++) {
-          const rr = tr + r, cc = tc + c;
-          if (rr < 0 || rr >= N || cc < 0 || cc >= N) continue;
-          const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
-          const border = r === 0 || r === 6 || c === 0 || c === 6;
-          const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-          setMod(rr, cc, inBox && (border || inner), true);
-        }
-      }
-    };
-
-    placeFinder(0, 0);
-    placeFinder(0, N - 7);
-    placeFinder(N - 7, 0);
-
-    // Alignment pattern at (22, 22) for Version 3
-    const ar = 22, ac = 22;
-    for (let r = -2; r <= 2; r++) {
-      for (let c = -2; c <= 2; c++) {
-        const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
-        setMod(ar + r, ac + c, dark, true);
-      }
-    }
-
-    // Timing patterns
-    for (let i = 8; i < N - 8; i++) {
-      const dark = i % 2 === 0;
-      setMod(6, i, dark, true);
-      setMod(i, 6, dark, true);
-    }
-    setMod(N - 8, 8, true, true);
-
-    // GF(256) with primitive polynomial 0x11d for Reed-Solomon ECC (Version 3-M has 55 total codewords, 41 data + 14 ECC)
-    const exp = new Array(256), log = new Array(256);
-    let x = 1;
-    for (let i = 0; i < 255; i++) {
-      exp[i] = x;
-      log[x] = i;
-      x <<= 1;
-      if (x & 0x100) x ^= 0x11d;
-    }
-    for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
-
-    const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : exp[(log[a] + log[b]) % 255];
-
-    const rsGenPoly = (eccLen) => {
-      let poly = [1];
-      for (let i = 0; i < eccLen; i++) {
-        const next = new Array(poly.length + 1).fill(0);
-        for (let j = 0; j < poly.length; j++) {
-          next[j] ^= poly[j];
-          next[j + 1] ^= gfMul(poly[j], exp[i]);
-        }
-        poly = next;
-      }
-      return poly.slice(1);
-    };
-
-    const rsEcc = (data, eccLen) => {
-      const gen = rsGenPoly(eccLen);
-      const rem = new Array(eccLen).fill(0);
-      for (let i = 0; i < data.length; i++) {
-        const factor = data[i] ^ rem[0];
-        rem.shift();
-        rem.push(0);
-        for (let j = 0; j < eccLen; j++) {
-          rem[j] ^= gfMul(gen[j], factor);
-        }
-      }
-      return rem;
-    };
-
-    // Encode byte mode payload into bits
-    const bytes = [];
-    const utf8 = unescape(encodeURIComponent(String(text || "https://fea-uttarakhand.github.io/verify.html")));
-    for (let i = 0; i < utf8.length; i++) bytes.push(utf8.charCodeAt(i));
-
-    const bits = [];
-    const pushBits = (val, len) => {
-      for (let b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1);
-    };
-
-    // Mode 0100 (byte) + 8-bit char count for Version 3
-    pushBits(0b0100, 4);
-    pushBits(bytes.length, 8);
-    bytes.forEach(byte => pushBits(byte, 8));
-
-    const totalDataBytes = 55; // Version 3-M total codewords = 70, 55 data + 15 ECC
-    const eccLen = 15;
-    const maxDataBits = totalDataBytes * 8;
-    const termLen = Math.min(4, maxDataBits - bits.length);
-    if (termLen > 0) pushBits(0, termLen);
-    while (bits.length % 8 !== 0 && bits.length < maxDataBits) bits.push(0);
-
-    const dataBytes = [];
-    for (let i = 0; i < bits.length; i += 8) {
-      let byte = 0;
-      for (let k = 0; k < 8; k++) byte = (byte << 1) | (bits[i + k] || 0);
-      dataBytes.push(byte);
-    }
-    const pads = [0xec, 0x11];
-    let pIdx = 0;
-    while (dataBytes.length < totalDataBytes) {
-      dataBytes.push(pads[pIdx % 2]);
-      pIdx++;
-    }
-
-    const eccBytes = rsEcc(dataBytes, eccLen);
-    const fullCodewords = [...dataBytes, ...eccBytes];
-    const cwBits = [];
-    fullCodewords.forEach(cw => {
-      for (let b = 7; b >= 0; b--) cwBits.push((cw >>> b) & 1);
-    });
-
-    // Place data bits in zig-zag columns from right to left
-    let bitIdx = 0;
-    let upward = true;
-    for (let col = N - 1; col >= 1; col -= 2) {
-      if (col === 6) col = 5;
-      for (let step = 0; step < N; step++) {
-        const r = upward ? (N - 1 - step) : step;
-        for (let cOff = 0; cOff >= -1; cOff--) {
-          const c = col + cOff;
-          if (!isFunc[r][c]) {
-            const bit = cwBits[bitIdx++] || 0;
-            // Mask 0: (r + c) % 2 === 0
-            const masked = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
-            mat[r][c] = masked;
-          }
-        }
-      }
-      upward = !upward;
-    }
-
-    // Format info for M (00) + Mask 0 (000) -> 5-bit value 0b00000 with BCH(15,5) generator 0x537 and mask 0x5412
-    const fmtData = 0b00000;
-    let d = fmtData << 10;
-    const g = 0x537;
-    for (let i = 14; i >= 10; i--) {
-      if ((d >>> i) & 1) d ^= (g << (i - 10));
-    }
-    const fmtBits = (((fmtData << 10) | d) ^ 0x5412) & 0x7fff;
-
-    const getFmtBit = (idx) => ((fmtBits >>> (14 - idx)) & 1) === 1;
-
-    // Place 15 format bits around finders
-    for (let i = 0; i <= 5; i++) setMod(8, i, getFmtBit(i), true);
-    setMod(8, 7, getFmtBit(6), true);
-    setMod(8, 8, getFmtBit(7), true);
-    setMod(7, 8, getFmtBit(8), true);
-    for (let i = 9; i <= 14; i++) setMod(14 - i, 8, getFmtBit(i), true);
-
-    for (let i = 0; i <= 7; i++) setMod(N - 1 - i, 8, getFmtBit(i), true);
-    for (let i = 8; i <= 14; i++) setMod(8, N - 15 + i, getFmtBit(i), true);
-
-    return mat;
-  }
-
-  function drawQrMatrix(ctx, x, y, size, seedStr) {
-    const pad = Math.max(8, size * 0.1);
-    ctx.save();
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(x, y, size, size);
-
-    const mat = buildRealQrMatrix(String(seedStr || ""));
-    const cells = mat.length;
-    const innerX = x + pad;
-    const innerY = y + pad;
-    const innerSize = size - pad * 2;
-    const cs = innerSize / cells;
-
-    ctx.fillStyle = "#092631";
-    for (let r = 0; r < cells; r++) {
-      for (let c = 0; c < cells; c++) {
-        if (mat[r][c] === 1) {
-          ctx.fillRect(innerX + c * cs, innerY + r * cs, Math.ceil(cs), Math.ceil(cs));
-        }
-      }
-    }
-    ctx.restore();
-  }
-
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -1686,21 +1489,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     drawIssuingAuthorityBlock(L, sigs[0]);
     drawIssuingAuthorityBlock(L + 430 * S, sigs[1]);
 
-    const qrSize = 116 * S;
-    const qrX = W - 110 * S - qrSize;
-    const qrY = 875 * S;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(qrX, qrY, qrSize, qrSize);
-    ctx.strokeStyle = "#cbd5e1";
-    ctx.lineWidth = 1.6 * S;
-    ctx.strokeRect(qrX, qrY, qrSize, qrSize);
-    const verifyTargetUrl = getCertificateVerifyUrl(cert.certId || "FEA");
-    drawQrMatrix(ctx, qrX + 6 * S, qrY + 6 * S, qrSize - 12 * S, verifyTargetUrl);
 
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#64748b";
-    ctx.font = `bold ${10.5 * S}px "Segoe UI", Arial, sans-serif`;
-    ctx.fillText("VERIFY CREDENTIAL", qrX + qrSize / 2, qrY + qrSize + 18 * S);
 
     ctx.strokeStyle = "#e2e8f0";
     ctx.lineWidth = 1.5 * S;
@@ -1717,8 +1506,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.textAlign = "right";
     ctx.fillStyle = "#0d5c75";
     ctx.font = `bold ${12.5 * S}px "Segoe UI", Arial, sans-serif`;
-    const certPublicUrl = getCertificateVerifyUrl(cert.certId || "");
-    ctx.fillText(`${certPublicUrl}`, W - 110 * S, 1122 * S);
+    ctx.fillText(`Credential ID: ${cert.certId || ""}  •  Verified 2026–2027`, W - 110 * S, 1122 * S);
     ctx.textAlign = "left";
 
     return canvas;
@@ -1797,18 +1585,20 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
       }, 20);
     });
 
-    const certUrl = getCertificateVerifyUrl(cert.certId || "");
     const copyBtnId = `cert-copy-btn-${uid}`;
+    const credIdText = String(cert.certId || "");
+    const relVerifyHref = `verify.html?cert=${encodeURIComponent(credIdText)}`;
+    const fullVerifyUrl = getCertificateVerifyUrl(credIdText);
     return `
       <div style="width: 100%; max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px;">
         <div id="${canvasSlotId}" style="width: 100%; min-height: 260px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #092631; font-weight: 700; font-size: 0.85rem;">Loading Certificate...</div>
         <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; color:#0f172a;">
-          <div style="min-width:0; flex:1 1 260px;">
-            
-            <a href="${esc(certUrl)}" target="_blank" rel="noopener" style="font-family:monospace; font-size:0.76rem; font-weight:700; color:#0d3b4c; word-break:break-all; text-decoration:underline;">${esc(certUrl)}</a>
+          <div style="min-width:0; flex:1 1 280px;">
+            <span style="font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.8px; color:#64748b; display:block;">Full Verification URL (${esc(credIdText)})</span>
+            <a href="${esc(relVerifyHref)}" style="font-family:monospace; font-size:0.76rem; font-weight:700; color:#0d3b4c; word-break:break-all; text-decoration:underline;">${esc(fullVerifyUrl)} ↗</a>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button type="button" id="${copyBtnId}" class="copy-cert-url-btn" data-cert-url="${esc(certUrl)}" style="background:#f1f5f9; border:1.5px solid #0d3b4c; color:#0d3b4c; cursor:pointer; padding:9px 14px; border-radius:8px; font-size:0.72rem; font-weight:800; letter-spacing:0.5px;">🔗 Copy Certificate URL</button>
+            <button type="button" id="${copyBtnId}" class="copy-cert-url-btn" data-cert-url="${esc(fullVerifyUrl)}" style="background:#f1f5f9; border:1.5px solid #0d3b4c; color:#0d3b4c; cursor:pointer; padding:9px 14px; border-radius:8px; font-size:0.72rem; font-weight:800; letter-spacing:0.5px;">🔗 Copy Full URL</button>
             <a id="${btnId}" href="${initialDataUrl}" download="${esc(fname)}" class="apex-ribbon-btn ${btnClass}" data-cert-id="${esc(cert.certId || '')}" ${btnDataAttr} style="text-decoration:none; background:#092631; border-color:#092631; color:#ffffff; cursor:pointer; padding:10px 20px; border-radius:8px; font-size:0.74rem; font-weight:800; letter-spacing:0.8px; display:inline-flex; align-items:center; gap:6px;">⬇ Download Certificate (.JPG)</a>
           </div>
         </div>
@@ -1817,7 +1607,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   }
 
 
-  const DEFAULT_LIVE_PORTAL_BASE = "https://fea-uttarakhand.github.io";
+  const DEFAULT_LIVE_VERIFY_BASE = "https://postfea-uk.github.io/fea.uttarakhand";
 
   function getCertificateVerifyUrl(certId) {
     const cleanId = encodeURIComponent(String(certId || "").trim());
@@ -1827,19 +1617,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
         return `${customBase}/verify.html?cert=${cleanId}`;
       }
     } catch (e) {}
-    try {
-      const loc = window.location;
-      const host = (loc && loc.hostname) || "";
-      const isLocalOrFile = !loc || loc.protocol === "file:" || host === "127.0.0.1" || host === "localhost";
-      if (!isLocalOrFile && (loc.protocol === "https:" || loc.protocol === "http:")) {
-        const origin = loc.origin || "";
-        const parts = (loc.pathname || "/").split("/").filter(Boolean);
-        if (parts.length > 0 && parts[parts.length - 1].includes(".")) parts.pop();
-        const rootSeg = parts.length > 0 ? `/${parts[0]}` : "";
-        return `${origin}${rootSeg}/verify.html?cert=${cleanId}`;
-      }
-    } catch (e) {}
-    return `${DEFAULT_LIVE_PORTAL_BASE}/verify.html?cert=${cleanId}`;
+    return `${DEFAULT_LIVE_VERIFY_BASE}/verify.html?cert=${cleanId}`;
   }
 
   function copyCertificateUrl(certId) {
@@ -1870,7 +1648,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
       const done = () => {
         const prev = btn.textContent;
         btn.textContent = "✓ Copied for LinkedIn";
-        setTimeout(() => { btn.textContent = prev || "🔗 Copy Certificate URL"; }, 1800);
+        setTimeout(() => { btn.textContent = prev || "🔗 Copy Full URL"; }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(done).catch(() => {
