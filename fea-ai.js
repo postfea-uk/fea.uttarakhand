@@ -214,7 +214,6 @@
       (extraLow && `${ev.title || ""} ${ev.desc || ""}`.toLowerCase().includes(extraLow))
     );
     if (matchedEvents.length > 0) {
-      related.push(`• **Related Event:** ${matchedEvents[0].title} (${matchedEvents[0].date || ""}) — [Events](events.html)`);
     }
 
     const matchedCerts = liveCustomCerts.filter(c =>
@@ -225,7 +224,7 @@
     }
 
     if (related.length === 0) {
-      related.push(`• **Related Portals:** [Verify ID](verify.html) • [Notices](notices.html) • [Events](events.html) • [Certifications](certifications.html) • [Rules & Charter](charter.html)`);
+      related.push(`• **Related Portals:** [Verify](verify.html) • [Notices](notices.html) • [Events](events.html) • [Certifications](certifications.html) • [Rules & Charter](charter.html)`);
     }
     return related.join("\n");
   }
@@ -257,7 +256,7 @@
     }
     lines.push(`• **Status:** ${isIdVerifiedOnSite(info.singleId) ? "Verified Upto 2027" : "Registry Listed"}`);
     lines.push(buildRelatedSiteInfo(info.name, focusLabel));
-    lines.push(`• **Direct Links:** [Verify ID](verify.html?id=${encodeURIComponent(info.singleId)}) • [Executive Council](board.html) • [Home Directory](index.html)`);
+    lines.push(`• **Direct Links:** [Verify](verify.html?id=${encodeURIComponent(info.singleId)}) • [Executive Council](board.html) • [Home Directory](index.html)`);
 
     return lines.join("\n");
   }
@@ -295,7 +294,7 @@
         setTopicMemory(canonicalId);
         return formatSinglePersonUnified(personName, `Member ID Lookup (\`${queriedId}\` → Unified ID \`${canonicalId}\`)`);
       }
-      return `❌ **Not Found on Site:** No member with ID \`${queriedId}\` exists in the current registry.\n• **Related Portal:** [Verify ID](verify.html)`;
+      return `❌ **Not Found on Site:** No member with ID \`${queriedId}\` exists in the current registry.\n• **Related Portal:** [Verify](verify.html)`;
     }
 
     // 2. Member Name Lookup -> single unified ID + all directorates/roles + related notices/events/certs
@@ -434,7 +433,7 @@
     }
     if (/^(email|mail|contact|gmail)$/i.test(q)) {
       setTopicMemory("Official Email");
-      return "✉️ **Official Email:** fea.uttarakhand@gmail.com\n• **Related Info:** Sahastradhara Road, Dehradun, Uttarakhand – 248013 • [Verify ID](verify.html) • [Notices](notices.html)";
+      return "✉️ **Official Email:** fea.uttarakhand@gmail.com\n• **Related Info:** Sahastradhara Road, Dehradun, Uttarakhand – 248013 • [Verify](verify.html) • [Notices](notices.html)";
     }
     if (/^(established|estd|founded|year)$/i.test(q)) {
       setTopicMemory("Established");
@@ -473,7 +472,7 @@
         `• **Date & Time:** Thursday, 10 December 2026 • 04:30 PM IST Onwards`,
         `• **Venue:** Sahastradhara Road, Dehradun, Uttarakhand – 248013`,
         `• **Dress Code:** Formal / Traditional / Black & Gold`,
-        `• **Related Portals:** [Gala Portal](gala.html) • [Events](events.html) • [Verify ID](verify.html)`
+        `• **Related Portals:** [Gala Portal](gala.html) • [Events](events.html) • [Verify](verify.html)`
       ].join("\n");
     }
     if (/(event|events|showreel|workshop|schedule)/i.test(q)) {
@@ -491,7 +490,7 @@
     if (/(certif|accreditation|citation)/i.test(q)) {
       setTopicMemory("Certifications");
       const total = 750 + liveCustomCerts.length;
-      return `🏅 **Certifications & Accreditations (${total} Records):** Covers Governance & Guild (150), Editorial & Post (170), Creative & Design (130), Audio & Sound (100), VFX, CGI & Motion (100), Editing Craft & Finishing (50), and Graphic Craft & Visual Identity (50).\n• **Related Portals:** [Certifications](certifications.html) • [Verify ID](verify.html)`;
+      return `🏅 **Certifications & Accreditations (${total} Records):** Covers Governance & Guild (150), Editorial & Post (170), Creative & Design (130), Audio & Sound (100), VFX, CGI & Motion (100), Editing Craft & Finishing (50), and Graphic Craft & Visual Identity (50).\n• **Related Portals:** [Certifications](certifications.html) • [Verify](verify.html)`;
     }
 
     // 12. Voting 2026
@@ -500,10 +499,10 @@
       return "🗳️ **FEA Titles 2026 Results:** Certified standings across **35 categories** (19 Editorial + 16 Creative).\n• **Related Portals:** [Voting 2026](voting.html) • [Gala Portal](gala.html)";
     }
 
-    // 13. Verify ID
+    // 13. Verify
     if (/(verify|verification|id\s*card|member\s*id|registry)/i.test(q)) {
-      setTopicMemory("Verify ID");
-      return "🪪 **Member ID Verification:** Every member holds a **single unified Member ID** (`Verified Upto 2027`) even across multiple roles or directorates.\n• **Related Portals:** [Verify ID](verify.html) • [Gala VIP Pass](gala.html) • [Home Directory](index.html)";
+      setTopicMemory("Verify");
+      return "🪪 **Member ID Verification:** Every member holds a **single unified Member ID** (`Verified Upto 2027`) even across multiple roles or directorates.\n• **Related Portals:** [Verify](verify.html) • [Gala VIP Pass](gala.html) • [Home Directory](index.html)";
     }
 
     // 14. Charter / Rules
