@@ -11,9 +11,6 @@
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css?v=119">
     <style>
-        /* =========================================================
-           HOME SPLIT-SCREEN ARCHIVE VAULT (1520px WIDE ALIGNED)
-           ========================================================= */
         body.theme-home-vault {
             --bg-color: #05060b;
             --obsidian: #090b14;
@@ -31,7 +28,12 @@
             color: #f8fafc;
         }
 
-        /* Editorial 3-KPI Header Bar */
+        .hero .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2400&auto=format&fit=crop') !important;
+            opacity: 0.24 !important;
+            filter: saturate(75%) contrast(115%) !important;
+        }
+
         .home-archive-hero {
             max-width: 1520px;
             margin: 44px auto 28px;
@@ -74,7 +76,7 @@
 
         .home-archive-sub {
             color: #9ca3af;
-            max-width: 580px;
+            max-width: 620px;
             font-size: 0.9rem;
             line-height: 1.6;
             margin-top: 8px;
@@ -111,79 +113,6 @@
             color: #9ca3af;
         }
 
-        /* =========================================================
-           WHITE TOP FEA Office RIBBON
-           ========================================================= */
-        .apex-ribbon-wrap {
-            max-width: 1520px;
-            margin: 0 auto 32px;
-            padding: 0 2.5%;
-        }
-
-        .apex-ribbon {
-            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
-            border: 1.5px solid #c59b27;
-            border-left: 5px solid #c59b27;
-            border-radius: 16px;
-            padding: 20px 26px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 18px;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-        }
-
-        .apex-ribbon-tag {
-            display: inline-block;
-            background: #fef9e7;
-            border: 1px solid #e6c667;
-            color: #78550a;
-            font-size: 0.64rem;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            padding: 4px 10px;
-            border-radius: 5px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .apex-ribbon h3 {
-            font-family: 'Cinzel', Georgia, serif;
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 0 0 4px;
-        }
-
-        .apex-ribbon p {
-            font-size: 0.83rem;
-            color: #475569;
-            margin: 0;
-        }
-
-        .apex-ribbon-btn {
-            background: #0d3b4c;
-            border: 1px solid #0d3b4c;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            white-space: nowrap;
-            text-decoration: none;
-            transition: background 0.2s ease;
-        }
-
-        .apex-ribbon-btn:hover {
-            background: #092631;
-        }
-
-        /* =========================================================
-           SPLIT-SCREEN HOME VAULT WORKSPACE
-           ========================================================= */
         .vault-workspace {
             max-width: 1520px;
             margin: 0 auto 80px;
@@ -194,126 +123,6 @@
             align-items: start;
         }
 
-        /* White Left Sticky Command Vault */
-        .vault-sidebar {
-            position: sticky;
-            top: 96px;
-            background: #ffffff;
-            border: 1.5px solid #e6c667;
-            border-top: 4px solid #c59b27;
-            border-radius: 16px;
-            padding: 22px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            color: #0f172a;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-        }
-
-        .vault-side-title {
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #78550a;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .vault-field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .vault-field-group label {
-            font-size: 0.67rem;
-            font-weight: 700;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: #475569;
-        }
-
-        .vault-search-input {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 8px;
-            background: #f8fafc;
-            border: 1.5px solid #cbd5e1;
-            color: #0f172a;
-            font-size: 0.8rem;
-            font-weight: 600;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .vault-search-input::placeholder {
-            color: #94a3b8;
-            font-weight: 400;
-        }
-
-        .vault-search-input:focus {
-            border-color: #c59b27;
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.16);
-        }
-
-        .wing-pills {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .wing-pill {
-            width: 100%;
-            text-align: left;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            color: #334155;
-            padding: 9px 12px;
-            border-radius: 9px;
-            font-size: 0.73rem;
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .wing-pill:hover {
-            border-color: #e6c667;
-            background: #fefcf5;
-            color: #78550a;
-        }
-
-        .wing-pill.active {
-            background: #0d3b4c;
-            border-color: #0d3b4c;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(13, 59, 76, 0.24);
-        }
-
-        .vault-note-box {
-            padding: 12px;
-            border-radius: 10px;
-            background: #fefcf5;
-            border: 1px solid #e6c667;
-            font-size: 0.74rem;
-            color: #475569;
-            line-height: 1.55;
-        }
-
-        .vault-note-box strong {
-            color: #78550a;
-            display: block;
-            margin-bottom: 3px;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        /* =========================================================
-           RIGHT SIDE: WHITE CARDS & HORIZONTAL LEDGER STRIPS
-           ========================================================= */
         .vault-main-stack {
             display: flex;
             flex-direction: column;
@@ -321,8 +130,6 @@
             min-width: 0;
         }
 
-        body.theme-home-vault .notice-section,
-        body.theme-home-vault .roadmap-section,
         body.theme-home-vault .about-grid,
         body.theme-home-vault .grid-container,
         body.theme-home-vault .section-header {
@@ -340,21 +147,25 @@
             padding-top: 12px !important;
         }
 
-        body.theme-home-vault .section-header .divider {
-            margin: 12px auto 0 !important;
+        .directorate-work-summary {
+            max-width: 860px;
+            margin: 10px auto 0;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: #cbd5e1;
+            text-align: center;
         }
 
-        /* Horizontal White Ledger Strips for Notices, Roadmap & Vision */
-        body.theme-home-vault .notice-grid,
-        body.theme-home-vault .roadmap-grid,
+        body.theme-home-vault .section-header .divider {
+            margin: 14px auto 0 !important;
+        }
+
         body.theme-home-vault .about-grid {
             display: flex !important;
             flex-direction: column !important;
             gap: 12px !important;
         }
 
-        body.theme-home-vault .notice-card,
-        body.theme-home-vault .roadmap-card,
         body.theme-home-vault .about-box {
             background: #ffffff !important;
             border: 1.5px solid #e2e8f0 !important;
@@ -370,31 +181,15 @@
             text-align: left !important;
         }
 
-        body.theme-home-vault .notice-card:hover,
-        body.theme-home-vault .roadmap-card:hover,
         body.theme-home-vault .about-box:hover {
             transform: translateX(4px) !important;
             border-color: #c59b27 !important;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 18px rgba(212, 175, 55, 0.2) !important;
         }
 
-        body.theme-home-vault .notice-card .corner-mark,
-        body.theme-home-vault .roadmap-card .corner-mark,
+        body.theme-home-vault .about-box .corner-mark,
         body.theme-home-vault .card .corner-mark {
             display: none !important;
-        }
-
-        body.theme-home-vault .notice-meta {
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 6px !important;
-            padding-right: 12px !important;
-            border-right: 1px solid #e2e8f0 !important;
-        }
-
-        body.theme-home-vault .roadmap-date {
-            align-self: flex-start !important;
-            padding-right: 12px !important;
         }
 
         body.theme-home-vault .about-box h3 {
@@ -409,15 +204,6 @@
             border-right: 1px solid #e2e8f0 !important;
         }
 
-        body.theme-home-vault .notice-card h3,
-        body.theme-home-vault .roadmap-card h3 {
-            font-size: 1.04rem !important;
-            color: #0f172a !important;
-            margin: 0 0 4px !important;
-        }
-
-        body.theme-home-vault .notice-card p,
-        body.theme-home-vault .roadmap-card p,
         body.theme-home-vault .about-box p {
             font-size: 0.8rem !important;
             color: #475569 !important;
@@ -425,8 +211,7 @@
             line-height: 1.5 !important;
         }
 
-        body.theme-home-vault .notice-link,
-        body.theme-home-vault .roadmap-cta {
+        body.theme-home-vault .notice-link {
             justify-self: end !important;
             text-align: right !important;
             font-size: 0.68rem !important;
@@ -440,19 +225,7 @@
             margin: 0 !important;
         }
 
-        body.theme-home-vault .home-notices-footer {
-            text-align: left !important;
-            margin-top: 16px !important;
-        }
-
-        /* 3-Cards Per Row Grid Across All 5 Directorate Sections */
-        body.theme-home-vault #committee .grid-container,
-        body.theme-home-vault #video-editing .grid-container,
-        body.theme-home-vault #graphic-design .grid-container,
-        body.theme-home-vault #audio-sound .grid-container,
-        body.theme-home-vault #vfx-motion .grid-container,
-        body.theme-home-vault #editing-craft .grid-container,
-        body.theme-home-vault #graphic-craft .grid-container {
+        body.theme-home-vault .grid-container {
             display: grid !important;
             grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
             gap: 18px !important;
@@ -483,60 +256,8 @@
             font-size: 1.18rem !important;
         }
 
-        .wing-code-tag {
-            display: inline-block;
-            background: #fef9e7;
-            border: 1px solid #e6c667;
-            color: #78550a;
-            font-size: 0.66rem;
-            font-weight: 800;
-            letter-spacing: 1.6px;
-            padding: 4px 12px;
-            border-radius: 999px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        /* Masterminds Horizontal White Spotlight Strips */
-        body.theme-home-vault .spotlight-card.compact-mm-card {
-            grid-column: 1 / -1 !important;
-            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%) !important;
-            border: 1.5px solid #e6c667 !important;
-            border-left: 5px solid #c59b27 !important;
-            border-radius: 16px !important;
-            padding: 22px 26px !important;
-            color: #0f172a !important;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38) !important;
-        }
-
-        body.theme-home-vault .spotlight-card.compact-mm-card h3 {
-            color: #8a6510 !important;
-            font-size: 0.85rem !important;
-        }
-
-        body.theme-home-vault .spotlight-card.compact-mm-card p {
-            color: #0f172a !important;
-            font-size: 1.75rem !important;
-        }
-
-        body.theme-home-vault .spotlight-card.compact-mm-card .mm-desc {
-            color: #475569 !important;
-            font-size: 0.88rem !important;
-        }
-
-        body.theme-home-vault .spotlight-card.compact-mm-card .mm-click-hint {
-            color: #0d3b4c !important;
-            border-top-color: #e2e8f0 !important;
-        }
-
         @media (max-width: 1100px) {
-            body.theme-home-vault #editing-craft .grid-container,
-            body.theme-home-vault #graphic-craft .grid-container,
-            body.theme-home-vault #committee .grid-container,
-            body.theme-home-vault #video-editing .grid-container,
-            body.theme-home-vault #graphic-design .grid-container,
-            body.theme-home-vault #audio-sound .grid-container,
-            body.theme-home-vault #vfx-motion .grid-container {
+            body.theme-home-vault .grid-container {
                 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             }
         }
@@ -546,94 +267,29 @@
                 grid-template-columns: 1fr !important;
                 padding: 0 4% !important;
             }
-            .vault-sidebar {
-                position: static !important;
-            }
-            body.theme-home-vault .notice-card,
-            body.theme-home-vault .roadmap-card,
             body.theme-home-vault .about-box {
                 grid-template-columns: 1fr !important;
                 gap: 10px !important;
                 padding: 16px !important;
             }
-            body.theme-home-vault .notice-meta,
             body.theme-home-vault .about-box h3 {
                 border-right: none !important;
                 border-bottom: 1px solid #e2e8f0 !important;
                 padding-right: 0 !important;
                 padding-bottom: 8px !important;
             }
-            body.theme-home-vault .notice-link,
-            body.theme-home-vault .roadmap-cta {
+            body.theme-home-vault .notice-link {
                 justify-self: start !important;
                 text-align: left !important;
             }
         }
 
         @media (max-width: 680px) {
-            body.theme-home-vault #editing-craft .grid-container,
-            body.theme-home-vault #graphic-craft .grid-container,
-            body.theme-home-vault #committee .grid-container,
-            body.theme-home-vault #video-editing .grid-container,
-            body.theme-home-vault #graphic-design .grid-container,
-            body.theme-home-vault #audio-sound .grid-container,
-            body.theme-home-vault #vfx-motion .grid-container {
+            body.theme-home-vault .grid-container {
                 grid-template-columns: 1fr !important;
             }
         }
-    
-        @media (min-width: 981px) {
-            body.theme-home-vault .home-top-gala-sticky {
-                position: sticky !important;
-                top: 76px !important;
-                z-index: 40 !important;
-            }
-            body.theme-home-vault .vault-sidebar {
-                position: sticky !important;
-                top: 215px !important;
-                max-height: calc(100vh - 230px) !important;
-                overflow-y: auto !important;
-                z-index: 20 !important;
-            }
-        }
-
     </style>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Film Editor's Association, Uttarakhand",
-  "alternateName": ["FEA Uttarakhand", "FEA UK"],
-  "url": "https://YOUR-GITHUB-URL/",
-  "logo": "https://YOUR-GITHUB-URL/1000021500-modified.png",
-  "foundingDate": "2021",
-  "email": "fea.uttarakhand@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Sahastradhara Road",
-    "addressLocality": "Dehradun",
-    "addressRegion": "Uttarakhand",
-    "postalCode": "248013",
-    "addressCountry": "IN"
-  },
-  "founder": {
-    "@type": "Person",
-    "name": "Narendra Negi"
-  },
-  "member": [
-    {
-      "@type": "Person",
-      "name": "Shivani Joshi",
-      "jobTitle": "Chairperson (Executive Council) & Creative Director"
-    },
-    {
-      "@type": "Person",
-      "name": "Sarvesh Kushwaha",
-      "jobTitle": "Executive Director"
-    }
-  ]
-}
-</script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -644,7 +300,7 @@
 <body class="theme-home-vault">
 <div id="site-header"></div>
 
-    <!-- Dramatic Hero Section -->
+    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-bg"></div>
         <h1>Crafting the Cinema<br>of Tomorrow.</h1>
@@ -660,7 +316,7 @@
         <div>
             <div class="archive-kicker">✦ Official Portal • Film Editor's Association, Uttarakhand</div>
             <h2>FEA <span>Directory Vault</span></h2>
-            <p class="home-archive-sub">Explore live circulars, upcoming milestones, guild vision, and verified member dossiers across the Core Committee, Editorial, Creative, Audio & Sound, VFX & Motion, Editing Craft & Finishing, and Graphic Craft & Visual Identity Directorates.</p>
+            <p class="home-archive-sub">Explore guild vision and verified member dossiers across the Core Committee and specialized directorates arranged by workflow sequence.</p>
         </div>
         <div class="archive-kpi-strip">
             <div class="archive-kpi">
@@ -668,70 +324,22 @@
                 <span>Registered Members</span>
             </div>
             <div class="archive-kpi">
-                <strong class="stat-number" data-target="750" data-suffix="+">750+</strong>
+                <strong id="home-live-certs-count" class="stat-number" data-target="750">750</strong>
                 <span>Official Certifications</span>
             </div>
             <div class="archive-kpi">
                 <strong class="stat-number" data-target="2021">2021</strong>
                 <span>Established</span>
             </div>
-
-        </div>
-    </div>
-
-    <!-- Sticky Top Gala Pass Card (PC) -->
-    <div class="apex-ribbon-wrap home-top-gala-sticky">
-        <div class="apex-ribbon">
-            <div>
-                <span class="apex-ribbon-tag">2027 Directorate Expansion Notice • Passed</span>
-                <h3>New Directorates for 2027 Will Be Announced on 5th Jan</h3>
-                <p>The notice for 2027 directorate expansion has already been passed; official announcements will follow on 5th January. Issue your Gala VIP Pass on the Gala Portal.</p>
-            </div>
-            <a href="gala.html" class="apex-ribbon-btn">🎟️ Gala VIP Pass ↗</a>
         </div>
     </div>
 
     <!-- Split-Screen Home Vault Workspace -->
     <div class="vault-workspace">
-        
-
-        <!-- Right Side White Ledger & Directorate Stage -->
         <main class="vault-main-stack">
             <p id="home-directory-empty" class="empty-search-msg" style="display: none;">No matching members found in the FEA directory.</p>
 
-            <!-- LATEST OFFICIAL NOTICES PREVIEW -->
-            <section id="home-notices-sec" class="notice-section">
-                <div class="section-header">
-                    <h2>Latest Official Notices</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Live circulars and active directives from FEA Uttarakhand.</p>
-                    <div class="divider"></div>
-                </div>
-                <div id="home-latest-notices-grid" class="notice-grid"><div class="notice-card"><div class="notice-meta"><span class="notice-badge live">Live Sync</span><span class="notice-date">PLEASE WAIT</span></div><div><h3>Loading Latest Official Notices...</h3><p>Please wait 10 seconds for the results to load from Firebase.</p></div><a href="notices.html" class="notice-link">Open Notice Board ↗</a></div></div>
-                <div class="home-notices-footer">
-                    <a href="notices.html" class="share-ballot-btn" style="text-decoration: none; display: inline-block;">View All Official Notices →</a>
-                </div>
-            </section>
-
-            <!-- UPCOMING ROADMAP & KEY MILESTONES -->
-            <section id="home-roadmap-sec" class="roadmap-section">
-                <div class="section-header">
-                    <h2>Upcoming Roadmap & Milestones</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Live association events, technical clinics, and 2027 panel announcements (Please wait 10 seconds for the results).</p>
-                    <div class="divider"></div>
-                </div>
-                <div id="home-live-events-grid" class="roadmap-grid">
-                    <a href="events.html" class="roadmap-card gold" style="text-decoration:none;">
-                        <span class="roadmap-date">LIVE SYNC</span>
-                        <div>
-                            <h3>Loading Events Schedule...</h3>
-                            <p>Please wait 10 seconds for the results to load from Firebase.</p>
-                        </div>
-                        <span class="roadmap-cta">View Events ↗</span>
-                    </a>
-                </div>
-            </section>
-
-                        <!-- THE VISION -->
+            <!-- THE VISION -->
             <section id="home-vision-sec">
                 <div class="section-header">
                     <h2>The Vision</h2>
@@ -741,7 +349,7 @@
                 <div class="about-grid">
                     <div class="about-box about-trigger" data-type="intro">
                         <h3>Overview</h3>
-                        <p>Established in 2021 on Sahastradhara Road, Dehradun, FEA Uttarakhand unites post-production artists across 13 districts.<br>Click to read the full overview covering FEA, all 7 Wings &amp; Directorates, and the Executive Council.</p>
+                        <p>Established in 2021 on Sahastradhara Road, Dehradun, FEA Uttarakhand unites post-production artists across 13 districts.<br>Click to read the full overview covering FEA, our directorates, and the Executive Council.</p>
                         <span class="notice-link">Full Overview ↗</span>
                     </div>
                     <div class="about-box about-trigger" data-type="mission">
@@ -757,29 +365,33 @@
                 </div>
             </section>
 
-            <!-- CORE COMMITTEE -->
-            <!-- Council & Directorate Quick Jump Strip -->
-<div style="max-width: 1520px; margin: 18px auto 10px; padding: 0 2.5%;">
-    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-radius: 14px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(212, 175, 55, 0.28);">
-        <span style="font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #f6e27a;">Quick Jump:</span>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <a href="board.html" style="text-decoration: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: #d4af37; color: #090d16;">Executive Council ↗</a>
-            <a href="#committee" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Core Committee</a>
-            <a href="#video-editing" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editorial Wing</a>
-            <a href="#graphic-design" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Creative Wing</a>
-            <a href="#audio-sound" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Audio &amp; Sound</a>
-            <a href="#vfx-motion" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">VFX &amp; CGI</a>
-            <a href="#editing-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editing Craft (FEA-EC)</a>
-            <a href="#graphic-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Graphic Craft (FEA-GC)</a>
-            <a href="id-generator.html" style="text-decoration: none; font-size: 0.72rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4);">ID Verify / Generator ↗</a>
-        </div>
-    </div>
-</div>
+            <!-- Quick Jump Strip in Related Directorate Sequence -->
+            <div style="max-width: 1520px; margin: 18px auto 10px; padding: 0 2.5%;">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-radius: 14px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(212, 175, 55, 0.28);">
+                    <span style="font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #f6e27a;">Quick Jump:</span>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <a href="board.html" style="text-decoration: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: #d4af37; color: #090d16;">Executive Council ↗</a>
+                        <a href="#committee" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Core Committee</a>
+                        <a href="#video-editing" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editorial</a>
+                        <a href="#editing-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editing Craft</a>
+                        <a href="#audio-sound" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Audio &amp; Sound</a>
+                        <a href="#cinematics-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Cinematics</a>
+                        <a href="#vfx-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">VFX</a>
+                        <a href="#cgi-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">CGI</a>
+                        <a href="#motion-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Motion</a>
+                        <a href="#gfx-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">GFX</a>
+                        <a href="#graphic-design" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Creative</a>
+                        <a href="#graphic-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Graphic Craft</a>
+                        <a href="id-generator.html" style="text-decoration: none; font-size: 0.72rem; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4);">ID Generator ↗</a>
+                    </div>
+                </div>
+            </div>
 
-<section id="committee">
+            <!-- 1. CORE COMMITTEE -->
+            <section id="committee">
                 <div class="section-header">
                     <h2>Core Committee</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Architects of the association — click any card to view their full dossier & conferred titles.</p>
+                    <p class="directorate-work-summary">The Core Committee leads state-wide guild administration, policy representation, and member governance across all 13 districts of Uttarakhand. It oversees official records, contract and credit protection rules, and annual registry audits. It coordinates district chapters across Garhwal and Kumaon while managing workshops and events. Click any card to view their full dossier and conferred titles.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -788,156 +400,247 @@
                     <div class="card profile-trigger" data-member="Karanveer Rawat"><h3>Secretary</h3><p>Karanveer Rawat</p></div>
                     <div class="card profile-trigger" data-member="Hemchand Pandey"><h3>Joint Secretary</h3><p>Hemchand Pandey</p></div>
                     <div class="card profile-trigger" data-member="Sumit"><h3>General Secretary</h3><p>Sumit</p></div>
-                    <div class="card profile-trigger" data-member="Priya Rawat"><h3>Chief Legal Advisor</h3><p>Priya Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Rohit Chauhan"><h3>Membership Director</h3><p>Rohit Chauhan</p></div>
-                    <div class="card profile-trigger" data-member="Vivek Singh"><h3>Event Logistics Head</h3><p>Vivek Singh</p></div>
-                    <div class="card profile-trigger" data-member="Neha Karki"><h3>PR & Communications</h3><p>Neha Karki</p></div>
+                    <div class="card profile-trigger" data-member="Priya Rawat"><h3>Legal Head</h3><p>Priya Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Rohit Chauhan"><h3>Registry Head</h3><p>Rohit Chauhan</p></div>
+                    <div class="card profile-trigger" data-member="Vivek Singh"><h3>Events Head</h3><p>Vivek Singh</p></div>
+                    <div class="card profile-trigger" data-member="Neha Karki"><h3>PR Head</h3><p>Neha Karki</p></div>
                 </div>
             </section>
 
-            <!-- EDITORIAL DIRECTORATE -->
+            <!-- 2. EDITORIAL DIRECTORATE -->
             <section id="video-editing">
                 <div class="section-header">
-                    <h2>The Editorial Directorate / Video Editing Team</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Where the final story is sculpted across narrative editing, DI color grading, and finishing.</p>
+                    <h2>Editorial Directorate</h2>
+                    <p class="directorate-work-summary">The Editorial Directorate shapes raw camera footage into narrative feature cuts, trailers, promos, and documentary films. It manages proxy workflows, multi-cam syncing, timeline versioning, and DI color grading. It also handles timeline conform, delivery QC checks, and shared editing resources. Click any card to view their full dossier and conferred titles.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
                     <div class="card profile-trigger" data-member="Sarvesh Kushwaha"><h3>Executive Director</h3><p>Sarvesh Kushwaha</p></div>
-                    <div class="card profile-trigger" data-member="Raghavendra Negi"><h3>Deputy Executive Director</h3><p>Raghavendra Negi</p></div>
-                    <div class="card profile-trigger" data-member="Deepak"><h3>Post-Production Supervisor</h3><p>Deepak</p></div>
+                    <div class="card profile-trigger" data-member="Raghavendra Negi"><h3>Deputy Director</h3><p>Raghavendra Negi</p></div>
+                    <div class="card profile-trigger" data-member="Deepak"><h3>Post Supervisor</h3><p>Deepak</p></div>
                     <div class="card profile-trigger" data-member="Ankit Khanduri"><h3>Lead Editor</h3><p>Ankit Khanduri</p></div>
-                    <div class="card profile-trigger" data-member="Anurag Shukla"><h3>Trailer & Promo Supervisor</h3><p>Anurag Shukla</p></div>
-                    <div class="card profile-trigger" data-member="Meenakshi Bhatt"><h3>Archival & Documentary Editor</h3><p>Meenakshi Bhatt</p></div>
-                    <div class="card profile-trigger" data-member="Abhishek Yadav"><h3>Finishing Supervisor</h3><p>Abhishek Yadav</p></div>
-                    <div class="card profile-trigger" data-member="Saurabh Panwar"><h3>Multi-Cam Editorial Lead</h3><p>Saurabh Panwar</p></div>
-                    <div class="card profile-trigger" data-member="Ritu Srivastava"><h3>QC & Delivery Supervisor</h3><p>Ritu Srivastava</p></div>
+                    <div class="card profile-trigger" data-member="Anurag Shukla"><h3>Promo Lead</h3><p>Anurag Shukla</p></div>
+                    <div class="card profile-trigger" data-member="Meenakshi Bhatt"><h3>Docu Editor</h3><p>Meenakshi Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Abhishek Yadav"><h3>Conform Lead</h3><p>Abhishek Yadav</p></div>
+                    <div class="card profile-trigger" data-member="Saurabh Panwar"><h3>Multi-Cam Lead</h3><p>Saurabh Panwar</p></div>
+                    <div class="card profile-trigger" data-member="Ritu Srivastava"><h3>QC Lead</h3><p>Ritu Srivastava</p></div>
                     <div class="card profile-trigger" data-member="Niharika"><h3>Associate Editor</h3><p>Niharika</p></div>
-                    <div class="card profile-trigger" data-member="Payal Rawat"><h3>Post-Producer</h3><p>Payal Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Varun"><h3>Project Coordinator</h3><p>Varun</p></div>
-                    <div class="card profile-trigger" data-member="Pranit Bisht"><h3>Resource Person</h3><p>Pranit Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Prerna"><h3>Colorist / DI</h3><p>Prerna</p></div>
-                    <div class="card profile-trigger" data-member="Sarthak"><h3>Cinematics Supervisor</h3><p>Sarthak</p></div>
-                    <div class="card profile-trigger" data-member="Aryan"><h3>GFX Supervisor</h3><p>Aryan</p></div>
+                    <div class="card profile-trigger" data-member="Payal Rawat"><h3>Post Producer</h3><p>Payal Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Varun"><h3>Coordinator</h3><p>Varun</p></div>
+                    <div class="card profile-trigger" data-member="Pranit Bisht"><h3>Asset Lead</h3><p>Pranit Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Prerna"><h3>DI Colorist</h3><p>Prerna</p></div>
                     <div class="card profile-trigger" data-member="Nandini Nautiyal"><h3>Supervising Editor</h3><p>Nandini Nautiyal</p></div>
                     <div class="card profile-trigger" data-member="Neha Sharma"><h3>Assistant Editor</h3><p>Neha Sharma</p></div>
-                    <div class="card profile-trigger" data-member="Tanmay Pant"><h3>Chief Grading Architect</h3><p>Tanmay Pant</p></div>
-                    <div class="card profile-trigger" data-member="Ritika Bisht"><h3>Junior Colorist</h3><p>Ritika Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Tanmay Pant"><h3>Grading Lead</h3><p>Tanmay Pant</p></div>
+                    <div class="card profile-trigger" data-member="Ritika Bisht"><h3>Colorist</h3><p>Ritika Bisht</p></div>
                 </div>
             </section>
 
-            <!-- CREATIVE DIRECTORATE -->
+            <!-- 3. EDITING CRAFT DIRECTORATE -->
+            <section id="editing-craft">
+                <div class="section-header">
+                    <h2>Editing Craft Directorate</h2>
+                    <p class="directorate-work-summary">The Editing Craft Directorate focuses on narrative pacing, rhythm assembly, DI color finishing, and look development. It manages EDL/XML conform roundtrips, promo cutdowns, and audio/title sync integration. It also ensures clean master exports before final theatrical or digital release. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Devansh Bhatt"><h3>Cut Director</h3><p>Devansh Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Kavya Rawat"><h3>Pacing Editor</h3><p>Kavya Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Siddharth Joshi"><h3>Rhythm Editor</h3><p>Siddharth Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Megha Bisht"><h3>DI Finishing Lead</h3><p>Megha Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Rohan Kandpal"><h3>LookDev Colorist</h3><p>Rohan Kandpal</p></div>
+                    <div class="card profile-trigger" data-member="Aarohi Negi"><h3>Sync Integrator</h3><p>Aarohi Negi</p></div>
+                    <div class="card profile-trigger" data-member="Ishita Chauhan"><h3>Conform Lead</h3><p>Ishita Chauhan</p></div>
+                    <div class="card profile-trigger" data-member="Prateek Uniyal"><h3>Promo Cut Lead</h3><p>Prateek Uniyal</p></div>
+                    <div class="card profile-trigger" data-member="Tanvi Dobhal"><h3>Finishing QC</h3><p>Tanvi Dobhal</p></div>
+                    <div class="card profile-trigger" data-member="Deepak"><h3>Post Supervisor</h3><p>Deepak</p></div>
+                    <div class="card profile-trigger" data-member="Ankit Khanduri"><h3>Assembly Editor</h3><p>Ankit Khanduri</p></div>
+                    <div class="card profile-trigger" data-member="Prerna"><h3>Colorist</h3><p>Prerna</p></div>
+                </div>
+            </section>
+
+            <!-- 4. AUDIO & SOUND DIRECTORATE -->
+            <section id="audio-sound">
+                <div class="section-header">
+                    <h2>Audio &amp; Sound Directorate</h2>
+                    <p class="directorate-work-summary">The Audio &amp; Sound Directorate handles location sound capture, timecode sync, dialogue cleanup, and ADR recording. It creates layered soundscapes, organic foley effects, and original background scores for regional cinema. It also delivers surround mixing, spatial audio, and loudness-compliant mastering. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Mallika Arora"><h3>Wing Director</h3><p>Mallika Arora</p></div>
+                    <div class="card profile-trigger" data-member="Raghavendra Joshi"><h3>Sound Designer</h3><p>Raghavendra Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Devansh Nautiyal"><h3>Foley Artist</h3><p>Devansh Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Shreya Semwal"><h3>ADR Editor</h3><p>Shreya Semwal</p></div>
+                    <div class="card profile-trigger" data-member="Manish Kandari"><h3>Surround Mixer</h3><p>Manish Kandari</p></div>
+                    <div class="card profile-trigger" data-member="Aarav Uniyal"><h3>BGM Composer</h3><p>Aarav Uniyal</p></div>
+                    <div class="card profile-trigger" data-member="Kanika Bahuguna"><h3>Mastering Lead</h3><p>Kanika Bahuguna</p></div>
+                    <div class="card profile-trigger" data-member="Siddharth Gairola"><h3>Spatial Mixer</h3><p>Siddharth Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Yashika Dobhal"><h3>Location Sound</h3><p>Yashika Dobhal</p></div>
+                </div>
+            </section>
+
+            <!-- 5. CINEMATICS DIRECTORATE -->
+            <section id="cinematics-dir">
+                <div class="section-header">
+                    <h2>Cinematics Directorate</h2>
+                    <p class="directorate-work-summary">The Cinematics Directorate guides visual framing, shot composition, camera blocking, and scene flow. It develops storyboards, pre-visualization animatics, and 3D virtual stage layouts before principal photography. It aligns visual storytelling intent across camera and post teams. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Sarthak"><h3>Cinematics Lead</h3><p>Sarthak</p></div>
+                    <div class="card profile-trigger" data-member="Divyansh"><h3>Pre-Viz Lead</h3><p>Divyansh</p></div>
+                    <div class="card profile-trigger" data-member="Devendra Joshi"><h3>Virtual Stage Lead</h3><p>Devendra Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Shot Planner</h3><p>Kavita Rautela</p></div>
+                    <div class="card profile-trigger" data-member="Raghav Rawat"><h3>Camera Blocking</h3><p>Raghav Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Neha Bisht"><h3>Storyboard Artist</h3><p>Neha Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Karan Mehra"><h3>Animatics Editor</h3><p>Karan Mehra</p></div>
+                    <div class="card profile-trigger" data-member="Pooja Pandey"><h3>Scene Flow Lead</h3><p>Pooja Pandey</p></div>
+                    <div class="card profile-trigger" data-member="Aman Joshi"><h3>Lens & Framing</h3><p>Aman Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Shruti Negi"><h3>Action Pre-Viz</h3><p>Shruti Negi</p></div>
+                    <div class="card profile-trigger" data-member="Vikram Kandpal"><h3>Layout Artist</h3><p>Vikram Kandpal</p></div>
+                    <div class="card profile-trigger" data-member="Riya Semwal"><h3>Continuity Lead</h3><p>Riya Semwal</p></div>
+                </div>
+            </section>
+
+            <!-- 6. VFX DIRECTORATE -->
+            <section id="vfx-dir">
+                <div class="section-header">
+                    <h2>VFX Directorate</h2>
+                    <p class="directorate-work-summary">The VFX Directorate handles camera matchmove, planar tracking, rotoscoping, wire removal, and clean-plate prep. It integrates 3D renders, set extensions, and live-action plates through node-based compositing. It also applies AI-assisted visual and upscaling workflows. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Sunita Dandriyal"><h3>VFX Director</h3><p>Sunita Dandriyal</p></div>
+                    <div class="card profile-trigger" data-member="Keshav Rawat"><h3>Matchmove Lead</h3><p>Keshav Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Vikrant Rawat"><h3>Compositor Lead</h3><p>Vikrant Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Tanya Bisht"><h3>Roto Lead</h3><p>Tanya Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Harshita Negi"><h3>AI VFX Lead</h3><p>Harshita Negi</p></div>
+                    <div class="card profile-trigger" data-member="Mayank Pant"><h3>Paint & Prep</h3><p>Mayank Pant</p></div>
+                    <div class="card profile-trigger" data-member="Sonal Rawat"><h3>Keying Artist</h3><p>Sonal Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Deepak Joshi"><h3>Cleanup Artist</h3><p>Deepak Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Anjali Bhatt"><h3>Nuke Artist</h3><p>Anjali Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Prateek Bisht"><h3>Plate Supervisor</h3><p>Prateek Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Komal Nautiyal"><h3>Deep Compositor</h3><p>Komal Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Rohit Gairola"><h3>VFX Coordinator</h3><p>Rohit Gairola</p></div>
+                </div>
+            </section>
+
+            <!-- 7. CGI DIRECTORATE -->
+            <section id="cgi-dir">
+                <div class="section-header">
+                    <h2>CGI Directorate</h2>
+                    <p class="directorate-work-summary">The CGI Directorate builds 3D models, digital environments, PBR textures, and procedural shaders. It creates smoke, fire, snow, and particle simulations alongside HDRI lighting and look-development. It delivers clean CG passes ready for compositing integration. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Arjun Bisht"><h3>CGI Lead</h3><p>Arjun Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Nitin Bhatt"><h3>FX Artist</h3><p>Nitin Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Saurav Joshi"><h3>CG Lighting Lead</h3><p>Saurav Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Harshit Kandpal"><h3>Shader Artist</h3><p>Harshit Kandpal</p></div>
+                    <div class="card profile-trigger" data-member="Amit Rajput"><h3>Texture Artist</h3><p>Amit Rajput</p></div>
+                    <div class="card profile-trigger" data-member="Gaurav Negi"><h3>3D Modeler</h3><p>Gaurav Negi</p></div>
+                    <div class="card profile-trigger" data-member="Meera Chauhan"><h3>Rigging Artist</h3><p>Meera Chauhan</p></div>
+                    <div class="card profile-trigger" data-member="Yashwant Rawat"><h3>Environment 3D</h3><p>Yashwant Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Khushi Pant"><h3>LookDev Artist</h3><p>Khushi Pant</p></div>
+                    <div class="card profile-trigger" data-member="Pankaj Bisht"><h3>Houdini FX</h3><p>Pankaj Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Swati Joshi"><h3>Render Engineer</h3><p>Swati Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Nikhil Rana"><h3>Groom & Cloth</h3><p>Nikhil Rana</p></div>
+                </div>
+            </section>
+
+            <!-- 8. MOTION DIRECTORATE -->
+            <section id="motion-dir">
+                <div class="section-header">
+                    <h2>Motion Directorate</h2>
+                    <p class="directorate-work-summary">The Motion Directorate designs animated opening titles, kinetic typography, and rhythmic motion sequences. It crafts smooth keyframe pacing, brand motion stings, and dynamic transition accents. It supports film openings, promos, and digital campaigns. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Prashant"><h3>Motion Lead</h3><p>Prashant</p></div>
+                    <div class="card profile-trigger" data-member="Harshvardhan Pant"><h3>Kinetic Type Lead</h3><p>Harshvardhan Pant</p></div>
+                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Motion Lead</h3><p>Dhruv Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Lakshya Rawat"><h3>2D Animator</h3><p>Lakshya Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Palak Joshi"><h3>3D Motion Lead</h3><p>Palak Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Ankur Negi"><h3>Keyframe Artist</h3><p>Ankur Negi</p></div>
+                    <div class="card profile-trigger" data-member="Surbhi Bhatt"><h3>Logo Animator</h3><p>Surbhi Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Chirag Pandey"><h3>Transition Lead</h3><p>Chirag Pandey</p></div>
+                    <div class="card profile-trigger" data-member="Muskan Rawat"><h3>Promo Motion</h3><p>Muskan Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Sahil Bisht"><h3>Rhythm Animator</h3><p>Sahil Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Ankita Joshi"><h3>Sting Designer</h3><p>Ankita Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Tushar Pant"><h3>Motion Finisher</h3><p>Tushar Pant</p></div>
+                </div>
+            </section>
+
+            <!-- 9. GFX DIRECTORATE -->
+            <section id="gfx-dir">
+                <div class="section-header">
+                    <h2>GFX Directorate</h2>
+                    <p class="directorate-work-summary">The GFX Directorate creates broadcast graphics packages, lower-thirds, HUDs, and on-screen screen interfaces. It prepares reusable motion graphic templates and title cards for films, promos, and digital releases. It ensures clean visual legibility across widescreen and vertical formats. Click any card to view their full dossier and conferred titles.</p>
+                    <div class="divider"></div>
+                </div>
+                <div class="grid-container">
+                    <div class="card profile-trigger" data-member="Aryan"><h3>GFX Lead</h3><p>Aryan</p></div>
+                    <div class="card profile-trigger" data-member="Simran Bisht"><h3>Screen UI Lead</h3><p>Simran Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Divyansh"><h3>Animatics Lead</h3><p>Divyansh</p></div>
+                    <div class="card profile-trigger" data-member="Jhanvi Rawat"><h3>HUD Designer</h3><p>Jhanvi Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Prakhar Tiwari"><h3>Lower-Thirds</h3><p>Prakhar Tiwari</p></div>
+                    <div class="card profile-trigger" data-member="Shalini Bhatt"><h3>Broadcast GFX</h3><p>Shalini Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Abhinav Rana"><h3>Template Artist</h3><p>Abhinav Rana</p></div>
+                    <div class="card profile-trigger" data-member="Garima Negi"><h3>Data Visuals</h3><p>Garima Negi</p></div>
+                    <div class="card profile-trigger" data-member="Hardik Joshi"><h3>Title Card GFX</h3><p>Hardik Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Poonam Rana"><h3>FUI Artist</h3><p>Poonam Rana</p></div>
+                    <div class="card profile-trigger" data-member="Utkarsh Bisht"><h3>Reel Graphics</h3><p>Utkarsh Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Nidhi Tiwari"><h3>GFX QC Lead</h3><p>Nidhi Tiwari</p></div>
+                </div>
+            </section>
+
+            <!-- 10. CREATIVE DIRECTORATE -->
             <section id="graphic-design">
                 <div class="section-header">
-                    <h2>The Creative Directorate / Graphic Designing Team</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Crafting the visual identity, key art, typography, and screen design of cinema.</p>
+                    <h2>Creative Directorate</h2>
+                    <p class="directorate-work-summary">The Creative Directorate leads theatrical key art, campaign posters, concept art, and visual moodboards. It develops regional script calligraphy, matte paintings, editorial layouts, and print-ready artwork. It sets cohesive visual standards across promotional and production materials. Click any card to view their full dossier and conferred titles.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
                     <div class="card profile-trigger" data-member="Shivani Joshi"><h3>Creative Director</h3><p>Shivani Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Sneha Rana"><h3>Deputy Creative Director</h3><p>Sneha Rana</p></div>
-                    <div class="card profile-trigger" data-member="Harshit Kandpal"><h3>Shader Artist</h3><p>Harshit Kandpal</p></div>
-                    <div class="card profile-trigger" data-member="Ananya Nautiyal"><h3>Layout Designer</h3><p>Ananya Nautiyal</p></div>
-                    <div class="card profile-trigger" data-member="Devendra Joshi"><h3>Virtual Set Designer</h3><p>Devendra Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Sachin"><h3>Production Artist</h3><p>Sachin</p></div>
-                    <div class="card profile-trigger" data-member="Devika Bora"><h3>Post-Production Designer</h3><p>Devika Bora</p></div>
+                    <div class="card profile-trigger" data-member="Sneha Rana"><h3>Deputy Director</h3><p>Sneha Rana</p></div>
+                    <div class="card profile-trigger" data-member="Sachin"><h3>Print Artist</h3><p>Sachin</p></div>
+                    <div class="card profile-trigger" data-member="Devika Bora"><h3>Design Lead</h3><p>Devika Bora</p></div>
                     <div class="card profile-trigger" data-member="Priyanshi Joshi"><h3>Concept Artist</h3><p>Priyanshi Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Udit Sharma"><h3>Post-Concept Artist</h3><p>Udit Sharma</p></div>
-                    <div class="card profile-trigger" data-member="Divyansh"><h3>Visualizer</h3><p>Divyansh</p></div>
-                    <div class="card profile-trigger" data-member="Sanyam"><h3>Associate Graphic Designer</h3><p>Sanyam</p></div>
-                    <div class="card profile-trigger" data-member="Shailendra Singh"><h3>Assistant Graphic Designer</h3><p>Shailendra Singh</p></div>
-                    <div class="card profile-trigger" data-member="Rohan Mishra"><h3>Lead Matte Painter</h3><p>Rohan Mishra</p></div>
-                    <div class="card profile-trigger" data-member="Simran Bisht"><h3>UI/UX Screen Designer</h3><p>Simran Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Kunal Pandey"><h3>Cinematic Calligrapher</h3><p>Kunal Pandey</p></div>
-                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Storyboard Illustrator</h3><p>Kavita Rautela</p></div>
-                    <div class="card profile-trigger" data-member="Amit Rajput"><h3>Texture & LookDev Artist</h3><p>Amit Rajput</p></div>
+                    <div class="card profile-trigger" data-member="Udit Sharma"><h3>Env Artist</h3><p>Udit Sharma</p></div>
+                    <div class="card profile-trigger" data-member="Sanyam"><h3>Brand Designer</h3><p>Sanyam</p></div>
+                    <div class="card profile-trigger" data-member="Shailendra Singh"><h3>Retouch Artist</h3><p>Shailendra Singh</p></div>
+                    <div class="card profile-trigger" data-member="Rohan Mishra"><h3>Matte Painter</h3><p>Rohan Mishra</p></div>
+                    <div class="card profile-trigger" data-member="Kunal Pandey"><h3>Calligrapher</h3><p>Kunal Pandey</p></div>
+                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Storyboarder</h3><p>Kavita Rautela</p></div>
+                    <div class="card profile-trigger" data-member="Ananya Nautiyal"><h3>Layout Designer</h3><p>Ananya Nautiyal</p></div>
                 </div>
             </section>
 
-            <!-- AUDIO & SOUND DIRECTORATE (FEA-SD) -->
-            <section id="audio-sound">
-                <div class="section-header">
-                    <h2>Audio & Sound Directorate</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Dedicated technical wing for sound designers, foley artists, dialogue editors, mixing/mastering engineers, and BGM composers.</p>
-                    <div class="divider"></div>
-                </div>
-                <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Mallika Arora"><h3>Director of Audio & Sound</h3><p>Mallika Arora</p></div>
-                    <div class="card profile-trigger" data-member="Raghavendra Joshi"><h3>Lead Sound Designer</h3><p>Raghavendra Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Devansh Nautiyal"><h3>Senior Foley Artist</h3><p>Devansh Nautiyal</p></div>
-                    <div class="card profile-trigger" data-member="Shreya Semwal"><h3>Dialogue & ADR Editor</h3><p>Shreya Semwal</p></div>
-                    <div class="card profile-trigger" data-member="Manish Kandari"><h3>Re-Recording & Surround Mixer</h3><p>Manish Kandari</p></div>
-                    <div class="card profile-trigger" data-member="Aarav Uniyal"><h3>Background Score (BGM) Composer</h3><p>Aarav Uniyal</p></div>
-                    <div class="card profile-trigger" data-member="Kanika Bahuguna"><h3>Audio Mastering Engineer</h3><p>Kanika Bahuguna</p></div>
-                    <div class="card profile-trigger" data-member="Siddharth Gairola"><h3>Spatial & Dolby Atmos Specialist</h3><p>Siddharth Gairola</p></div>
-                    <div class="card profile-trigger" data-member="Yashika Dobhal"><h3>Sync & Location Sound Lead</h3><p>Yashika Dobhal</p></div>
-                </div>
-            </section>
-
-            <!-- VFX, CGI & MOTION DIRECTORATE (FEA-VX) -->
-            <section id="vfx-motion">
-                <div class="section-header">
-                    <h2>VFX, CGI & Motion Directorate</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Specialized division for VFX supervisors, compositors, 3D/CGI artists, rotoscoping specialists, title animators, and AI visual workflow artists.</p>
-                    <div class="divider"></div>
-                </div>
-                <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Sunita Dandriyal"><h3>Director of VFX & CGI</h3><p>Sunita Dandriyal</p></div>
-                    <div class="card profile-trigger" data-member="Prashant"><h3>Lead Motion & Title Animator</h3><p>Prashant</p></div>
-                    <div class="card profile-trigger" data-member="Arjun Bisht"><h3>Lead 3D & CGI Generalist</h3><p>Arjun Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Keshav Rawat"><h3>Camera Matchmove & Tracking Lead</h3><p>Keshav Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Vikrant Rawat"><h3>Senior Nuke Compositor</h3><p>Vikrant Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Tanya Bisht"><h3>Rotoscoping & Clean-Up Lead</h3><p>Tanya Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Harshita Negi"><h3>AI Visual Workflow Specialist</h3><p>Harshita Negi</p></div>
-                    <div class="card profile-trigger" data-member="Nitin Bhatt"><h3>FX & Houdini Simulation Artist</h3><p>Nitin Bhatt</p></div>
-                    <div class="card profile-trigger" data-member="Saurav Joshi"><h3>CG Lighting & LookDev Lead</h3><p>Saurav Joshi</p></div>
-                </div>
-            </section>
-            <!-- EDITING CRAFT & FINISHING DIRECTORATE (FEA-EC) — TOP 3 EDITING PILLARS (10 POSTS) -->
-            <section id="editing-craft">
-                <div class="section-header">
-                    <h2>Editing Craft &amp; Finishing Directorate</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Built around the top 3 pillars of editing — Narrative Cut &amp; Pacing, Color Grading &amp; DI Finishing, and Sound &amp; Motion Integration.</p>
-                    <div class="divider"></div>
-                </div>
-                <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Devansh Bhatt"><h3>Director of Editing Craft & Finishing</h3><p>Devansh Bhatt</p></div>
-                    <div class="card profile-trigger" data-member="Kavya Rawat"><h3>Lead Narrative Cut & Pacing Editor</h3><p>Kavya Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Siddharth Joshi"><h3>Senior Story & Rhythm Assembly Editor</h3><p>Siddharth Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Megha Bisht"><h3>Lead Color Grading & DI Artist</h3><p>Megha Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Rohan Kandpal"><h3>HDR / SDR LookDev & Finishing Colorist</h3><p>Rohan Kandpal</p></div>
-                    <div class="card profile-trigger" data-member="Aarohi Negi"><h3>Lead Sound Sync & Mix Integrator</h3><p>Aarohi Negi</p></div>
-                    <div class="card profile-trigger" data-member="Harshvardhan Pant"><h3>Motion Titles & Kinetic Typography Lead</h3><p>Harshvardhan Pant</p></div>
-                    <div class="card profile-trigger" data-member="Ishita Chauhan"><h3>Cut-to-Color Conform & XML Specialist</h3><p>Ishita Chauhan</p></div>
-                    <div class="card profile-trigger" data-member="Prateek Uniyal"><h3>Trailer, Teaser & Promo Cut Specialist</h3><p>Prateek Uniyal</p></div>
-                    <div class="card profile-trigger" data-member="Tanvi Dobhal"><h3>Master QC & Final Delivery Engineer</h3><p>Tanvi Dobhal</p></div>
-                </div>
-            </section>
-
-            <!-- GRAPHIC CRAFT & VISUAL IDENTITY DIRECTORATE (FEA-GC) — TOP 3 GRAPHIC PILLARS (10 POSTS) -->
+            <!-- 11. GRAPHIC CRAFT DIRECTORATE -->
             <section id="graphic-craft">
                 <div class="section-header">
-                    <h2>Graphic Craft &amp; Visual Identity Directorate</h2>
-                    <p style="color: var(--text-muted); margin-top: 4px;">Built around the top 3 pillars of graphic design — Key Art &amp; Poster Design, Typography &amp; Brand Identity, and Layout &amp; Visual Composition.</p>
+                    <h2>Graphic Craft Directorate</h2>
+                    <p class="directorate-work-summary">The Graphic Craft Directorate specializes in poster composition, custom display typography, and brand identity systems. It produces multi-page editorial grids, digital illustrations, and composite photo-manipulated artwork. It also manages packaging layouts, CMYK pre-press specs, and title card styling. Click any card to view their full dossier and conferred titles.</p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Ritika Nautiyal"><h3>Director of Graphic Craft & Visual Identity</h3><p>Ritika Nautiyal</p></div>
-                    <div class="card profile-trigger" data-member="Aryan Semwal"><h3>Lead Key Art & Theatrical Poster Designer</h3><p>Aryan Semwal</p></div>
-                    <div class="card profile-trigger" data-member="Nandini Pant"><h3>Senior Campaign & Cover Art Designer</h3><p>Nandini Pant</p></div>
-                    <div class="card profile-trigger" data-member="Karan Bisht"><h3>Lead Typography & Custom Lettering Artist</h3><p>Karan Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Shruti Kandari"><h3>Brand Identity & Visual System Architect</h3><p>Shruti Kandari</p></div>
-                    <div class="card profile-trigger" data-member="Manan Joshi"><h3>Lead Editorial Layout & Grid Designer</h3><p>Manan Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Pallavi Rawat"><h3>Senior Digital Illustration & Concept Lead</h3><p>Pallavi Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Yashvardhan Negi"><h3>Visual Composition & Photo-Manipulation Artist</h3><p>Yashvardhan Negi</p></div>
-                    <div class="card profile-trigger" data-member="Ankita Bahuguna"><h3>Packaging, Print & Pre-Press Specialist</h3><p>Ankita Bahuguna</p></div>
-                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Motion Graphic & Title Card Stylist</h3><p>Dhruv Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Ritika Nautiyal"><h3>Wing Director</h3><p>Ritika Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Aryan Semwal"><h3>Key Art Lead</h3><p>Aryan Semwal</p></div>
+                    <div class="card profile-trigger" data-member="Nandini Pant"><h3>Campaign Lead</h3><p>Nandini Pant</p></div>
+                    <div class="card profile-trigger" data-member="Karan Bisht"><h3>Type Lead</h3><p>Karan Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Shruti Kandari"><h3>Identity Lead</h3><p>Shruti Kandari</p></div>
+                    <div class="card profile-trigger" data-member="Manan Joshi"><h3>Grid Lead</h3><p>Manan Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Pallavi Rawat"><h3>Illustration Lead</h3><p>Pallavi Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Yashvardhan Negi"><h3>Composite Lead</h3><p>Yashvardhan Negi</p></div>
+                    <div class="card profile-trigger" data-member="Ankita Bahuguna"><h3>Pre-Press Lead</h3><p>Ankita Bahuguna</p></div>
+                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Card Lead</h3><p>Dhruv Gairola</p></div>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Profile Modal (Spotlight 2-Column Design with Titles & Verified Status) -->
+    <!-- Profile Modal -->
     <div id="profile-modal" class="modal-overlay">
         <div class="modal-content" style="max-width: 950px; padding: 40px; text-align: left;">
             <span class="close-btn" id="close-profile-modal" style="top: 15px; right: 25px;">×</span>
@@ -961,7 +664,7 @@
                         <div id="profile-modal-contributions" style="display: flex; flex-direction: column; gap: 8px;"></div>
                     </div>
                     <div>
-                        <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">CONFERRED TITLES & HONORS</h4>
+                        <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">CONFERRED TITLES &amp; HONORS</h4>
                         <div id="profile-modal-awards" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
                     </div>
                     <div style="display: flex; gap: 40px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
@@ -983,458 +686,136 @@
     <div id="site-footer"></div>
 
     <script src="components.js?v=81"></script>
-    <script src="script.js?v=107"></script>
+    <script src="script.js?v=209"></script>
     <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-        const MASTERMIND_CONTRIBUTIONS = {
-            "Sarvesh Kushwaha": [
-                "Exponential Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.",
-                "170 GB Resource Library: Contributed his complete personal archive (170 GB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."
-            ],
-            "Shivani Joshi": [
-                "Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding.",
-                "Design Quality Standards: Established 300-DPI pre-press and creative design benchmarks across the Creative Directorate."
-            ],
-            "Sunita Dandriyal": [
-                "VFX & CGI Wing Architecture: Established standardized Nuke compositing, 3D matchmove, and AI visual workflow protocols across Uttarakhand.",
-                "Regional VFX Mentorship: Trained emerging compositors and rotoscoping artists for theatrical and OTT deliverables."
-            ],
-            "Mallika Arora": [
-                "Audio & Sound Directorate Launch: Unified regional foley artists, dialogue editors, BGM composers, and surround mixing engineers under FEA-SD.",
-                "Broadcast Loudness Standards: Instituted LUFS and theatrical surround mastering benchmarks for Uttarakhand films."
-            ],
-            "Narendra Negi": [
-                "Foundational Establishment (2021): Founded FEA Uttarakhand to unite post-production professionals across Garhwal and Kumaon.",
-                "State-Wide Policy & Governance: Led institutional representation and guild recognition across all 13 districts of Uttarakhand."
-            ],
-            "Ronish": [
-                "Commercial Pay Standardization: Structured standardized studio rate cards and fair freelance payment terms.",
-                "Directorate Expansion: Spearheaded specialized technical role expansions and inter-studio alliances."
-            ],
-            "Sneha Rana": [
-                "Multi-Platform Campaign Execution: Directed digital poster rollouts, festival lookbooks, and promotional visual systems.",
-                "Creative Pipeline Coordination: Streamlined collaborative artist reviews across the Creative Directorate."
-            ],
-            "Sumit": [
-                "FEA Office Governance: Managed executive guild resolutions, official directives, and inter-wing alignment.",
-                "Institutional Audits: Streamlined annual compliance records and administrative documentation protocols."
-            ],
-            "Karanveer Rawat": [
-                "FEA Office & Documentation Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.",
-                "Inter-Directorate Coordination: Streamlined administrative communication across Core Committee and all four technical directorates."
-            ],
-            "Hemchand Pandey": [
-                "Kumaon Chapter Expansion: Connected regional Kumaon studios and grassroots artists into the main FEA network.",
-                "Member Grievance Support: Facilitated dispute resolution and mentorship onboarding for new editors."
-            ],
-            "Priya Rawat": [
-                "Freelance Contract Charter: Authored FEA's standard agreement protecting milestone payouts and guaranteed on-screen credits.",
-                "Workprint Security Protocols: Established NDA and intellectual property safeguards for post-production studios."
-            ],
-            "Rohit Chauhan": [
-                "Verified Member ID System: Built and audited FEA's authenticated credential database for studios and agencies.",
-                "13-District Verification Drives: Led annual registry validation and membership onboarding across Uttarakhand."
-            ],
-            "Vivek Singh": [
-                "Annual Awards Gala Execution: Orchestrated red-carpet showreel screenings and venue logistics in Dehradun.",
-                "State-Wide Editing Clinics: Organized hands-on technical workshops and post-production summits."
-            ],
-            "Neha Karki": [
-                "Production House Partnerships: Forged media and talent collaborations with regional and national film banners.",
-                "Public & Press Outreach: Amplified FEA's initiatives, awards, and member achievements across media channels."
-            ],
-            "Raghavendra Negi": [
-                "Studio Pipeline Coordination: Standardized multi-editor timeline handoffs and deputy editorial governance across Dehradun and Kumaon post-houses.",
-                "Editorial Quality Audits: Mentored emerging offline editors to meet feature and commercial delivery benchmarks."
-            ],
-            "Tanmay Pant": [
-                "ACEScct & HDR Pipeline Architecture: Designed end-to-end wide-gamut color workflows for regional features and OTT originals.",
-                "Custom Show LUT Engineering: Built camera-matched LUT libraries across ARRI, RED, and Sony RAW sensors."
-            ],
-            "Ritika Bisht": [
-                "Multi-Camera Shot Matching: Standardized primary exposure balancing and skin-tone isolation across commercial timelines.",
-                "Rec.709 Finishing Support: Assisted senior DI colorists in maintaining consistent tonal continuity across episodes."
-            ],
-            "Deepak": [
-                "Post-Production Workflow Design: Streamlined data ingestion, edit-bay storage, and cross-department handoffs in Dehradun studios.",
-                "Technical Troubleshooting: Resolved complex codec, frame-rate, and conform bottlenecks across high-pressure release slates."
-            ],
-            "Payal Rawat": [
-                "Post-Production Scheduling & Budgeting: Built milestone delivery calendars and anti-burnout shift protocols for regional productions.",
-                "Client & Studio Coordination: Managed deliverable sign-offs between directors, editors, and finishing teams."
-            ],
-            "Varun": [
-                "Timeline Versioning Control: Instituted strict cut-tracking and reel-naming discipline across multi-editor projects.",
-                "Client Review Logs: Organized timecoded director feedback passes for rapid editorial turnarounds."
-            ],
-            "Pranit Bisht": [
-                "Plugin & LUT Resource Curation: Benchmarked and distributed verified editing plugins, presets, and AI workflow guides to FEA members.",
-                "Edit-Bay Technical Support: Assisted regional editors with workstation optimization and software troubleshooting."
-            ],
-            "Prerna": [
-                "Theatrical DI Color Grading: Crafted signature visual looks and emotional tonal grades using advanced DaVinci Resolve node trees.",
-                "HDR & SDR Mastering: Delivered calibrated theatrical and streaming color grades for Uttarakhand films and music videos."
-            ],
-            "Sarthak": [
-                "Cinematic Framing & Visual Flow: Guided shot composition and visual continuity from camera capture through final cut.",
-                "Director-Editor Alignment: Bridged cinematography intent with editorial pacing on narrative features."
-            ],
-            "Aryan": [
-                "Dynamic Motion Graphics & Title Packages: Designed broadcast lower-thirds, kinetic typography, and opening title sequences.",
-                "GFX Template Standardization: Built reusable After Effects motion kits for regional commercial and film teams."
-            ],
-            "Nandini Nautiyal": [
-                "Feature-Length Narrative Supervision: Oversaw macro-level story arcs, continuity, and pacing across long-form cinema.",
-                "Editorial Mentorship: Guided associate and assistant editors on dramatic scene structuring."
-            ],
-            "Niharika": [
-                "High-Paced Commercial & Narrative Assembly: Shaped rhythmic offline assemblies for regional ads, music videos, and features.",
-                "Junior Editor Onboarding: Supported new FEA editors in mastering modern assembly workflows."
-            ],
-            "Neha Sharma": [
-                "Media Ingestion & Proxy Pipelines: Managed camera card checksums, metadata tagging, and multi-cam audio syncing.",
-                "Assembly Cut Preparation: Built organized stringouts and first-assembly timelines for senior editors."
-            ],
-            "Harshit Kandpal": [
-                "Procedural PBR Shader Libraries: Created physically accurate weathered surface materials and node shaders in Blender and Octane.",
-                "3D LookDev Standardization: Elevated tactile realism across 3D title sequences and virtual assets."
-            ],
-            "Ananya Nautiyal": [
-                "Editorial Grids & Festival Lookbooks: Designed structured Swiss-grid pitch decks, billing blocks, and production treatments.",
-                "Typographic Hierarchy Systems: Standardized multi-page visual presentation layouts across the Creative Directorate."
-            ],
-            "Devendra Joshi": [
-                "Unreal Engine 5 Virtual Sets: Built real-time Himalayan exterior and interior stages for LED volume virtual production.",
-                "3D Pre-Visualization Environments: Enabled directors to block camera angles prior to physical location shoots."
-            ],
-            "Sachin": [
-                "CMYK Pre-Press & Outdoor Print Standards: Calibrated 300-DPI theatrical one-sheets, billboards, and festival print collateral.",
-                "Vector Output Optimization: Ensured zero-defect print production across large-format film campaigns."
-            ],
-            "Devika Bora": [
-                "FEA Design Asset Vault Curation: Organized shared texture packs, overlays, and design templates for Creative Directorate artists.",
-                "Final Artwork Polish: Led finishing retouches and visual quality checks on key theatrical campaigns."
-            ],
-            "Priyanshi Joshi": [
-                "Script-to-Screen Concept Art: Translated early screenplays into evocative character designs and atmospheric lighting studies.",
-                "Visual Moodboard Direction: Established cohesive color and costume palettes during pre-production."
-            ],
-            "Udit Sharma": [
-                "Himalayan World-Building & Environment Art: Designed expansive digital landscapes and architectural concepts for regional cinema.",
-                "Matte Concept Blueprints: Collaborated with VFX teams to establish consistent environmental scale."
-            ],
-            "Divyansh": [
-                "3D Pre-Visualization Animatics: Created camera-blocked animatics helping directors test scene pacing before shoot days.",
-                "Action Sequence Mockups: Built rapid 3D spatial layouts for complex stunt and VFX setups."
-            ],
-            "Sanyam": [
-                "Digital Campaign & Social Identity Systems: Crafted cohesive poster rollouts and typographic social kits for film releases.",
-                "Custom Display Typography: Developed high-impact promotional lettering treatments for regional music and cinema."
-            ],
-            "Shailendra Singh": [
-                "High-Precision Retouching & Masking: Executed complex subject extractions, skin retouching, and clean plate prep for key art.",
-                "Vector Cleanup & Asset Prep: Standardized layered PSD and vector deliverables for multi-format campaign resizing."
-            ],
-            "Ankit Khanduri": [
-                "Theatrical Offline Narrative Assembly: Sculpted emotionally resonant feature cuts and dramatic scene transitions.",
-                "Story Structure & Pacing Clinics: Led editorial workshops on narrative rhythm and tension building."
-            ],
-            "Anurag Shukla": [
-                "High-Retention Theatrical Trailers & Teasers: Crafted three-act promotional trailers and dual-format 16:9 / 9:16 teaser cuts.",
-                "Promotional Pacing Benchmarks: Set structural trailer guidelines for Uttarakhand film releases."
-            ],
-            "Meenakshi Bhatt": [
-                "Himalayan Documentary & Archival Restoration: Digitized, stabilized, and structured long-form non-fiction heritage films.",
-                "Cultural Preservation Indexing: Cataloged regional archival reels with timecoded transcripts and metadata."
-            ],
-            "Abhishek Yadav": [
-                "Online RAW Conform & Multiplex DCP Mastering: Executed frame-accurate XML/AAF roundtrips and zero-error DCP deliverables.",
-                "VFX Plate Roundtrip Governance: Streamlined color-managed plate exchanges between editorial and compositing."
-            ],
-            "Saurabh Panwar": [
-                "Multi-Cam Live Concert & Event Syncing: Engineered timecode-locked multi-camera workflows for cultural festivals and live shows.",
-                "Live Broadcast Editorial Turnarounds: Delivered rapid multi-angle highlights for regional broadcast."
-            ],
-            "Ritu Srivastava": [
-                "Zero-Artifact QC Audit Framework: Enforced broadcast/OTT compliance, lip-sync tolerance, and color-space verification.",
-                "Festival Screener Certification: Cleared regional features for national film festival submissions."
-            ],
-            "Rohan Mishra": [
-                "Photorealistic 2.5D Matte Painting: Crafted seamless Himalayan mountain-ridge and architectural set extensions in Photoshop and Nuke.",
-                "Atmospheric Depth Matching: Standardized lens distortion and haze integration across matte plates."
-            ],
-            "Simran Bisht": [
-                "FUI & Holographic Screen Interfaces: Designed diegetic HUDs, mobile screens, and futuristic UI graphics for cinema and web series.",
-                "Interactive Data Visualization Graphics: Built clean on-screen motion interfaces tailored to narrative context."
-            ],
-            "Kunal Pandey": [
-                "Devanagari & Regional Script Calligraphy: Created bespoke Garhwali, Kumaoni, and Hindi theatrical title calligraphy.",
-                "Regional Typography Stylebook: Authored FEA's display lettering standards for cinema and digital thumbnails."
-            ],
-            "Kavita Rautela": [
-                "Shot-Blocking Storyboards & Animatics: Translated complex action and VFX scenes into frame-by-frame visual blueprints.",
-                "Pre-Production Director Alignment: Enabled cinematographers and VFX leads to lock framing before shoot day."
-            ],
-            "Amit Rajput": [
-                "PBR 3D Texturing & LookDev: Built realistic surface materials and weathered textures in Substance Painter for CG assets.",
-                "Material Consistency Standards: Unified shader and texture maps across collaborative 3D production pipelines."
-            ],
-            "Raghavendra Joshi": [
-                "Theatrical Soundscape Architecture: Designed layered ambient beds, cinematic impacts, and signature SFX for regional features.",
-                "Pro Tools SFX Libraries: Built curated Himalayan environmental sound packs for FEA-SD members."
-            ],
-            "Devansh Nautiyal": [
-                "Organic Foley Staging & Acoustic Sync: Recorded frame-accurate footsteps, prop interactions, and natural mountain textures.",
-                "Studio Foley Pit Standards: Elevated physical sonic realism across Uttarakhand post-production."
-            ],
-            "Shreya Semwal": [
-                "Location Dialogue Restoration & ADR: Cleaned outdoor wind/noise artifacts using iZotope RX and integrated seamless ADR loops.",
-                "Vocal Clarity Standards: Preserved natural actor performances recorded across challenging outdoor terrains."
-            ],
-            "Manish Kandari": [
-                "5.1 / 7.1 Theatrical Surround Mixing: Balanced dialogue, foley, SFX, and scores to -24 LKFS broadcast and cinema standards.",
-                "Final Stem Mastering: Delivered multiplex-ready and OTT-compliant final audio mixes."
-            ],
-            "Aarav Uniyal": [
-                "Original Theatrical Background Scores: Composed orchestral and Garhwali-Kumaoni folk-hybrid scores for regional films.",
-                "Independent Composer Onboarding: Helped unite regional music producers under FEA-SD."
-            ],
-            "Kanika Bahuguna": [
-                "Broadcast & OTT Loudness Mastering: Verified integrated LUFS, true-peak limits, and stem integrity for digital releases.",
-                "Streaming Audio Compliance: Eliminated loudness rejection issues across YouTube cinema and OTT platforms."
-            ],
-            "Siddharth Gairola": [
-                "Dolby Atmos & 3D Spatial Audio Mixing: Engineered object-based surround mixes and binaural headphone fold-downs.",
-                "Next-Gen Spatial Workflows: Introduced immersive audio positioning to Uttarakhand studios."
-            ],
-            "Yashika Dobhal": [
-                "Multi-Track Location Sound & Timecode Sync: Captured clean production dialogue and jammed timecode on set for zero-drift edits.",
-                "Field Recording Protocols: Standardized on-set mic placement and sound report logs."
-            ],
-            "Prashant": [
-                "Theatrical Opening Title Animation: Directed high-impact 2D/3D title sequences and kinetic motion packages under FEA-VX.",
-                "Keyframe Choreography Standards: Mentored motion artists on smooth graph-editor easing and visual rhythm."
-            ],
-            "Arjun Bisht": [
-                "3D CGI Asset & Environment Production: Built photorealistic 3D models, volumetric scenes, and CGI shots in Blender and Unreal.",
-                "CGI Pipeline Mentorship: Trained regional artists in 3D scene optimization and rendering."
-            ],
-            "Keshav Rawat": [
-                "Sub-Pixel 3D Camera Matchmove: Solved complex handheld camera tracks and planar inserts in SynthEyes and Mocha Pro.",
-                "VFX Tracking Precision: Enabled seamless 3D CGI and set-extension locking on live-action plates."
-            ],
-            "Vikrant Rawat": [
-                "Senior Nuke Node Compositing: Integrated multi-pass CG renders, chroma-key plates, and atmospheric depth into final shots.",
-                "Compositing Quality Benchmarks: Standardized ACES color-managed Nuke scripts across FEA-VX."
-            ],
-            "Tanya Bisht": [
-                "Frame-Accurate Rotoscoping & Wire Removal: Led Silhouette roto mattes, rig clean-ups, and invisible clean-plate reconstruction.",
-                "Clean-Plate Prep Workflows: Delivered hair-detail mattes for complex compositing shots."
-            ],
-            "Harshita Negi": [
-                "Ethical AI Visual & ComfyUI Workflows: Integrated neural upscaling, AI pre-viz, and assisted roto into modern VFX pipelines.",
-                "AI Tool Benchmarking: Trained FEA-VX members on responsible generative visual tools."
-            ],
-            "Nitin Bhatt": [
-                "Procedural Houdini FX Simulations: Created realistic mountain mist, snow, fire, and particle simulations for cinema.",
-                "Dynamic FX Caching: Optimized VDB simulation pipelines for studio workstations."
-            ],
-            "Saurav Joshi": [
-                "HDRI CG Lighting & ACES LookDev: Matched on-set HDRI lighting probes with 3D renders for photorealistic integration.",
-                "Render Pass Optimization: Streamlined multi-AOV lighting deliverables for Nuke compositors."
-            ],
-            "Devansh Bhatt": [
-                "Top-3 Editing Pillars Architecture: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under FEA-EC.",
-                "Finishing Pipeline Discipline: Standardized cut-to-grade and final delivery handoffs for regional productions."
-            ],
-            "Kavya Rawat": [
-                "Narrative Cut & Pacing: Sculpted emotional arc, scene rhythm, and dramatic tension across feature and short timelines.",
-                "Rough-to-Fine Cut Precision: Refined pacing beats so every cut serves story momentum."
-            ],
-            "Siddharth Joshi": [
-                "Story & Rhythm Assembly: Built tight scene assemblies and dialogue/action tempo across multi-reel edits.",
-                "Cut Continuity: Maintained clean dramatic beats from assembly through picture lock."
-            ],
-            "Megha Bisht": [
-                "Color Grading & DI Finishing: Crafted cinema-grade tonal palettes, skin-tone balance, and mood consistency in DI.",
-                "Finishing Look Control: Delivered calibrated visual looks across theatrical and digital masters."
-            ],
-            "Rohan Kandpal": [
-                "HDR / SDR LookDev: Built camera-matched look profiles and highlight/shadow roll-off across HDR and SDR deliverables.",
-                "Finishing Consistency: Ensured unified color response across sequences and camera sources."
-            ],
-            "Aarohi Negi": [
-                "Sound Sync & Mix Integration: Aligned dialogue sync, SFX stems, and music levels with picture cuts before final export.",
-                "Sonic Clarity Check: Prevented phase, sync, or level jumps during timeline finishing."
-            ],
-            "Harshvardhan Pant": [
-                "Motion Titles & Kinetic Typography: Designed clean title cards, lower-thirds, and motion accents integrated with edit pacing.",
-                "Title Finishing: Kept motion graphics crisp and readable over graded picture."
-            ],
-            "Ishita Chauhan": [
-                "Cut-to-Color Conform: Executed accurate EDL/XML roundtrips and frame-accurate conform between edit and grade.",
-                "Version Tracking: Kept reel timings and shot counts synchronized across finishing stages."
-            ],
-            "Prateek Uniyal": [
-                "Trailer, Teaser & Promo Cuts: Built punchy hook structures, pacing builds, and sound/title hits for promo releases.",
-                "Promotional Finishing: Tuned high-impact cutdowns tailored for audience retention."
-            ],
-            "Tanvi Dobhal": [
-                "Master QC & Delivery: Checked frame rates, loudness, resolution, and export integrity prior to final release.",
-                "Delivery Standards: Maintained clean master checklists across finishing deliverables."
-            ],
-            "Ritika Nautiyal": [
-                "Top-3 Graphic Pillars Architecture: United Key Art & Poster Design, Typography & Brand Identity, and Layout & Visual Composition under FEA-GC.",
-                "Visual System Standards: Established cohesive poster, title, and layout guidelines across regional releases."
-            ],
-            "Aryan Semwal": [
-                "Key Art & Theatrical Posters: Designed flagship theatrical one-sheets, teaser posters, and digital key art.",
-                "Visual Hook Composition: Crafted iconic focal hierarchy for film and web releases."
-            ],
-            "Nandini Pant": [
-                "Campaign & Cover Art: Produced cohesive promotional rollouts, album covers, and digital banners.",
-                "Multi-Format Adaptation: Maintained visual consistency across vertical and widescreen formats."
-            ],
-            "Karan Bisht": [
-                "Typography & Custom Lettering: Crafted bespoke Hindi, Garhwali, Kumaoni, and English title logotypes.",
-                "Type Hierarchy: Defined expressive display typography for theatrical and digital titles."
-            ],
-            "Shruti Kandari": [
-                "Brand Identity & Visual Systems: Built unified logos, color palettes, and style guides for studios and productions.",
-                "Identity Governance: Ensured consistent visual language across print and digital touchpoints."
-            ],
-            "Manan Joshi": [
-                "Editorial Layout & Grid Systems: Structured clean multi-page lookbooks, pitch decks, and festival brochures.",
-                "Balanced Grid Precision: Applied Swiss-grid spacing and alignment across visual publications."
-            ],
-            "Pallavi Rawat": [
-                "Digital Illustration & Concept Art: Created custom vector and painted illustrations for posters and title sequences.",
-                "Visual Storytelling Art: Developed bespoke character and scenic artwork."
-            ],
-            "Yashvardhan Negi": [
-                "Visual Composition & Photo-Manipulation: Blended multi-layer composites, lighting grades, and atmospheric depth for key art.",
-                "Retouching Polish: Delivered clean high-resolution composite artwork."
-            ],
-            "Ankita Bahuguna": [
-                "Packaging, Print & Pre-Press: Prepared CMYK print-ready files, bleed margins, and physical collateral specs.",
-                "Print Quality Assurance: Ensured color accuracy across physical banners, cards, and sleeves."
-            ],
-            "Dhruv Gairola": [
-                "Motion Graphic & Title Card Styling: Translated static key art and typography into animated title cards.",
-                "Visual Continuity: Kept animated graphic stings aligned with poster brand identity."
-            ]
-        };
+document.addEventListener("DOMContentLoaded", async () => {
+    const certsCountEl = document.getElementById("home-live-certs-count");
+    if (!certsCountEl) return;
 
-        document.querySelectorAll(".profile-trigger").forEach(card => {
-            card.addEventListener("click", () => {
-                const memberName = card.getAttribute("data-member");
-                const contribWrap = document.getElementById("profile-modal-contrib-wrap");
-                const contribBox = document.getElementById("profile-modal-contributions");
-                if (!contribWrap || !contribBox) return;
+    const BASE_CERTS_COUNT = 750;
+    const firebaseConfig = {
+        apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+        authDomain: "fea-voting2026.firebaseapp.com",
+        databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "fea-voting2026",
+        storageBucket: "fea-voting2026.firebasestorage.app",
+        messagingSenderId: "509840519426",
+        appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+    };
 
-                const items = MASTERMIND_CONTRIBUTIONS[memberName];
-                if (items && items.length > 0) {
-                    contribBox.innerHTML = items.map(text => {
-                        const [title, ...rest] = text.split(":");
-                        return `<p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">• <strong style="color: #fff;">${title}:</strong>${rest.join(":")}</p>`;
-                    }).join("");
-                    contribWrap.style.display = "block";
-                } else {
-                    contribWrap.style.display = "none";
-                    contribBox.innerHTML = "";
-                }
-            });
-        });
-        const grid = document.getElementById("home-latest-notices-grid");
-        if (!grid) return;
+    let customCertsMap = {};
+    let certOverridesMap = {};
+    let customMemberCertsMap = {};
 
-        function esc(s) {
-            const div = document.createElement("div");
-            div.textContent = String(s || "");
-            return div.innerHTML;
-        }
-
-        function renderTop3(list) {
-            if (!Array.isArray(list) || list.length === 0) return;
-            grid.innerHTML = list.slice(0, 3).map(n => {
-                const isLive = n.isLive || ["Active", "Urgent", "Mandatory"].includes(n.badge);
-                const href = n.linkUrl && n.linkUrl !== "#join" ? n.linkUrl : "notices.html";
-                const label = n.linkLabel || "Read Circular ↗";
-                const snippet = (n.body || "").replace(/\s+/g, " ").trim().slice(0, 145) + ((n.body || "").length > 145 ? "..." : "");
-                return `
-                    <div class="notice-card">
-                        <div class="notice-meta">
-                            <span class="notice-badge ${isLive ? "live" : ""}">${esc(n.badge || "Circular")}</span>
-                            <span class="notice-date">${esc(n.date || "")}</span>
-                        </div>
-                        <div>
-                            <h3>${esc(n.title)}</h3>
-                            <p>${esc(snippet)}</p>
-                        </div>
-                        <a href="${esc(href)}" class="notice-link">${esc(label)}</a>
-                    </div>
-                `;
-            }).join("");
-        }
-
+    function readLocalStores() {
         try {
-            const localCustom = JSON.parse(localStorage.getItem("fea_2026_custom_notices_v1") || "[]");
-            if (localCustom.length > 0) {
-                localCustom.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-                renderTop3(localCustom);
-            }
-        } catch {}
-
-        try {
-            const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-            const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
-            const firebaseConfig = {
-                apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
-                authDomain: "fea-voting2026.firebaseapp.com",
-                databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
-                projectId: "fea-voting2026",
-                storageBucket: "fea-voting2026.firebasestorage.app",
-                messagingSenderId: "509840519426",
-                appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
-            };
-            const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-            const db = getDatabase(app);
-            onValue(ref(db, "fea_2026_notices"), (snap) => {
-                const data = snap.val() || {};
-                const items = Object.values(data).filter(v => v && !v.deleted && v.title);
-                if (items.length > 0) {
-                    items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-                    renderTop3(items);
-                }
-            });
-
-            const evGrid = document.getElementById("home-live-events-grid");
-            if (evGrid) {
-                onValue(ref(db, "fea_2026_events"), (snap) => {
-                    const data = snap.val() || {};
-                    const evItems = Object.values(data).filter(v => v && !v.deleted && v.title);
-                    evItems.sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
-                    if (evItems.length === 0) {
-                        evGrid.innerHTML = `<a href="events.html" class="roadmap-card" style="text-decoration:none;"><span class="roadmap-date">EVENTS</span><div><h3>No Events Listed Yet</h3><p>Check the Events tab for upcoming schedules and workshops.</p></div><span class="roadmap-cta">Events Tab ↗</span></a>`;
-                        return;
-                    }
-                    evGrid.innerHTML = evItems.slice(0, 3).map((ev, i) => `
-                        <a href="${esc(ev.actionHref || "events.html")}" class="roadmap-card ${i === 0 ? "gold" : ""}" style="text-decoration:none;">
-                            <span class="roadmap-date">${esc(ev.date || "")}</span>
-                            <div>
-                                <h3>${esc(ev.title)}</h3>
-                                <p>${esc(ev.desc || "")}</p>
-                            </div>
-                            <span class="roadmap-cta">${esc(ev.actionLabel || "Event Details ↗")}</span>
-                        </a>
-                    `).join("");
+            const cArr = JSON.parse(localStorage.getItem("fea_2026_custom_certs_v1") || "[]");
+            if (Array.isArray(cArr)) {
+                customCertsMap = {};
+                cArr.forEach((item, idx) => {
+                    if (item && item.title) customCertsMap[item.refNo || ("local_" + idx)] = item;
                 });
             }
-        } catch (err) {
-            console.warn("Homepage live notice sync using fallback:", err);
+        } catch (e) {}
+
+        try {
+            const oObj = JSON.parse(localStorage.getItem("fea_2026_cert_overrides_v1") || "{}");
+            if (oObj && typeof oObj === "object") certOverridesMap = oObj;
+        } catch (e) {}
+
+        try {
+            const mArr = JSON.parse(localStorage.getItem("fea_2026_member_certs_v4") || "[]");
+            if (Array.isArray(mArr)) {
+                customMemberCertsMap = {};
+                mArr.forEach((item, idx) => {
+                    if (item && (item.certId || item.name)) customMemberCertsMap[item.certId || ("m_" + idx)] = item;
+                });
+            }
+        } catch (e) {}
+    }
+
+    function applyCount(total) {
+        const safeTotal = Math.max(0, Number(total) || 0);
+        certsCountEl.setAttribute("data-target", String(safeTotal));
+        certsCountEl.textContent = safeTotal.toLocaleString("en-IN");
+    }
+
+    function recomputeLiveCertCount() {
+        const nowDt = new Date();
+        const todayEndTs = new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate(), 23, 59, 59, 999).getTime();
+
+        let activeCustomCount = 0;
+        Object.values(customCertsMap || {}).forEach((item) => {
+            if (!item || item.deleted || !item.title) return;
+            if (Number(item.ts || 0) <= todayEndTs) activeCustomCount++;
+        });
+
+        let deletedBaseCount = 0;
+        Object.entries(certOverridesMap || {}).forEach(([refKey, ov]) => {
+            if (!ov || !ov.deleted) return;
+            const isCustomKey = Object.prototype.hasOwnProperty.call(customCertsMap, refKey);
+            if (!isCustomKey) deletedBaseCount++;
+        });
+
+        let activeMemberCertsCount = 0;
+        Object.values(customMemberCertsMap || {}).forEach((item) => {
+            if (item && !item.deleted && (item.certId || item.name)) activeMemberCertsCount++;
+        });
+
+        const total = BASE_CERTS_COUNT - deletedBaseCount + activeCustomCount + activeMemberCertsCount;
+        applyCount(total);
+    }
+
+    readLocalStores();
+    recomputeLiveCertCount();
+
+    // Listen to local updates and cross-tab storage changes
+    window.addEventListener("fea:certs-count-updated", (ev) => {
+        if (ev && ev.detail && typeof ev.detail.total === "number") {
+            applyCount(ev.detail.total);
+        } else {
+            readLocalStores();
+            recomputeLiveCertCount();
         }
     });
-    </script>
+
+    window.addEventListener("storage", (ev) => {
+        if (
+            ev.key === "fea_2026_custom_certs_v1" ||
+            ev.key === "fea_2026_cert_overrides_v1" ||
+            ev.key === "fea_2026_member_certs_v4"
+        ) {
+            readLocalStores();
+            recomputeLiveCertCount();
+        }
+    });
+
+    // Real-time Firebase Realtime Database listeners for instant add/remove sync
+    try {
+        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+        const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        onValue(ref(db, "fea_2026_certifications"), (snap) => {
+            customCertsMap = snap.val() || {};
+            recomputeLiveCertCount();
+        });
+
+        onValue(ref(db, "fea_2026_cert_overrides"), (snap) => {
+            certOverridesMap = snap.val() || {};
+            recomputeLiveCertCount();
+        });
+
+        onValue(ref(db, "fea_2026_member_certs"), (snap) => {
+            customMemberCertsMap = snap.val() || {};
+            recomputeLiveCertCount();
+        });
+    } catch (err) {
+        console.warn("Firebase live cert sync fallback active:", err);
+    }
+});
+</script>
 <script src="pwa.js?v=2"></script>
 </body>
 </html>
