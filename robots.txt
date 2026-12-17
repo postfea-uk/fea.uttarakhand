@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /events.html
 
-Sitemap: https://film-editors-association-uttarakhand.github.io/fea.uttarakhand/sitemap.xml
+Sitemap: https://postfea-uk.github.io/fea.uttarakhand/sitemap.xml
