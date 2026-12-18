@@ -694,17 +694,25 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   // - Vice Chairperson (Sarvesh Kushwaha) is senior to President (Narendra Negi), so Sarvesh's certificate is signed by Chairperson (Shivani Joshi) & President (Narendra Negi).
   // - Chairperson (Shivani Joshi) is the apex head of the Executive Council, so her certificate is counter-signed by Vice Chairperson (Sarvesh Kushwaha) & President (Narendra Negi).
   function getSeniorSignatories(recipientName, recipientDirectorate) {
+    const cleanName = String(recipientName || "").trim().toLowerCase();
+    const isSpecialVpCase =
+      cleanName.includes("sarvesh") ||
+      cleanName.includes("shivani") ||
+      cleanName.includes("narendra negi");
+
+    const presidentSig = { name: "Narendra Negi", role: "President" };
+    const vicePresidentSig = { name: "Ronish", role: "Vice President" };
+    const chairpersonSig = { name: "Shivani Joshi", role: "Chairperson (Executive Council)" };
+    const viceChairSig = { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)" };
+
     if (recipientName === "Shivani Joshi") {
-      return [
-        { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)" },
-        { name: "Narendra Negi", role: "President" }
-      ];
+      return [viceChairSig, presidentSig, vicePresidentSig];
     }
     if (recipientName === "Sarvesh Kushwaha") {
-      return [
-        { name: "Shivani Joshi", role: "Chairperson (Executive Council)" },
-        { name: "Narendra Negi", role: "President" }
-      ];
+      return [chairpersonSig, presidentSig, vicePresidentSig];
+    }
+    if (recipientName === "Narendra Negi") {
+      return [chairpersonSig, viceChairSig, vicePresidentSig];
     }
 
     const reg = Array.isArray(window.FEA_MEMBER_REGISTRY) ? window.FEA_MEMBER_REGISTRY : [];
@@ -716,10 +724,10 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     );
 
     const apexPool = [
-      { name: "Shivani Joshi", role: getHighestPost("Shivani Joshi") },
-      { name: "Sarvesh Kushwaha", role: getHighestPost("Sarvesh Kushwaha") },
-      { name: "Narendra Negi", role: getHighestPost("Narendra Negi") },
-      { name: "Ronish", role: getHighestPost("Ronish") },
+      chairpersonSig,
+      viceChairSig,
+      presidentSig,
+      vicePresidentSig,
       { name: "Sumit", role: getHighestPost("Sumit") }
     ];
 
@@ -732,14 +740,21 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
       .filter(s => s.name !== recipientName && getSeniorityScore(s.name) > myScore)
       .sort((a, b) => getSeniorityScore(b.name) - getSeniorityScore(a.name));
 
-    if (seniors.length < 2) {
+    if (!seniors.some(s => s.name === "Narendra Negi")) {
+      seniors = [presidentSig, ...seniors];
+    }
+    if (isSpecialVpCase && !seniors.some(s => s.name === "Ronish")) {
+      seniors = [...seniors, vicePresidentSig];
+    }
+
+    if (seniors.length < 3) {
       const fallbackSeniors = apexPool
         .filter(s => s.name !== recipientName && !seniors.some(x => x.name === s.name))
         .sort((a, b) => getSeniorityScore(b.name) - getSeniorityScore(a.name));
       seniors = [...seniors, ...fallbackSeniors];
     }
 
-    return seniors.slice(0, 2);
+    return seniors.slice(0, 3);
   }
 
   function buildCertCode(seed) {
@@ -1463,7 +1478,20 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ctx.fillText("OFFICIAL MERIT SEAL", badgeCx, badgeCy + 94 * S);
     ctx.restore();
 
-    const sigs = Array.isArray(cert.signatories) ? cert.signatories.slice(0, 2) : [];
+    const rawSigs = Array.isArray(cert.signatories) ? cert.signatories.slice(0, 3) : [];
+    const holderLow = String(cert.name || "").trim().toLowerCase();
+    const needsVp = holderLow.includes("sarvesh") || holderLow.includes("shivani") || holderLow.includes("narendra negi");
+    const sigs = rawSigs.length > 0 ? rawSigs.slice() : [];
+    if (needsVp) {
+      if (!sigs.some(s => /vice president/i.test(String(s && s.role || "")))) {
+        sigs.push({ name: "Ronish", role: "Vice President" });
+      }
+    } else if (holderLow !== "narendra negi") {
+      if (!sigs.some(s => /^president$/i.test(String(s && s.role || "").trim()) || /narendra negi/i.test(String(s && s.name || "")))) {
+        sigs.unshift({ name: "Narendra Negi", role: "President" });
+      }
+    }
+    sigs.splice(3);
     const authBaseY = 918 * S;
 
     ctx.textAlign = "left";
@@ -1478,16 +1506,18 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#0f172a";
-      ctx.font = `bold ${20 * S}px "Segoe UI", Arial, sans-serif`;
+      ctx.font = `bold ${19 * S}px "Segoe UI", Arial, sans-serif`;
       ctx.fillText(String(sig.name || ""), xStart, authBaseY + 26 * S);
 
       ctx.fillStyle = "#0d5c75";
-      ctx.font = `bold ${14 * S}px "Segoe UI", Arial, sans-serif`;
+      ctx.font = `bold ${13 * S}px "Segoe UI", Arial, sans-serif`;
       ctx.fillText(String(sig.role || ""), xStart, authBaseY + 50 * S);
     };
 
-    drawIssuingAuthorityBlock(L, sigs[0]);
-    drawIssuingAuthorityBlock(L + 430 * S, sigs[1]);
+    const sigSpacing = sigs.length === 3 ? 430 * S : 480 * S;
+    sigs.forEach((sig, idx) => {
+      drawIssuingAuthorityBlock(L + idx * sigSpacing, sig);
+    });
 
 
 

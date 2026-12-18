@@ -289,6 +289,221 @@
                 grid-template-columns: 1fr !important;
             }
         }
+    
+        /* 5th Jan 2027 Live Countdown Banner (Split Cinematic Tiles UI) */
+        .fea-countdown-strip {
+            max-width: 1520px;
+            margin: 22px auto 18px;
+            padding: 0 2.5%;
+        }
+        .fea-countdown-link {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 28px;
+            border-radius: 18px;
+            text-decoration: none;
+            background:
+                radial-gradient(circle at 85% 50%, rgba(212, 175, 55, 0.14), transparent 55%),
+                linear-gradient(135deg, #070a13 0%, #101524 60%, #1a1509 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .fea-countdown-link::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #f6e27a 0%, #d4af37 50%, #8a6510 100%);
+        }
+        .fea-countdown-link:hover {
+            transform: translateY(-3px);
+            border-color: #f6e27a;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.2);
+        }
+        .fea-cd-left {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-left: 6px;
+        }
+        .fea-cd-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #f6e27a;
+        }
+        .fea-cd-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f6e27a;
+            box-shadow: 0 0 10px #d4af37;
+            animation: feaCdPulse 1.6s infinite ease-in-out;
+        }
+        @keyframes feaCdPulse {
+            0%, 100% { transform: scale(0.85); opacity: 0.65; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+        .fea-cd-title {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(1.14rem, 2vw, 1.45rem);
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+        .fea-cd-sub {
+            font-size: 0.78rem;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        .fea-cd-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .fea-cd-tiles {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .fea-cd-tile {
+            min-width: 68px;
+            padding: 10px 10px 8px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+        .fea-cd-num {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: #f6e27a;
+            font-variant-numeric: tabular-nums;
+        }
+        .fea-cd-lbl {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+        }
+        .fea-cd-sep {
+            font-family: ui-monospace, monospace;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: rgba(246, 226, 122, 0.55);
+            margin-top: -12px;
+        }
+        .fea-cd-cta {
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #090b14;
+            background: linear-gradient(135deg, #f6e27a 0%, #d4af37 100%);
+            padding: 11px 18px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        @media (max-width: 680px) {
+            .fea-countdown-link { padding: 18px 16px; }
+            .fea-cd-tile { min-width: 56px; padding: 8px 6px 6px; }
+            .fea-cd-sep { display: none; }
+        }
+
+        /* Directorate-Wise Filter + Quick Search Bar */
+        .dir-filter-toolbar {
+            max-width: 1520px;
+            margin: 14px auto 8px;
+            padding: 0 2.5%;
+        }
+        .dir-filter-card {
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .dir-search-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #home-directory-search {
+            flex: 1 1 280px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            background: #090c16;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            color: #f8fafc;
+            font-size: 0.86rem;
+            outline: none;
+        }
+        #home-directory-search:focus {
+            border-color: #f6e27a;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+        }
+        #home-directory-count {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #f6e27a;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .dir-pills-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .dir-filter-pill {
+            cursor: pointer;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: all 0.18s ease;
+        }
+        .dir-filter-pill:hover {
+            border-color: #d4af37;
+            color: #f6e27a;
+        }
+        .dir-filter-pill.active {
+            background: #d4af37;
+            color: #090b14;
+            border-color: #f6e27a;
+            font-weight: 800;
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -311,6 +526,29 @@
         </div>
     </section>
 
+        <!-- 5th January 2027 Live Countdown Strip (Split Cinematic Tiles) -->
+    <div class="fea-countdown-strip">
+        <a href="notices.html" class="fea-countdown-link" aria-label="View 2027 New Directorates Announcement Notice">
+            <div class="fea-cd-left">
+                <span class="fea-cd-kicker"><span class="fea-cd-pulse"></span> Official Announcement • 05 January 2027</span>
+                <span class="fea-cd-title">2027 New Directorates Announcement</span>
+                <span class="fea-cd-sub">Live IST countdown to the official unveiling</span>
+            </div>
+            <div class="fea-cd-right">
+                <div class="fea-cd-tiles" id="fea-jan5-countdown" aria-live="polite">
+                    <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-days">--</span><span class="fea-cd-lbl">Days</span></div>
+                    <span class="fea-cd-sep">:</span>
+                    <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-hours">--</span><span class="fea-cd-lbl">Hours</span></div>
+                    <span class="fea-cd-sep">:</span>
+                    <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-mins">--</span><span class="fea-cd-lbl">Mins</span></div>
+                    <span class="fea-cd-sep">:</span>
+                    <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-secs">--</span><span class="fea-cd-lbl">Secs</span></div>
+                </div>
+                <span class="fea-cd-cta">Open Circular ↗</span>
+            </div>
+        </a>
+    </div>
+
     <!-- Editorial 3-KPI Header Strip -->
     <div class="home-archive-hero">
         <div>
@@ -324,10 +562,6 @@
                 <span>Registered Members</span>
             </div>
             <div class="archive-kpi">
-                <strong id="home-live-certs-count" class="stat-number" data-target="750">806</strong>
-                <span>Official Certifications</span>
-            </div>
-            <div class="archive-kpi">
                 <strong class="stat-number" data-target="2021">2021</strong>
                 <span>Established</span>
             </div>
@@ -337,6 +571,30 @@
     <!-- Split-Screen Home Vault Workspace -->
     <div class="vault-workspace">
         <main class="vault-main-stack">
+                        <!-- Directorate-Wise Quick Search & Filter Pills -->
+            <div class="dir-filter-toolbar">
+                <div class="dir-filter-card">
+                    <div class="dir-search-row">
+                        <input type="text" id="home-directory-search" placeholder="Search 124 members by name, role, or ID (e.g. Sarvesh, VFX, FEA-CN, FEA-CG)...">
+                        <span id="home-directory-count" style="display: none;">0 Found</span>
+                    </div>
+                    <div class="dir-pills-row" id="home-vault-filters">
+                        <button type="button" class="dir-filter-pill wing-pill active" data-section="all">All (124)</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="committee">Core Committee</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="video-editing">Editorial</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="editing-craft">Editing Craft</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="audio-sound">Audio &amp; Sound</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="cinematics-dir">Cinematics</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="vfx-dir">VFX</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="cgi-dir">CGI</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="motion-dir">Motion</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="gfx-dir">GFX</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="graphic-design">Creative</button>
+                        <button type="button" class="dir-filter-pill wing-pill" data-section="graphic-craft">Graphic Craft</button>
+                    </div>
+                </div>
+            </div>
+
             <p id="home-directory-empty" class="empty-search-msg" style="display: none;">No matching members found in the FEA directory.</p>
 
             <!-- THE VISION -->
@@ -686,135 +944,96 @@
 
     <script src="components.js?v=81"></script>
     <script src="script.js?v=209"></script>
-    <script>
-document.addEventListener("DOMContentLoaded", async () => {
-    const certsCountEl = document.getElementById("home-live-certs-count");
-    if (!certsCountEl) return;
+<script src="pwa.js?v=2"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Live Countdown to 05 Jan 2027 00:00:00 IST
+    const timerEl = document.getElementById("fea-jan5-countdown");
+    const targetMs = new Date("2027-01-05T00:00:00+05:30").getTime();
 
-    const BASE_CERTS_COUNT = 750;
-    const firebaseConfig = {
-        apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
-        authDomain: "fea-voting2026.firebaseapp.com",
-        databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "fea-voting2026",
-        storageBucket: "fea-voting2026.firebasestorage.app",
-        messagingSenderId: "509840519426",
-        appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
-    };
-
-    let customCertsMap = {};
-    let certOverridesMap = {};
-    let customMemberCertsMap = {};
-
-    function readLocalStores() {
-        try {
-            const cArr = JSON.parse(localStorage.getItem("fea_2026_custom_certs_v1") || "[]");
-            if (Array.isArray(cArr)) {
-                customCertsMap = {};
-                cArr.forEach((item, idx) => {
-                    if (item && item.title) customCertsMap[item.refNo || ("local_" + idx)] = item;
-                });
-            }
-        } catch (e) {}
-
-        try {
-            const oObj = JSON.parse(localStorage.getItem("fea_2026_cert_overrides_v1") || "{}");
-            if (oObj && typeof oObj === "object") certOverridesMap = oObj;
-        } catch (e) {}
-
-        try {
-            const mArr = JSON.parse(localStorage.getItem("fea_2026_member_certs_v4") || "[]");
-            if (Array.isArray(mArr)) {
-                customMemberCertsMap = {};
-                mArr.forEach((item, idx) => {
-                    if (item && (item.certId || item.name)) customMemberCertsMap[item.certId || ("m_" + idx)] = item;
-                });
-            }
-        } catch (e) {}
-    }
-
-    function applyCount(total) {
-        const safeTotal = Math.max(0, Number(total) || 0);
-        certsCountEl.setAttribute("data-target", String(safeTotal));
-        certsCountEl.textContent = safeTotal.toLocaleString("en-IN");
-    }
-
-    function recomputeLiveCertCount() {
-        const nowDt = new Date();
-        const todayEndTs = new Date(nowDt.getFullYear(), nowDt.getMonth(), nowDt.getDate(), 23, 59, 59, 999).getTime();
-
-        let activeCustomCount = 0;
-        Object.values(customCertsMap || {}).forEach((item) => {
-            if (!item || item.deleted || !item.title) return;
-            if (Number(item.ts || 0) <= todayEndTs) activeCustomCount++;
-        });
-
-        let deletedBaseCount = 0;
-        Object.entries(certOverridesMap || {}).forEach(([refKey, ov]) => {
-            if (!ov || !ov.deleted) return;
-            const isCustomKey = Object.prototype.hasOwnProperty.call(customCertsMap, refKey);
-            if (!isCustomKey) deletedBaseCount++;
-        });
-
-        let activeMemberCertsCount = 0;
-        Object.values(customMemberCertsMap || {}).forEach((item) => {
-            if (item && !item.deleted && (item.certId || item.name)) activeMemberCertsCount++;
-        });
-
-        const total = BASE_CERTS_COUNT - deletedBaseCount + activeCustomCount + activeMemberCertsCount;
-        applyCount(total);
-    }
-
-    readLocalStores();
-    recomputeLiveCertCount();
-
-    // Listen to local updates and cross-tab storage changes
-    window.addEventListener("fea:certs-count-updated", (ev) => {
-        if (ev && ev.detail && typeof ev.detail.total === "number") {
-            applyCount(ev.detail.total);
-        } else {
-            readLocalStores();
-            recomputeLiveCertCount();
+    function updateJan5Countdown() {
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+        if (!dEl || !hEl || !mEl || !sEl) return;
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+            if (timerEl) timerEl.innerHTML = '<span style="font-family:Cinzel,serif;font-weight:800;color:#f6e27a;letter-spacing:1.4px;">ANNOUNCED LIVE</span>';
+            return;
         }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        dEl.textContent = String(days).padStart(2, "0");
+        hEl.textContent = String(hours).padStart(2, "0");
+        mEl.textContent = String(mins).padStart(2, "0");
+        sEl.textContent = String(secs).padStart(2, "0");
+    }
+    updateJan5Countdown();
+    setInterval(updateJan5Countdown, 1000);
+
+    // 2. Directorate-Wise Filter + Quick Search (all 11 sections)
+    const searchInput = document.getElementById("home-directory-search");
+    const countBadge = document.getElementById("home-directory-count");
+    const emptyMsg = document.getElementById("home-directory-empty");
+    const pills = document.querySelectorAll("#home-vault-filters .dir-filter-pill[data-section]");
+    const sectionIds = [
+        "committee", "video-editing", "editing-craft", "audio-sound",
+        "cinematics-dir", "vfx-dir", "cgi-dir", "motion-dir",
+        "gfx-dir", "graphic-design", "graphic-craft"
+    ];
+    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+    let activeSection = "all";
+
+    function applyFilter() {
+        const q = (searchInput?.value || "").trim().toLowerCase();
+        let matchedTotal = 0;
+
+        sections.forEach(sec => {
+            const inScope = activeSection === "all" || sec.id === activeSection;
+            if (!inScope) {
+                sec.style.display = "none";
+                return;
+            }
+            const cards = sec.querySelectorAll(".card.profile-trigger");
+            let secMatches = 0;
+            cards.forEach(card => {
+                const ok = !q || card.innerText.toLowerCase().includes(q) || (card.getAttribute("data-member") || "").toLowerCase().includes(q);
+                card.style.display = ok ? "" : "none";
+                if (ok) {
+                    secMatches++;
+                    matchedTotal++;
+                }
+            });
+            sec.style.display = secMatches > 0 ? "" : "none";
+        });
+
+        if (countBadge) {
+            if (q || activeSection !== "all") {
+                countBadge.style.display = "inline-block";
+                countBadge.textContent = `${matchedTotal} Shown`;
+            } else {
+                countBadge.style.display = "none";
+            }
+        }
+        if (emptyMsg) {
+            emptyMsg.style.display = matchedTotal === 0 ? "block" : "none";
+        }
+    }
+
+    pills.forEach(btn => {
+        btn.addEventListener("click", () => {
+            pills.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeSection = btn.getAttribute("data-section") || "all";
+            applyFilter();
+        });
     });
 
-    window.addEventListener("storage", (ev) => {
-        if (
-            ev.key === "fea_2026_custom_certs_v1" ||
-            ev.key === "fea_2026_cert_overrides_v1" ||
-            ev.key === "fea_2026_member_certs_v4"
-        ) {
-            readLocalStores();
-            recomputeLiveCertCount();
-        }
-    });
-
-    // Real-time Firebase Realtime Database listeners for instant add/remove sync
-    try {
-        const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
-        const { getDatabase, ref, onValue } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
-        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
-        onValue(ref(db, "fea_2026_certifications"), (snap) => {
-            customCertsMap = snap.val() || {};
-            recomputeLiveCertCount();
-        });
-
-        onValue(ref(db, "fea_2026_cert_overrides"), (snap) => {
-            certOverridesMap = snap.val() || {};
-            recomputeLiveCertCount();
-        });
-
-        onValue(ref(db, "fea_2026_member_certs"), (snap) => {
-            customMemberCertsMap = snap.val() || {};
-            recomputeLiveCertCount();
-        });
-    } catch (err) {
-        console.warn("Firebase live cert sync fallback active:", err);
-    }
+    searchInput?.addEventListener("input", applyFilter);
 });
 </script>
-<script src="pwa.js?v=2"></script>
 </body>
 </html>

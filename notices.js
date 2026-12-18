@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const defaultNotices = [
         {
             id: "sys_new_directorates_2027_notice",
+            refNo: "FEA-UK/2026/157623",
             badge: "Circular",
             isLive: true,
             date: "13 DEC 2026",
@@ -184,6 +185,55 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Dhruv Gairola", role: "Motion Graphic & Title Card Stylist" }
         ]
     };
+
+
+    /* =========================================================
+       REF NO. HELPER (FEA-UK/YYYY/NNNNNN)
+       ========================================================= */
+    const REF_NO_REGEX = /^FEA-UK\/\d{4}\/\d{6}$/i;
+
+    function hashRefSeed(input) {
+        const str = String(input || "FEA-NOTICE");
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+    }
+
+    function extractNoticeYear(notice) {
+        if (notice && notice.timestamp) {
+            const y = new Date(Number(notice.timestamp)).getFullYear();
+            if (y >= 2021 && y <= 2100) return y;
+        }
+        const m = String((notice && notice.date) || "").match(/\b(20\d{2})\b/);
+        return m ? Number(m[1]) : new Date().getFullYear();
+    }
+
+    function generateNewNoticeRefNo(yearOrNotice) {
+        const year = (typeof yearOrNotice === "object" && yearOrNotice !== null)
+            ? extractNoticeYear(yearOrNotice)
+            : (Number(yearOrNotice) || new Date().getFullYear());
+        const existing = new Set(getAllNotices().map(n => String(n.refNo || "").toUpperCase()).filter(Boolean));
+        for (let i = 0; i < 30; i++) {
+            const rnd = Math.floor(100000 + Math.random() * 900000);
+            const candidate = `FEA-UK/${year}/${rnd}`;
+            if (!existing.has(candidate)) return candidate;
+        }
+        return `FEA-UK/${year}/${100000 + (Date.now() % 900000)}`;
+    }
+
+    function ensureNoticeRefNo(notice) {
+        if (!notice || typeof notice !== "object") return "FEA-UK/2026/100000";
+        if (notice.refNo && REF_NO_REGEX.test(String(notice.refNo).trim())) {
+            return String(notice.refNo).trim().toUpperCase();
+        }
+        const year = extractNoticeYear(notice);
+        const seed = `${notice.id || ""}|${notice.firebaseKey || ""}|${notice.title || ""}|${notice.date || ""}|${notice.timestamp || ""}`;
+        const num = 100000 + (hashRefSeed(seed) % 900000);
+        return `FEA-UK/${year}/${num}`;
+    }
 
     function getWingDisplayName(wing) {
         return wing === "Board of Directors" ? "Executive Council" : wing;
@@ -581,7 +631,10 @@ document.addEventListener("DOMContentLoaded", () => {
             isDefault: false
         }));
 
-        return [...mergedCustom, ...mergedDefaults].sort((a, b) => (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) || ((b.timestamp || 0) - (a.timestamp || 0)));
+        return [...mergedCustom, ...mergedDefaults].map(n => ({
+            ...n,
+            refNo: ensureNoticeRefNo(n)
+        })).sort((a, b) => (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) || ((b.timestamp || 0) - (a.timestamp || 0)));
     }
 
     function findNoticeByKey(key, isDef) {
@@ -638,7 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
             .filter(n => {
                 const matchWing = activeWing === "all" || n.adminType === activeWing;
                 const matchTag = activeTag === "all" || (n.badge || "").toLowerCase() === activeTag.toLowerCase();
-                const hay = `${n.title} ${n.body} ${n.postedBy} ${n.designation || ""} ${n.adminType} ${n.badge} ${n.date}`.toLowerCase();
+                const hay = `${n.refNo || ""} ${n.title} ${n.body} ${n.postedBy} ${n.designation || ""} ${n.adminType} ${n.badge} ${n.date}`.toLowerCase();
                 const matchSearch = !searchQuery || hay.includes(searchQuery);
                 return matchWing && matchTag && matchSearch;
             })
@@ -679,6 +732,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const noticeKey = notice.isDefault ? notice.id : (notice.firebaseKey || notice.id);
             card.setAttribute("data-key", noticeKey);
             card.setAttribute("data-default", notice.isDefault ? "1" : "0");
+            card.setAttribute("data-ref-no", notice.refNo || "");
 
             const snippet = (notice.body || "").replace(/\s+/g, " ").trim();
             const signatories = getNoticeSignatories(notice);
@@ -699,6 +753,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         ${pinPillHtml}
                     </div>
                     <span class="reg-year-tag">${escapeHTML(notice.date)}</span>
+                    <span class="fea-ref-chip" style="font-family:monospace;font-size:0.66rem;font-weight:800;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;padding:2px 7px;border-radius:5px;letter-spacing:0.3px;">${escapeHTML(notice.refNo)}</span>
                     ${deadlinePillHtml}
                 </div>
 
@@ -768,7 +823,8 @@ document.addEventListener("DOMContentLoaded", () => {
         badgeEl.innerText = notice.badge || "Circular";
         badgeEl.className = `notice-type-pill badge-${slug}`;
 
-        document.getElementById("view-notice-date").innerText = notice.date || "";
+        const refText = notice.refNo ? ` • Ref: ${notice.refNo}` : "";
+        document.getElementById("view-notice-date").innerText = (notice.date || "") + refText;
         const pinPillEl = document.getElementById("view-notice-pin-pill");
         if (pinPillEl) pinPillEl.style.display = notice.pinned ? "inline-block" : "none";
         const deadlinePillEl = document.getElementById("view-notice-deadline-pill");
@@ -1087,6 +1143,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const updatedDate = schedISO ? formatDateFromISO(schedISO) : editingNotice.date;
             const updatedNotice = {
                 id: editingNotice.id,
+                refNo: ensureNoticeRefNo(editingNotice),
                 badge,
                 isLive: ["Active", "Urgent", "Mandatory", "Open"].includes(badge),
                 date: updatedDate,
@@ -1141,8 +1198,11 @@ document.addEventListener("DOMContentLoaded", () => {
         // PUBLISH NEW NOTICE
         const schedISO = (document.getElementById("notice-schedule-date-input")?.value || "").trim();
         const deadISO = (document.getElementById("notice-deadline-date-input")?.value || "").trim();
+        const noticeYear = schedISO ? Number(schedISO.split("-")[0]) : new Date().getFullYear();
+        const newRefNo = generateNewNoticeRefNo(noticeYear);
         const newNotice = {
             id: "notice_" + Date.now(),
+            refNo: newRefNo,
             badge,
             isLive: ["Active", "Urgent", "Mandatory", "Open"].includes(badge),
             date: schedISO ? formatDateFromISO(schedISO) : formatTodayDate(),
@@ -1302,7 +1362,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const n = activeViewedNotice;
         if (!n) return;
         const wingTitle = getWingDisplayName(n.adminType || "Core Committee");
-        const refCode = String(n.id || "CIR-2026").replace(/^notice_/i, "FEA-UK/");
+        const refCode = n.refNo || ensureNoticeRefNo(n);
         const setTxt = (id, val) => {
             const el = document.getElementById(id);
             if (el) el.innerText = val;

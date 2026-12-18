@@ -858,6 +858,97 @@
     }
 }
 
+    
+        .fea-countdown-strip {
+            max-width: 1520px;
+            margin: 0 auto 20px;
+            padding: 0 2.5%;
+        }
+        .fea-countdown-link {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 28px;
+            border-radius: 18px;
+            text-decoration: none;
+            background:
+                radial-gradient(circle at 85% 50%, rgba(56, 189, 248, 0.16), transparent 55%),
+                linear-gradient(135deg, #061024 0%, #0b1e3a 60%, #09172c 100%);
+            border: 1.5px solid rgba(56, 189, 248, 0.58);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .fea-countdown-link::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 55%, #0284c7 100%);
+        }
+        .fea-countdown-link:hover {
+            transform: translateY(-3px);
+            border-color: #7dd3fc;
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62), 0 0 26px rgba(56, 189, 248, 0.22);
+        }
+        .fea-cd-left { display: flex; flex-direction: column; gap: 6px; padding-left: 6px; }
+        .fea-cd-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 0.7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #7dd3fc; }
+        .fea-cd-pulse { width: 8px; height: 8px; border-radius: 50%; background: #7dd3fc; box-shadow: 0 0 10px #38bdf8; animation: feaCdPulse 1.6s infinite ease-in-out; }
+        @keyframes feaCdPulse { 0%, 100% { transform: scale(0.85); opacity: 0.65; } 50% { transform: scale(1.2); opacity: 1; } }
+        .fea-cd-title { font-family: 'Cinzel', Georgia, serif; font-size: clamp(1.14rem, 2vw, 1.45rem); font-weight: 800; color: #ffffff; }
+        .fea-cd-sub { font-size: 0.78rem; color: #94a3b8; font-weight: 500; }
+        .fea-cd-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .fea-cd-tiles { display: flex; align-items: center; gap: 8px; }
+        .fea-cd-tile {
+            min-width: 68px;
+            padding: 10px 10px 8px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.48);
+            box-shadow: inset 0 -10px 18px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+        .fea-cd-num {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: #e0f2fe;
+            font-variant-numeric: tabular-nums;
+        }
+        .fea-cd-lbl {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #bae6fd;
+        }
+        .fea-cd-sep { font-family: ui-monospace, monospace; font-size: 1.25rem; font-weight: 800; color: rgba(125, 211, 252, 0.55); margin-top: -12px; }
+        .fea-cd-cta {
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #030814;
+            background: linear-gradient(135deg, #bae6fd 0%, #38bdf8 100%);
+            padding: 11px 18px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        @media (max-width: 680px) {
+            .fea-countdown-link { padding: 18px 16px; }
+            .fea-cd-tile { min-width: 56px; padding: 8px 6px 6px; }
+            .fea-cd-sep { display: none; }
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -916,6 +1007,29 @@
     </div>
 </div>
 
+<!-- 5th January 2027 Live Countdown Banner (Split Cinematic Tiles) -->
+<div class="fea-countdown-strip">
+    <a href="#notices-grid" class="fea-countdown-link" aria-label="Jump to Official 2027 Directorates Circular">
+        <div class="fea-cd-left">
+            <span class="fea-cd-kicker"><span class="fea-cd-pulse"></span> Official Announcement • 05 January 2027</span>
+            <span class="fea-cd-title">2027 New Directorates Announcement</span>
+            <span class="fea-cd-sub">Live IST countdown to the official circular</span>
+        </div>
+        <div class="fea-cd-right">
+            <div class="fea-cd-tiles" id="fea-jan5-countdown" aria-live="polite">
+                <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-days">--</span><span class="fea-cd-lbl">Days</span></div>
+                <span class="fea-cd-sep">:</span>
+                <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-hours">--</span><span class="fea-cd-lbl">Hours</span></div>
+                <span class="fea-cd-sep">:</span>
+                <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-mins">--</span><span class="fea-cd-lbl">Mins</span></div>
+                <span class="fea-cd-sep">:</span>
+                <div class="fea-cd-tile"><span class="fea-cd-num" id="cd-secs">--</span><span class="fea-cd-lbl">Secs</span></div>
+            </div>
+            <span class="fea-cd-cta">View Circular ↓</span>
+        </div>
+    </a>
+</div>
+
 <!-- Live Firebase Sync 10-Second Wait Notice Banner -->
 <div class="apex-ribbon-wrap" style="margin-bottom: 16px;">
     <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 1.5px solid #38bdf8; border-left: 5px solid #0284c7; border-radius: 12px; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; color: #0c4a6e; box-shadow: 0 8px 22px rgba(0,0,0,0.3);">
@@ -958,7 +1072,7 @@
 
         <div class="vault-field-group">
             <label for="notices-search">Search Circulars</label>
-            <input type="text" id="notices-search" class="vault-search-input" placeholder="Headline, issuer, date, or keyword...">
+            <input type="text" id="notices-search" class="vault-search-input" placeholder="Ref no. (e.g. FEA-UK/2026/157623), headline, issuer, or keyword...">
         </div>
 
         <div class="vault-field-group">
@@ -1262,6 +1376,7 @@
 <script src="components.js?v=81"></script>
 <script src="script.js?v=107"></script>
 <script src="notices.js?v=32"></script>
+<script src="notices-ref.js?v=1"></script>
 
 
 <!-- Isolated Official Letterhead Print / Save as PDF Sheet (Single Notice Only) -->
@@ -1280,7 +1395,7 @@
             </div>
 
             <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 0.74rem; font-weight: 700; color: #334155; margin-top: 12px;">
-                <span id="print-letter-ref">Ref. No.: FEA-UK/CIR-2026</span>
+                <span id="print-letter-ref">Ref. No.: FEA-UK/2026/157623</span>
                 <span id="print-letter-date">Date: 10 DEC 2026</span>
             </div>
 
@@ -1326,5 +1441,33 @@
 })();
 </script>
 <script src="fea-ai.js?v=8"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const timerEl = document.getElementById("fea-jan5-countdown");
+    const targetMs = new Date("2027-01-05T00:00:00+05:30").getTime();
+    function tick() {
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+        if (!dEl || !hEl || !mEl || !sEl) return;
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+            if (timerEl) timerEl.innerHTML = '<span style="font-family:Cinzel,serif;font-weight:800;color:#7dd3fc;letter-spacing:1.4px;">ANNOUNCED LIVE</span>';
+            return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        dEl.textContent = String(d).padStart(2, "0");
+        hEl.textContent = String(h).padStart(2, "0");
+        mEl.textContent = String(m).padStart(2, "0");
+        sEl.textContent = String(s).padStart(2, "0");
+    }
+    tick();
+    setInterval(tick, 1000);
+});
+</script>
 </body>
 </html>
