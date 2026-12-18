@@ -225,20 +225,7 @@
     ctx.font = `600 ${18 * S}px "Segoe UI", Arial, sans-serif`;
     ctx.fillText("From the Office of Membership Director • fea.uttarakhand@gmail.com", 156 * S, 136 * S);
 
-    // Top-right verified pill
-    ctx.save();
-    ctx.fillStyle = "#ecfdf5";
-    ctx.strokeStyle = "#15803d";
-    ctx.lineWidth = 3 * S;
-    ctx.beginPath();
-    ctx.roundRect((1280 - 314) * S, 54 * S, 254 * S, 48 * S, 24 * S);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#166534";
-    ctx.font = `bold ${19 * S}px "Segoe UI", Arial, sans-serif`;
-    ctx.textAlign = "center";
-    ctx.fillText("✓ VERIFIED UPTO 2027", (1280 - 187) * S, 85 * S);
-    ctx.restore();
+    // Top-right verified pill removed as requested
 
     // Divider line
     ctx.strokeStyle = "#0b3b4c";
