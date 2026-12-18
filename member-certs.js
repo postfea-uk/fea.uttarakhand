@@ -627,15 +627,14 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)", id: "FEA-ED2322", councilContrib: "Council Vice Chair: Co-led council initiatives, technical directorate scaling, and state-wide post-production unification." },
     { name: "Narendra Negi", role: "Director of Founding & Policy", id: "FEA-CC2951", councilContrib: "Charter & Policy: Guided foundational association principles, long-term policy direction, and state-level guild representation." },
     { name: "Ronish", role: "Director of Operations", id: "FEA-CC6234", councilContrib: "Operations Governance: Directed operational execution, inter-wing workflows, and standardized commercial pay charters." },
-    { name: "Sunita Dandriyal", role: "Director of Council Coordination", id: "FEA-VX6577", councilContrib: "Council Coordination: Coordinated council-backed initiatives, review benchmarks, and VFX/Motion wing integration." },
-    { name: "Mallika Arora", role: "Director of Member Standards", id: "FEA-SD2250", councilContrib: "Member Standards: Established member quality guidelines, conduct benchmarks, and Audio & Sound wing standards." },
     { name: "Sneha Rana", role: "Director of Outreach & Programs", id: "FEA-GD3190", councilContrib: "Outreach & Programs: Led council-backed outreach initiatives, artist mentorship programs, and regional engagement." },
-    { name: "Sumit", role: "Director of Governance & FEA Office", id: "FEA-CC2681", councilContrib: "Governance & Office: Managed formal council resolutions, official directives, and institutional documentation records." },
-    { name: "Hemchand Pandey", role: "Director of Regional Chapters", id: "FEA-CC9385", councilContrib: "Regional Chapters: Connected regional chapters and district-level post-production networks under the Executive Council." },
     { name: "Priya Rawat", role: "Director of Legal & Rights Governance", id: "FEA-CC9042", councilContrib: "Legal & Rights Charter: Safeguarded member contracts, credit protection policies, and legal governance across Uttarakhand." },
-    { name: "Rohit Chauhan", role: "Director of Registry & Member Affairs", id: "FEA-CC8226", councilContrib: "Registry & ID Audits: Oversaw official member registry validation, credential audits, and member affairs." },
-    { name: "Vivek Singh", role: "Director of Events & Gala Operations", id: "FEA-CC4931", councilContrib: "Awards Gala & Events: Directed flagship council events, annual gala logistics, and regional technical clinics." },
-    { name: "Neha Karki", role: "Director of Public Relations & Partnerships", id: "FEA-CC1041", councilContrib: "PR & Partnerships: Led external partnerships, press relations, and institutional outreach for FEA Uttarakhand." }
+    { name: "Devansh Bhatt", role: "Director of Editing Craft & Finishing", id: "FEA-EC5993", councilContrib: "Editing Craft Pillars: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under the Executive Council." },
+    { name: "Sarthak", role: "Director of Cinematics", id: "FEA-CN1480", councilContrib: "Cinematics Governance: Guides visual framing, pre-visualization animatics, and camera blocking standards under the Executive Council." },
+    { name: "Arjun Bisht", role: "Director of CGI", id: "FEA-CG1066", councilContrib: "CGI Governance: Leads 3D asset production, environment building, and LookDev standards under the Executive Council." },
+    { name: "Prashant", role: "Director of Motion", id: "FEA-MT5078", councilContrib: "Motion Governance: Oversees opening title animation, kinetic typography, and motion choreography under the Executive Council." },
+    { name: "Aryan", role: "Director of GFX", id: "FEA-FX6026", councilContrib: "GFX Governance: Directs broadcast graphics packages, HUDs, and on-screen interface standards under the Executive Council." },
+    { name: "Ritika Nautiyal", role: "Director of Graphic Craft & Visual Identity", id: "FEA-GC3782", councilContrib: "Graphic Craft Governance: Unites Key Art, typography systems, and editorial grid standards under the Executive Council." }
   ];
 
   // Exception rule: Narendra Negi's post ALWAYS shows "President"
@@ -644,15 +643,14 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     if (name === "Shivani Joshi") return "Chairperson (Executive Council)";
     if (name === "Sarvesh Kushwaha") return "Vice Chairperson (Executive Council)";
     if (name === "Ronish") return "Director of Operations (Executive Council)";
-    if (name === "Sunita Dandriyal") return "Director of Council Coordination (Executive Council)";
-    if (name === "Mallika Arora") return "Director of Member Standards (Executive Council)";
     if (name === "Sneha Rana") return "Director of Outreach & Programs (Executive Council)";
-    if (name === "Sumit") return "Director of Governance & FEA Office (Executive Council)";
-    if (name === "Hemchand Pandey") return "Director of Regional Chapters (Executive Council)";
     if (name === "Priya Rawat") return "Director of Legal & Rights Governance (Executive Council)";
-    if (name === "Rohit Chauhan") return "Director of Registry & Member Affairs (Executive Council)";
-    if (name === "Vivek Singh") return "Director of Events & Gala Operations (Executive Council)";
-    if (name === "Neha Karki") return "Director of Public Relations & Partnerships (Executive Council)";
+    if (name === "Devansh Bhatt") return "Director of Editing Craft & Finishing (Executive Council)";
+    if (name === "Sarthak") return "Director of Cinematics (Executive Council)";
+    if (name === "Arjun Bisht") return "Director of CGI (Executive Council)";
+    if (name === "Prashant") return "Director of Motion (Executive Council)";
+    if (name === "Aryan") return "Director of GFX (Executive Council)";
+    if (name === "Ritika Nautiyal") return "Director of Graphic Craft & Visual Identity (Executive Council)";
     if (name === "Karanveer Rawat") return "Secretary (Core Committee)";
     return fallbackRole || "Verified FEA Member";
   }
@@ -1716,3 +1714,5 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     } catch (e) {}
   })();
 })();
+
+window.FEA_CERT_QR_URL = (certId) => `https://postfea-uk.github.io/fea.uttarakhand/verify.html?cert=${encodeURIComponent(String(certId || "").trim())}`;

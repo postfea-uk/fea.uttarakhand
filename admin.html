@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Portal | FEA Uttarakhand</title>
@@ -196,7 +197,7 @@
             margin: 0 auto 80px;
             padding: 0 2.5%;
             display: grid;
-            grid-template-columns: 310px 1fr;
+            grid-template-columns: 1fr;
             gap: 24px;
             align-items: start;
         }
@@ -467,6 +468,240 @@
     }
 }
 
+    
+        
+
+    
+        /* =========================================================
+           ADMIN PORTAL: 1520px MATCH + VISIBILITY FIX + CARD TABS
+           ========================================================= */
+        body.theme-admin .archive-hero,
+        body.theme-admin .apex-ribbon-wrap,
+        body.theme-admin .vault-workspace {
+            max-width: 1520px !important;
+            grid-template-columns: 1fr !important;
+            padding-left: 2.5% !important;
+            padding-right: 2.5% !important;
+        }
+
+        /* Fix low-contrast / invisible text on white cards */
+        body.theme-admin .notice-card h3,
+        body.theme-admin .admin-mini-card h4,
+        body.theme-admin .admin-white-login-card h2 {
+            color: #0f172a !important;
+        }
+        body.theme-admin .notice-card p,
+        body.theme-admin .admin-mini-card p,
+        body.theme-admin .admin-log-item,
+        body.theme-admin .admin-log-item span:not(.admin-log-meta) {
+            color: #1e293b !important;
+        }
+        body.theme-admin .notice-card label,
+        body.theme-admin .admin-field-label {
+            color: #78350f !important;
+            font-weight: 800 !important;
+        }
+        body.theme-admin .notice-card .glass-input,
+        body.theme-admin .admin-mini-card .glass-input {
+            background: #f8fafc !important;
+            border: 1.5px solid #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.theme-admin .notice-card .glass-input::placeholder,
+        body.theme-admin .admin-mini-card .glass-input::placeholder {
+            color: #64748b !important;
+            opacity: 1 !important;
+        }
+        body.theme-admin .notice-card .glass-input option {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+        body.theme-admin .notice-card .glass-btn {
+            background: #0f172a !important;
+            border: 1.5px solid #0f172a !important;
+            color: #fde68a !important;
+            font-weight: 800 !important;
+        }
+        body.theme-admin .notice-card .glass-btn:hover {
+            background: #b45309 !important;
+            border-color: #b45309 !important;
+            color: #ffffff !important;
+        }
+        body.theme-admin .notice-meta .notice-date {
+            color: #334155 !important;
+            font-weight: 800 !important;
+        }
+        body.theme-admin .admin-log-meta {
+            color: #475569 !important;
+        }
+
+        /* Interactive Management Cards Grid */
+        .admin-hub-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .admin-hub-card {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-left: 5px solid #d97706;
+            border-radius: 12px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            text-align: left;
+        }
+        .admin-hub-card:hover {
+            transform: translateY(-2px);
+            background: #fffbeb;
+            border-color: #d97706;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        }
+        .admin-hub-card.active {
+            background: #0f172a !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+        .admin-hub-card h4 {
+            margin: 0 0 6px !important;
+            font-size: 0.86rem !important;
+            font-weight: 800 !important;
+            color: #0f172a !important;
+        }
+        .admin-hub-card p {
+            margin: 0 !important;
+            font-size: 0.76rem !important;
+            color: #475569 !important;
+            line-height: 1.45 !important;
+        }
+        .admin-hub-card.active h4 {
+            color: #fde68a !important;
+        }
+        .admin-hub-card.active p {
+            color: #e2e8f0 !important;
+        }
+        .admin-hub-card .hub-cta {
+            margin-top: 10px;
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #b45309;
+        }
+        .admin-hub-card.active .hub-cta {
+            color: #fde68a;
+        }
+
+        /* Show only the selected panel when card-tab mode is active */
+        .admin-panel-hidden {
+            display: none !important;
+        }
+        .admin-back-to-cards-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .admin-back-btn {
+            background: #f1f5f9;
+            border: 1.5px solid #94a3b8;
+            color: #0f172a;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .admin-back-btn:hover {
+            background: #0f172a;
+            color: #fde68a;
+            border-color: #0f172a;
+        }
+
+    
+        /* Full-Width Clean Admin Hub Cards (No Sidebar) */
+        .admin-hub-cards {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+            margin-top: 18px !important;
+        }
+        @media (max-width: 1120px) {
+            .admin-hub-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 680px) {
+            .admin-hub-cards {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        .admin-hub-card {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%) !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-top: 4px solid #d97706 !important;
+            border-left: 1.5px solid #e2e8f0 !important;
+            border-radius: 14px !important;
+            padding: 20px 22px !important;
+            cursor: pointer;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+        }
+        .admin-hub-card:hover {
+            transform: translateY(-3px) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14) !important;
+        }
+        .admin-hub-card.active {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1508 100%) !important;
+            border-color: #f59e0b !important;
+            border-top-color: #fde68a !important;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35) !important;
+        }
+        .admin-hub-card-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.74rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+        .admin-hub-card.active .admin-hub-card-num {
+            background: #f59e0b;
+            color: #090603;
+        }
+        .admin-hub-card .hub-cta {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #b45309;
+        }
+        .admin-hub-card.active .hub-cta {
+            border-top-color: rgba(253, 230, 138, 0.25);
+            color: #fde68a;
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -547,22 +782,6 @@
 <!-- Split-Screen Admin Vault Workspace -->
 <div class="vault-workspace">
     <!-- Left Sticky White Command Vault -->
-    <aside class="vault-sidebar">
-        <div class="vault-side-title">Admin Command Vault</div>
-
-        <div class="vault-nav-pills">
-            <a href="notices.html" class="vault-nav-link">📋 Official Notice Board ↗</a>
-            <a href="voting.html" class="vault-nav-link">🗳️ Voting 2026 Standings ↗</a>
-            <a href="gala.html" class="vault-nav-link">🎟️ Gala VIP Pass Portal ↗</a>
-            <a href="certifications.html" class="vault-nav-link">🏅 Certifications Vault ↗</a>
-        </div>
-
-        <div class="vault-note-box">
-            <strong>Wing Access Scope</strong>
-            Executive Council and Core Committee have full cross-wing notice management access; Directorate admins manage notices for their respective wings.
-        </div>
-    </aside>
-
     <!-- Right Side Login / Dashboard Stage -->
     <main>
         <!-- LOGIN VIEW -->
@@ -610,42 +829,67 @@
         <section id="admin-dashboard-section" style="display: none;">
             <div class="admin-dashboard-grid">
 
-                <!-- CLICKABLE ADMIN QUICK-EDIT CARDS (EACH CARD EXPLAINS WHAT IT EDITS & OPENS WORKING EDITOR) -->
-                <div class="notice-card" style="border-left: 5px solid #0d3b4c; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                <!-- CLICKABLE ADMIN MANAGEMENT HUB CARDS -->
+                <div class="notice-card" id="admin-hub-selector-card" style="border-left: 5px solid #0d3b4c; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
                     <div class="notice-meta">
-                        <span class="notice-badge live">Quick Edit Cards</span>
-                        <span class="notice-date">CLICK ANY CARD TO EDIT</span>
+                        <span class="notice-badge live">Admin Hub</span>
+                        <span class="notice-date">CLICK ANY CARD TO OPEN &amp; MANAGE</span>
                     </div>
-                    <h3>Select What You Want to Edit</h3>
-                    <p>Click any card below to directly open its live editor and save changes to Firebase.</p>
+                    <h3>What Would You Like to Manage?</h3>
+                    <p>Click any card below—only that section's working controls will open below so the portal stays clean and easy to use.</p>
 
-                    <div class="admin-tools-grid" style="margin-top: 14px;">
-                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-assoc-cert-editor" style="cursor: pointer; border-left: 4px solid #059669; transition: transform 0.18s ease, box-shadow 0.18s ease;">
-                            <h4>🏅 1. Edit Association &amp; Wing Certificates</h4>
-                            <p><strong>What this edits:</strong> Edit any of the 750+ institutional/association certificates (including the <em>15,000+ Network Unification</em> certificate date, title, division, lead, recipient, reason, and impact).</p>
-                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #065f46;">Click to Open Certificate Editor ↓</div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
+                        <a href="notices.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">📋 Official Notice Board ↗</a>
+                        <a href="voting.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🗳️ Voting 2026 Standings ↗</a>
+                        <a href="gala.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🎟️ Gala VIP Pass Portal ↗</a>
+                        <a href="certifications.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🏅 Certifications Vault ↗</a>
+                    </div>
+
+                    <div class="admin-hub-cards" id="admin-hub-cards-grid">
+                        <div class="admin-hub-card" data-open-panel="admin-notice-sched-editor" style="border-left-color: #0284c7;">
+                            <span class="admin-hub-card-num">01</span>
+                            <h4>📋 Notices &amp; Date Scheduling</h4>
+                            <p>Schedule publish dates, shift circulars earlier/later, bulk shift wings, and pin top-ribbon notices.</p>
+                            <span class="hub-cta">Open Notices Panel →</span>
                         </div>
 
-                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-ind-cert-editor" style="cursor: pointer; border-left: 4px solid #0d3b4c; transition: transform 0.18s ease, box-shadow 0.18s ease;">
-                            <h4>🪪 2. Edit Individual Contribution Certificates</h4>
-                            <p><strong>What this edits:</strong> Edit any member's individual contribution certificate (<code>FEA-CERT-2026/...</code>) — recipient name, highest post, contribution title, citation text, issue date, and senior signatories.</p>
-                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #0d3b4c;">Click to Open Individual Cert Editor ↓</div>
+                        <div class="admin-hub-card" data-open-panel="admin-assoc-cert-editor" style="border-left-color: #059669;">
+                            <span class="admin-hub-card-num">02</span>
+                            <h4>🏅 Association &amp; Wing Certificates</h4>
+                            <p>Add new institutional certificates or edit any of the 750+ catalog certificates live.</p>
+                            <span class="hub-cta">Open Certificates Panel →</span>
                         </div>
 
-                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-notice-sched-editor" style="cursor: pointer; border-left: 4px solid #0284c7; transition: transform 0.18s ease, box-shadow 0.18s ease;">
-                            <h4>📋 3. Edit Notices &amp; Shift Dates</h4>
-                            <p><strong>What this edits:</strong> Change publish dates, shift circulars earlier/later, pin notices to the top ribbon, or edit full notice text on the Notice Board.</p>
-                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #0369a1;">Click to Open Notice Date Editor ↓</div>
+                        <div class="admin-hub-card" data-open-panel="admin-ind-cert-editor" style="border-left-color: #0d3b4c;">
+                            <span class="admin-hub-card-num">03</span>
+                            <h4>🪪 Edit Individual Certificates</h4>
+                            <p>Search and edit any member's <code>FEA-CERT-2026/...</code> title, date, post, citation, or signatories.</p>
+                            <span class="hub-cta">Open Individual Editor →</span>
                         </div>
 
-                        <div class="admin-mini-card admin-click-edit-card" data-target="admin-events-portal-card" style="cursor: pointer; border-left: 4px solid #d97706; transition: transform 0.18s ease, box-shadow 0.18s ease;">
-                            <h4>📅 4. Edit Live Events &amp; Schedules</h4>
-                            <p><strong>What this edits:</strong> Publish or update Ongoing, Upcoming, and Closed events, venues, timings, and highlights on the Events portal.</p>
-                            <div style="margin-top: 8px; font-size: 0.7rem; font-weight: 800; color: #92400e;">Click to Open Events Card ↓</div>
+                        <div class="admin-hub-card" data-open-panel="admin-issue-mcert-card" style="border-left-color: #7c3aed;">
+                            <span class="admin-hub-card-num">04</span>
+                            <h4>➕ Issue New Member Certificate</h4>
+                            <p>Create and publish a brand-new custom individual member certificate live via Firebase.</p>
+                            <span class="hub-cta">Open Issue Form →</span>
+                        </div>
+
+                        <div class="admin-hub-card" data-open-panel="admin-authority-matrix-card" style="border-left-color: #b45309;">
+                            <span class="admin-hub-card-num">05</span>
+                            <h4>🛡️ Authority Tiers &amp; Permissions</h4>
+                            <p>View Executive Council, Core Committee, Directorate Admin, and Member access permissions.</p>
+                            <span class="hub-cta">Open Access Matrix →</span>
+                        </div>
+
+                        <div class="admin-hub-card" data-open-panel="admin-audit-log-card" style="border-left-color: #dc2626;">
+                            <span class="admin-hub-card-num">06</span>
+                            <h4>🕒 Activity &amp; Audit Log</h4>
+                            <p>Track recent notice publishes, date shifts, certificate edits, and wing admin actions.</p>
+                            <span class="hub-cta">Open Audit Log →</span>
                         </div>
                     </div>
                 </div>
-
 
                 <!-- ID GENERATOR TAB CARD (SHOWN AFTER ADMIN LOGIN) -->
                 <div class="notice-card" id="admin-idgen-tab-card">
@@ -883,7 +1127,7 @@
                 </div>
 
                 <!-- INDIVIDUAL MEMBER CERTIFICATE ISSUER -->
-                <div class="notice-card">
+                <div class="notice-card" id="admin-issue-mcert-card">
                     <div class="notice-meta">
                         <span class="notice-badge live">Individual Credentials</span>
                         <span class="notice-date">MEMBER CERTIFICATES</span>
@@ -936,7 +1180,7 @@
                 </div>
 
                 <!-- 4. AUTHORITY TIERS & CONTROL MATRIX (NON-FLOWCHART STRUCTURED CARDS + TABLE) -->
-                <div class="notice-card">
+                <div class="notice-card" id="admin-authority-matrix-card">
                     <div class="notice-meta">
                         <span class="notice-badge live">Governance Scope</span>
                         <span class="notice-date">ROLE &amp; ACCESS TIERS</span>
@@ -1016,7 +1260,7 @@
                 </div>
 
                 <!-- 3. NOTICE ACTIVITY & AUDIT LOG -->
-                <div class="notice-card">
+                <div class="notice-card" id="admin-audit-log-card">
                     <div class="notice-meta">
                         <span class="notice-badge live">Audit Log</span>
                         <span class="notice-date">ACTIVITY TRAIL</span>
@@ -2216,5 +2460,63 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <script src="pwa.js?v=2"></script>
 <script src="fea-ai.js?v=8"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const panelIds = [
+    "admin-notice-sched-editor",
+    "admin-assoc-cert-editor",
+    "admin-ind-cert-editor",
+    "admin-issue-mcert-card",
+    "admin-authority-matrix-card",
+    "admin-audit-log-card"
+  ];
+  const panels = panelIds.map(id => document.getElementById(id)).filter(Boolean);
+  const hubCards = document.querySelectorAll(".admin-hub-card[data-open-panel]");
+
+  function hideAllPanels() {
+    panels.forEach(p => p.classList.add("admin-panel-hidden"));
+    hubCards.forEach(c => c.classList.remove("active"));
+  }
+
+  function openPanel(panelId, scroll = true) {
+    const target = document.getElementById(panelId);
+    if (!target) return;
+    hideAllPanels();
+    target.classList.remove("admin-panel-hidden");
+    hubCards.forEach(c => {
+      c.classList.toggle("active", c.getAttribute("data-open-panel") === panelId);
+    });
+    if (scroll) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // Inject a clean "← Back to Cards" button at the top of each management panel
+  panels.forEach(panel => {
+    if (panel.querySelector(".admin-back-to-cards-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "admin-back-to-cards-bar";
+    bar.innerHTML = `<span style="font-size:0.72rem;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:#92400e;">Active Management Panel</span>
+      <button type="button" class="admin-back-btn">← All Cards</button>`;
+    bar.querySelector(".admin-back-btn").addEventListener("click", () => {
+      hideAllPanels();
+      document.getElementById("admin-hub-selector-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    panel.prepend(bar);
+  });
+
+  hubCards.forEach(card => {
+    card.addEventListener("click", () => {
+      const pid = card.getAttribute("data-open-panel");
+      if (pid) openPanel(pid, true);
+    });
+  });
+
+  // Start clean: show only the cards on dashboard load
+  hideAllPanels();
+});
+</script>
+
 </body>
 </html>

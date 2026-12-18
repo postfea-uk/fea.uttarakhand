@@ -105,7 +105,11 @@
     { keys: ["editorial directorate", "editorial wing", "video editing", "fea-ed"], code: "FEA-ED", name: "Editorial Directorate (20 Posts)", head: "Executive Director Sarvesh Kushwaha", link: "index.html#video-editing" },
     { keys: ["creative directorate", "creative wing", "graphic design", "fea-gd"], code: "FEA-GD", name: "Creative Directorate (17 Posts)", head: "Creative Director Shivani Joshi", link: "index.html#graphic-design" },
     { keys: ["audio", "sound", "fea-sd"], code: "FEA-SD", name: "Audio & Sound Directorate (9 Posts)", head: "Director of Audio & Sound Mallika Arora", link: "index.html#audio-sound" },
-    { keys: ["vfx", "cgi", "motion", "fea-vx"], code: "FEA-VX", name: "VFX, CGI & Motion Directorate (9 Posts)", head: "Director of VFX & CGI Sunita Dandriyal", link: "index.html#vfx-motion" },
+    { keys: ["cinematics", "pre-viz", "fea-cn"], code: "FEA-CN", name: "Cinematics Directorate (12 Posts)", head: "Cinematics Lead Sarthak", link: "index.html#cinematics-dir" },
+    { keys: ["vfx", "matchmove", "compositing", "fea-vx"], code: "FEA-VX", name: "VFX Directorate (12 Posts)", head: "VFX Director Sunita Dandriyal", link: "index.html#vfx-dir" },
+    { keys: ["cgi", "3d", "houdini", "fea-cg"], code: "FEA-CG", name: "CGI Directorate (12 Posts)", head: "CGI Lead Arjun Bisht", link: "index.html#cgi-dir" },
+    { keys: ["motion", "kinetic", "animator", "fea-mt"], code: "FEA-MT", name: "Motion Directorate (12 Posts)", head: "Motion Lead Prashant", link: "index.html#motion-dir" },
+    { keys: ["gfx", "hud", "broadcast gfx", "fea-fx"], code: "FEA-FX", name: "GFX Directorate (12 Posts)", head: "GFX Lead Aryan", link: "index.html#gfx-dir" },
     { keys: ["editing craft", "finishing", "fea-ec"], code: "FEA-EC", name: "Editing Craft & Finishing Directorate (10 Posts)", head: "Director Devansh Bhatt", link: "index.html#editing-craft" },
     { keys: ["graphic craft", "visual identity", "fea-gc"], code: "FEA-GC", name: "Graphic Craft & Visual Identity Directorate (10 Posts)", head: "Director Ritika Nautiyal", link: "index.html#graphic-craft" }
   ];
@@ -224,7 +228,7 @@
     }
 
     if (related.length === 0) {
-      related.push(`• **Related Portals:** [Verify](verify.html) • [Notices](notices.html) • [Events](events.html) • [Certifications](certifications.html) • [Rules & Charter](charter.html)`);
+      related.push(`• **Related Portals:** [Verify](verify.html) • [Notices](notices.html) • [Certifications](certifications.html) • [Rules & Charter](charter.html)`);
     }
     return related.join("\n");
   }
@@ -283,7 +287,7 @@
     const reg = getSiteRegistry();
 
     // 1. Member ID Lookup -> resolves to that person's single canonical ID & full related site info
-    const idMatch = qRaw.toUpperCase().match(/FEA-(CC|ED|GD|SD|VX|EC|GC)\d{4}/);
+    const idMatch = qRaw.toUpperCase().match(/FEA-(CC|ED|GD|SD|VX|CN|CG|MT|FX|EC|GC)\d{4}/);
     if (idMatch) {
       const queriedId = idMatch[0];
       const found = reg.find(m => m.id.toUpperCase() === queriedId);
@@ -441,7 +445,7 @@
     }
     if (/(5th\s*jan|january|2027\s*directorate|expansion)/i.test(q)) {
       setTopicMemory("2027 Directorate Expansion");
-      return "📢 **2027 Directorate Expansion:** New Directorates for 2027 will be announced on **5th January 2027**.\n• **Related Portals:** [Notices](notices.html) • [Events](events.html) • [Executive Council](board.html)";
+      return "📢 **2027 Directorate Expansion:** New Directorates for 2027 will be announced on **5th January 2027**.\n• **Related Portals:** [Notices](notices.html) • [Executive Council](board.html)";
     }
     if (/(170\s*gb|resource\s*library|archive)/i.test(q)) {
       setTopicMemory("170 GB Resource Library");
@@ -449,7 +453,7 @@
     }
     if (/(dress\s*code)/i.test(q)) {
       setTopicMemory("Gala Dress Code");
-      return "👔 **Gala Dress Code:** Formal / Traditional / Black & Gold (5th Annual FEA Creative Awards Gala, 10 Dec 2026 • 04:30 PM IST • Dehradun).\n• **Related Portals:** [Gala VIP Pass](gala.html) • [Events](events.html)";
+      return "👔 **Gala Dress Code:** Formal / Traditional / Black & Gold (5th Annual FEA Creative Awards Gala, 10 Dec 2026 • 04:30 PM IST • Dehradun).\n• **Related Portals:** [Gala VIP Pass](gala.html)";
     }
 
     // 9. Notices
@@ -459,9 +463,9 @@
         const items = liveNotices.slice(0, 5).map((n, idx) =>
           `${idx + 1}. **[${n.badge || "Circular"}] ${n.title}** (${n.date || "Current"})`
         ).join("\n");
-        return `📋 **Live Official Notices (${liveNotices.length} Total)**\n${items}\n• **Related Portals:** [Notices](notices.html) • [Events](events.html) • [Executive Council](board.html)`;
+        return `📋 **Live Official Notices (${liveNotices.length} Total)**\n${items}\n• **Related Portals:** [Notices](notices.html) • [Executive Council](board.html)`;
       }
-      return "📋 **Official Notices:** New Directorates for 2027 will be announced on **5th January 2027**.\n• **Related Portals:** [Notices](notices.html) • [Events](events.html)";
+      return "📋 **Official Notices:** New Directorates for 2027 will be announced on **5th January 2027**.\n• **Related Portals:** [Notices](notices.html)";
     }
 
     // 10. Gala Pass vs Events
@@ -472,7 +476,7 @@
         `• **Date & Time:** Thursday, 10 December 2026 • 04:30 PM IST Onwards`,
         `• **Venue:** Sahastradhara Road, Dehradun, Uttarakhand – 248013`,
         `• **Dress Code:** Formal / Traditional / Black & Gold`,
-        `• **Related Portals:** [Gala Portal](gala.html) • [Events](events.html) • [Verify](verify.html)`
+        `• **Related Portals:** [Gala Portal](gala.html) • [Verify](verify.html)`
       ].join("\n");
     }
     if (/(event|events|showreel|workshop|schedule)/i.test(q)) {
@@ -481,9 +485,9 @@
         const items = liveEvents.slice(0, 5).map((ev, idx) =>
           `${idx + 1}. **${ev.title}** (${ev.date || ""} • ${(ev.phase || "Upcoming").toUpperCase()})`
         ).join("\n");
-        return `📅 **Live Events Schedule**\n${items}\n• **Related Portals:** [Events](events.html) • [Notices](notices.html) • [Gala Portal](gala.html)`;
+        return `📅 **Live Events Schedule**\n${items}\n• **Related Portals:** [Notices](notices.html) • [Gala Portal](gala.html)`;
       }
-      return "📅 **Events:** Live Ongoing, Closed, and Upcoming events are listed on [Events](events.html).\n• **Related Portals:** [Events](events.html) • [Notices](notices.html)";
+      return "📅 **Events:** Live Ongoing, Closed, and Upcoming events are listed on [Notices](notices.html).\n• **Related Portals:** [Notices](notices.html)";
     }
 
     // 11. Certifications
@@ -517,7 +521,7 @@
     );
     if (matchingNotice) {
       setTopicMemory("Notice Match");
-      return `📋 **Matching Notice:** **${matchingNotice.title}** (${matchingNotice.badge || "Circular"} • ${matchingNotice.date || ""})\n${String(matchingNotice.body || "").slice(0, 220)}...\n• **Related Portals:** [Notices](notices.html) • [Events](events.html)`;
+      return `📋 **Matching Notice:** **${matchingNotice.title}** (${matchingNotice.badge || "Circular"} • ${matchingNotice.date || ""})\n${String(matchingNotice.body || "").slice(0, 220)}...\n• **Related Portals:** [Notices](notices.html)`;
     }
 
     const matchingEvent = liveEvents.find(ev =>
@@ -525,7 +529,7 @@
     );
     if (matchingEvent) {
       setTopicMemory("Event Match");
-      return `📅 **Matching Event:** **${matchingEvent.title}** (${matchingEvent.date || ""} • ${(matchingEvent.phase || "").toUpperCase()}) — ${matchingEvent.venue || "Dehradun"}\n• **Related Portals:** [Events](events.html) • [Notices](notices.html)`;
+      return `📅 **Matching Event:** **${matchingEvent.title}** (${matchingEvent.date || ""} • ${(matchingEvent.phase || "").toUpperCase()}) — ${matchingEvent.venue || "Dehradun"}\n• **Related Portals:** [Notices](notices.html)`;
     }
 
     return `No direct match found on this site for **"${qRaw}"**. Please enter a specific keyword such as \`Chairperson\`, \`Vice Chairperson\`, \`President\`, \`FEA-ED2322\`, \`Address\`, \`Notices\`, \`Events\`, \`Gala\`, or \`Charter\`.`;

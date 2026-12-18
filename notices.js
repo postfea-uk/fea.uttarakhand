@@ -76,15 +76,14 @@ document.addEventListener("DOMContentLoaded", () => {
             { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)" },
             { name: "Narendra Negi", role: "Director of Founding & Policy" },
             { name: "Ronish", role: "Director of Operations" },
-            { name: "Sunita Dandriyal", role: "Director of Council Coordination" },
-            { name: "Mallika Arora", role: "Director of Member Standards" },
             { name: "Sneha Rana", role: "Director of Outreach & Programs" },
-            { name: "Sumit", role: "Director of Governance & FEA Office" },
-            { name: "Hemchand Pandey", role: "Director of Regional Chapters" },
             { name: "Priya Rawat", role: "Director of Legal & Rights Governance" },
-            { name: "Rohit Chauhan", role: "Director of Registry & Member Affairs" },
-            { name: "Vivek Singh", role: "Director of Events & Gala Operations" },
-            { name: "Neha Karki", role: "Director of Public Relations & Partnerships" }
+            { name: "Devansh Bhatt", role: "Director of Editing Craft & Finishing" },
+            { name: "Sarthak", role: "Director of Cinematics" },
+            { name: "Arjun Bisht", role: "Director of CGI" },
+            { name: "Prashant", role: "Director of Motion" },
+            { name: "Aryan", role: "Director of GFX" },
+            { name: "Ritika Nautiyal", role: "Director of Graphic Craft & Visual Identity" }
         ],
         "Core Committee": [
             { name: "Narendra Negi", role: "President" },
