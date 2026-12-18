@@ -579,7 +579,8 @@
             color: #fde68a !important;
         }
         .admin-hub-card.active p {
-            color: #e2e8f0 !important;
+            color: #f8fafc !important;
+            opacity: 0.92;
         }
         .admin-hub-card .hub-cta {
             margin-top: 10px;
@@ -788,23 +789,9 @@
         <section id="admin-login-section">
             <div class="admin-white-login-card">
                 <h2>Official Admin Login</h2>
-                <p style="color: #92400e; font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;">Select your wing and enter your authorized credentials</p>
+                <p style="color: #92400e; font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;">Enter your authorized Login ID and Passcode</p>
 
                 <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 15px;">
-                    <div>
-                        <label class="admin-field-label">Admin Wing</label>
-                        <select id="admin-role-select" class="glass-input" required>
-                            <option value="" disabled selected>Select Admin Category</option>
-                            <option value="Board of Directors">0. Executive Council</option>
-                            <option value="Core Committee">1. Core Committee Member</option>
-                            <option value="Editorial Directorate">2. Editorial Directorate</option>
-                            <option value="Graphic Designer">3. Creative Directorate (GD)</option>
-                            <option value="Audio & Sound Directorate">4. Audio & Sound Directorate (SD)</option>
-                            <option value="VFX, CGI & Motion Directorate">5. VFX, CGI & Motion Directorate (VX)</option>
-                            <option value="Editing Craft & Finishing Directorate">6. Editing Craft &amp; Finishing Directorate (EC)</option>
-                            <option value="Graphic Craft & Visual Identity Directorate">7. Graphic Craft &amp; Visual Identity Directorate (GC)</option>
-                        </select>
-                    </div>
 
                     <div>
                         <label class="admin-field-label">Admin Login ID</label>
@@ -880,6 +867,14 @@
                             <h4>🛡️ Authority Tiers &amp; Permissions</h4>
                             <p>View Executive Council, Core Committee, Directorate Admin, and Member access permissions.</p>
                             <span class="hub-cta">Open Access Matrix →</span>
+                        </div>
+
+
+                        <div class="admin-hub-card" data-open-panel="admin-idgen-tab-card" style="border-left-color: #0b3b4c;">
+                            <span class="admin-hub-card-num">07</span>
+                            <h4>🪪 2027 Member ID Pass Generator</h4>
+                            <p>Generate &amp; download official 2027 Member ID cards (logo, designation, rosette badges &amp; 3 signatories) using single ID pass lookup.</p>
+                            <span class="hub-cta">Open 2027 ID Generator →</span>
                         </div>
 
                         <div class="admin-hub-card" data-open-panel="admin-audit-log-card" style="border-left-color: #dc2626;">
@@ -1399,7 +1394,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "Audio & Sound Directorate": "sd@fea.in",
         "VFX, CGI & Motion Directorate": "vx@fea.in",
         "Editing Craft & Finishing Directorate": "ec@fea.in",
-        "Graphic Craft & Visual Identity Directorate": "gc@fea.in"
+        "Graphic Craft & Visual Identity Directorate": "gc@fea.in",
     };
     const EMAIL_TO_WING = {
         "bod@fea.in": "Board of Directors",
@@ -1409,7 +1404,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "sd@fea.in": "Audio & Sound Directorate",
         "vx@fea.in": "VFX, CGI & Motion Directorate",
         "ec@fea.in": "Editing Craft & Finishing Directorate",
-        "gc@fea.in": "Graphic Craft & Visual Identity Directorate"
+        "gc@fea.in": "Graphic Craft & Visual Identity Directorate",
     };
 
     const loginSection = document.getElementById("admin-login-section");
@@ -1769,7 +1764,36 @@ document.addEventListener("DOMContentLoaded", () => {
             subscribeNoticesFeed();
             subscribeCustomCertsFeed();
             renderAuditLog();
-            if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
+            
+            const isMemberOnly = session.wing === "Member ID Pass";
+            const hubCards = document.querySelectorAll("#admin-hub-cards-grid .admin-hub-card");
+            hubCards.forEach(hc => {
+                const target = hc.getAttribute("data-open-panel");
+                if (isMemberOnly) {
+                    const allowed = target === "admin-idgen-tab-card" || target === "admin-authority-matrix-card";
+                    hc.style.display = allowed ? "" : "none";
+                } else {
+                    hc.style.display = "";
+                }
+            });
+            const quickBar = document.querySelector("#admin-hub-selector-card > div[style*='border-bottom']");
+            if (quickBar) quickBar.style.display = isMemberOnly ? "none" : "flex";
+            if (ribbonSubtitle && isMemberOnly) {
+                ribbonSubtitle.innerText = "Member ID Pass Access — Only 05 Authority Tiers & Permissions and 07 2027 Member ID Pass Generator are accessible.";
+            }
+            if (isMemberOnly) {
+                document.getElementById("admin-notice-sched-editor")?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-assoc-cert-editor")?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-ind-cert-editor")?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-issue-mcert-card")?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-audit-log-card")?.classList.add("admin-panel-hidden");
+            }
+
+            if (session.wing === "Member ID Pass") {
+                permTag.innerText = "ID PASS ONLY";
+                permDesc.innerText = "Member ID Pass access: Generate 2027 Member ID Cards and view Authority Tiers & Permissions.";
+                if (ribbonSubtitle) ribbonSubtitle.innerText = "Member ID Pass Access — Only 05 Authority Tiers & Permissions and 07 2027 Member ID Pass Generator are accessible.";
+            } else if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
                 permTag.innerText = "FULL ACCESS";
                 permDesc.innerText = `${wingLabel} access: Publish new notices, schedule/shift dates, and edit or delete notices from ANY wing.`;
                 if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Full Access Active — Notice Board, Date Scheduling/Shifting, Member Lookup & Audit Trail.`;
@@ -2170,14 +2194,13 @@ document.addEventListener("DOMContentLoaded", () => {
     loginForm?.addEventListener("submit", async (e) => {
         e.preventDefault();
         loginError.style.display = "none";
-        const wing = document.getElementById("admin-role-select").value;
         let enteredId = document.getElementById("admin-id-input").value.trim().toLowerCase();
         const enteredPass = passInput.value.trim();
 
         if (!enteredId.includes("@")) enteredId += "@fea.in";
 
-        if (WING_EMAILS[wing] !== enteredId) {
-            loginError.innerText = `Admin ID (${enteredId}) does not match ${wing}.`;
+        if (!EMAIL_TO_WING[enteredId]) {
+            loginError.innerText = `Unrecognized Admin Login ID (${enteredId}).`;
             loginError.style.display = "block";
             return;
         }
@@ -2185,8 +2208,8 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
             await initFirebaseSDK();
             const cred = await fbMods.signInWithEmailAndPassword(fbAuthInstance, enteredId, enteredPass);
-            const email = cred?.user?.email || enteredId;
-            const resolvedWing = EMAIL_TO_WING[email] || wing;
+            const email = (cred?.user?.email || enteredId).toLowerCase();
+            const resolvedWing = EMAIL_TO_WING[email];
             localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ wing: resolvedWing, id: email }));
             loginForm.reset();
             passInput.type = "password";
@@ -2219,8 +2242,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (user && user.email && EMAIL_TO_WING[user.email.toLowerCase()]) {
                     const w = EMAIL_TO_WING[user.email.toLowerCase()];
                     localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ wing: w, id: user.email }));
+                    renderAdminState();
                 }
-                renderAdminState();
             });
         } catch (err) {}
     })();
@@ -2464,6 +2487,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const panelIds = [
+    "admin-idgen-tab-card",
     "admin-notice-sched-editor",
     "admin-assoc-cert-editor",
     "admin-ind-cert-editor",
@@ -2480,6 +2504,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openPanel(panelId, scroll = true) {
+    try {
+      const sess = JSON.parse(localStorage.getItem("fea_2026_admin_session") || "null");
+      if (sess && sess.wing === "Member ID Pass") {
+        const allowedPanels = ["admin-idgen-tab-card", "admin-authority-matrix-card"];
+        if (!allowedPanels.includes(panelId)) return;
+      }
+    } catch (e) {}
     const target = document.getElementById(panelId);
     if (!target) return;
     hideAllPanels();
@@ -2518,5 +2549,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script src="fea-badges-idcard.js?v=5"></script>
+<script src="fea-id-generator-2027.js?v=1"></script>
 </body>
 </html>

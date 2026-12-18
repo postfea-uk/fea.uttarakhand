@@ -8,9 +8,9 @@
     "id": "FEA-SD1995",
     "role": "BGM Composer",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Original Film Scores",
     "badges": [
-      "Audio & Sound Mastering"
+      "Original Film Scores"
     ],
     "level": "Tier II",
     "levels": [
@@ -21,9 +21,9 @@
     "id": "FEA-EC5410",
     "role": "Sync Integrator",
     "directorate": "Editing Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Sound Sync & Mix",
     "badges": [
-      "Narrative Editorial"
+      "Sound Sync & Mix"
     ],
     "level": "Tier III",
     "levels": [
@@ -34,9 +34,9 @@
     "id": "FEA-FX7560",
     "role": "Template Artist",
     "directorate": "GFX Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Template Artist",
     "badges": [
-      "Narrative Editorial"
+      "Template Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -47,9 +47,9 @@
     "id": "FEA-ED3829",
     "role": "Conform Lead",
     "directorate": "Editorial Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "RAW Conform & DCP",
     "badges": [
-      "Post Finishing & QC"
+      "RAW Conform & DCP"
     ],
     "level": "Tier II",
     "levels": [
@@ -60,9 +60,9 @@
     "id": "FEA-CN7175",
     "role": "Lens & Framing",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Lens & Framing",
     "badges": [
-      "Narrative Editorial"
+      "Lens & Framing"
     ],
     "level": "Tier III",
     "levels": [
@@ -73,9 +73,9 @@
     "id": "FEA-CG3790",
     "role": "Texture Artist",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "PBR 3D Texturing",
     "badges": [
-      "CGI & LookDev"
+      "PBR 3D Texturing"
     ],
     "level": "Tier III",
     "levels": [
@@ -86,9 +86,9 @@
     "id": "FEA-GD8224",
     "role": "Layout Designer",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Editorial Grids & Decks",
     "badges": [
-      "Key Art & Identity"
+      "Editorial Grids & Decks"
     ],
     "level": "Tier III",
     "levels": [
@@ -99,9 +99,9 @@
     "id": "FEA-VX3716",
     "role": "Nuke Artist",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "Nuke Artist",
     "badges": [
-      "VFX Compositing"
+      "Nuke Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -112,9 +112,9 @@
     "id": "FEA-ED5648",
     "role": "Lead Editor",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Narrative Assembly",
     "badges": [
-      "Narrative Editorial"
+      "Narrative Assembly"
     ],
     "level": "Tier II",
     "levels": [
@@ -125,9 +125,9 @@
     "id": "FEA-GC4777",
     "role": "Pre-Press Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Print & Pre-Press",
     "badges": [
-      "Narrative Editorial"
+      "Print & Pre-Press"
     ],
     "level": "Tier II",
     "levels": [
@@ -138,9 +138,9 @@
     "id": "FEA-MT7209",
     "role": "Sting Designer",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Sting Designer",
     "badges": [
-      "Motion Choreography"
+      "Sting Designer"
     ],
     "level": "Tier III",
     "levels": [
@@ -151,9 +151,9 @@
     "id": "FEA-MT6082",
     "role": "Keyframe Artist",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Keyframe Artist",
     "badges": [
-      "Motion Choreography"
+      "Keyframe Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -164,9 +164,9 @@
     "id": "FEA-ED5554",
     "role": "Promo Lead",
     "directorate": "Editorial Directorate",
-    "badge": "Trailer & Promo Cuts",
+    "badge": "Trailers & Teasers",
     "badges": [
-      "Trailer & Promo Cuts"
+      "Trailers & Teasers"
     ],
     "level": "Tier II",
     "levels": [
@@ -177,39 +177,39 @@
     "id": "FEA-CG1066",
     "role": "CGI Lead",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "3D CGI & Environments",
     "badges": [
-      "Executive Council",
-      "CGI & LookDev"
+      "3D CGI & Environments",
+      "3D Pipeline Mentorship"
     ],
-    "level": "Tier II",
+    "level": "Tier I",
     "levels": [
       "Tier I",
-      "Tier II"
+      "Tier I"
     ]
   },
   "Aryan": {
     "id": "FEA-FX6026",
     "role": "GFX Lead",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "Dynamic Motion Graphics",
     "badges": [
-      "Executive Council",
-      "Broadcast GFX"
+      "Dynamic Motion Graphics",
+      "GFX Templates"
     ],
-    "level": "Tier II",
+    "level": "Tier I",
     "levels": [
       "Tier I",
-      "Tier II"
+      "Tier I"
     ]
   },
   "Aryan Semwal": {
     "id": "FEA-GC4928",
     "role": "Key Art Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Key Art & Posters",
     "badges": [
-      "Key Art & Identity"
+      "Key Art & Posters"
     ],
     "level": "Tier II",
     "levels": [
@@ -220,9 +220,9 @@
     "id": "FEA-MT3999",
     "role": "Transition Lead",
     "directorate": "Motion Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Transition Lead",
     "badges": [
-      "Narrative Editorial"
+      "Transition Lead"
     ],
     "level": "Tier II",
     "levels": [
@@ -233,9 +233,9 @@
     "id": "FEA-ED6999",
     "role": "Post Supervisor",
     "directorate": "Editorial Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Workflow Architecture",
     "badges": [
-      "Post Finishing & QC"
+      "Workflow Architecture"
     ],
     "level": "Tier II",
     "levels": [
@@ -246,9 +246,9 @@
     "id": "FEA-VX4987",
     "role": "Cleanup Artist",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "Cleanup Artist",
     "badges": [
-      "VFX Compositing"
+      "Cleanup Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -259,10 +259,10 @@
     "id": "FEA-EC5993",
     "role": "Cut Director",
     "directorate": "Editing Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Editing Craft Pillars",
     "badges": [
-      "Executive Council",
-      "Narrative Editorial"
+      "Editing Craft Pillars",
+      "Finishing Pipeline"
     ],
     "level": "Tier I",
     "levels": [
@@ -274,9 +274,9 @@
     "id": "FEA-SD7067",
     "role": "Foley Artist",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Organic Foley Craft",
     "badges": [
-      "Audio & Sound Mastering"
+      "Organic Foley Craft"
     ],
     "level": "Tier III",
     "levels": [
@@ -287,9 +287,9 @@
     "id": "FEA-CN4327",
     "role": "Virtual Stage Lead",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "UE5 Virtual Sets",
     "badges": [
-      "Narrative Editorial"
+      "UE5 Virtual Sets"
     ],
     "level": "Tier II",
     "levels": [
@@ -300,9 +300,9 @@
     "id": "FEA-GD4475",
     "role": "Design Lead",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Design Asset Vault",
     "badges": [
-      "Key Art & Identity"
+      "Design Asset Vault"
     ],
     "level": "Tier II",
     "levels": [
@@ -313,9 +313,9 @@
     "id": "FEA-MT7672",
     "role": "Title Motion Lead",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Title Card Motion",
     "badges": [
-      "Motion Choreography"
+      "Title Card Motion"
     ],
     "level": "Tier II",
     "levels": [
@@ -326,9 +326,9 @@
     "id": "FEA-CN9643",
     "role": "Pre-Viz Lead",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "3D Pre-Viz Animatics",
     "badges": [
-      "Narrative Editorial"
+      "3D Pre-Viz Animatics"
     ],
     "level": "Tier II",
     "levels": [
@@ -339,9 +339,9 @@
     "id": "FEA-FX2768",
     "role": "Data Visuals",
     "directorate": "GFX Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Data Visuals",
     "badges": [
-      "Narrative Editorial"
+      "Data Visuals"
     ],
     "level": "Tier III",
     "levels": [
@@ -352,9 +352,9 @@
     "id": "FEA-CG3816",
     "role": "3D Modeler",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "3D Modeler",
     "badges": [
-      "CGI & LookDev"
+      "3D Modeler"
     ],
     "level": "Tier III",
     "levels": [
@@ -365,9 +365,9 @@
     "id": "FEA-FX7324",
     "role": "Title Card GFX",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "Title Card GFX",
     "badges": [
-      "Broadcast GFX"
+      "Title Card GFX"
     ],
     "level": "Tier III",
     "levels": [
@@ -378,9 +378,9 @@
     "id": "FEA-CG8933",
     "role": "Shader Artist",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "Procedural PBR Shaders",
     "badges": [
-      "CGI & LookDev"
+      "Procedural PBR Shaders"
     ],
     "level": "Tier III",
     "levels": [
@@ -391,9 +391,9 @@
     "id": "FEA-VX3310",
     "role": "AI VFX Lead",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "AI & ComfyUI Pipelines",
     "badges": [
-      "VFX Compositing"
+      "AI & ComfyUI Pipelines"
     ],
     "level": "Tier II",
     "levels": [
@@ -404,9 +404,9 @@
     "id": "FEA-MT1278",
     "role": "Kinetic Type Lead",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Motion Titles & Type",
     "badges": [
-      "Motion Choreography"
+      "Motion Titles & Type"
     ],
     "level": "Tier II",
     "levels": [
@@ -417,9 +417,9 @@
     "id": "FEA-CC9385",
     "role": "Joint Secretary",
     "directorate": "Core Committee",
-    "badge": "Regional Chapters",
+    "badge": "Kumaon Chapter Growth",
     "badges": [
-      "Regional Chapters"
+      "Kumaon Chapter Growth"
     ],
     "level": "Tier I",
     "levels": [
@@ -430,9 +430,9 @@
     "id": "FEA-EC6265",
     "role": "Conform Lead",
     "directorate": "Editing Craft Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Cut-to-Color Conform",
     "badges": [
-      "Post Finishing & QC"
+      "Cut-to-Color Conform"
     ],
     "level": "Tier II",
     "levels": [
@@ -443,9 +443,9 @@
     "id": "FEA-FX2823",
     "role": "HUD Designer",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "HUD Designer",
     "badges": [
-      "Broadcast GFX"
+      "HUD Designer"
     ],
     "level": "Tier III",
     "levels": [
@@ -456,9 +456,9 @@
     "id": "FEA-SD5379",
     "role": "Mastering Lead",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "LUFS Loudness Mastering",
     "badges": [
-      "Audio & Sound Mastering"
+      "LUFS Loudness Mastering"
     ],
     "level": "Tier II",
     "levels": [
@@ -469,9 +469,9 @@
     "id": "FEA-GC3963",
     "role": "Type Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Typography & Lettering",
     "badges": [
-      "Key Art & Identity"
+      "Typography & Lettering"
     ],
     "level": "Tier II",
     "levels": [
@@ -482,9 +482,9 @@
     "id": "FEA-CN4912",
     "role": "Animatics Editor",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Animatics Editor",
     "badges": [
-      "Narrative Editorial"
+      "Animatics Editor"
     ],
     "level": "Tier III",
     "levels": [
@@ -495,9 +495,9 @@
     "id": "FEA-CC4377",
     "role": "Secretary",
     "directorate": "Core Committee",
-    "badge": "Governance & Policy",
+    "badge": "Office & Records Governance",
     "badges": [
-      "Governance & Policy"
+      "Office & Records Governance"
     ],
     "level": "Tier I",
     "levels": [
@@ -508,9 +508,9 @@
     "id": "FEA-CN9140",
     "role": "Shot Planner",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Storyboards & Animatics",
     "badges": [
-      "Narrative Editorial"
+      "Storyboards & Animatics"
     ],
     "level": "Tier III",
     "levels": [
@@ -521,9 +521,9 @@
     "id": "FEA-EC6712",
     "role": "Pacing Editor",
     "directorate": "Editing Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Narrative Cut & Pacing",
     "badges": [
-      "Narrative Editorial"
+      "Narrative Cut & Pacing"
     ],
     "level": "Tier III",
     "levels": [
@@ -534,9 +534,9 @@
     "id": "FEA-VX7314",
     "role": "Matchmove Lead",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "3D Camera Matchmove",
     "badges": [
-      "VFX Compositing"
+      "3D Camera Matchmove"
     ],
     "level": "Tier II",
     "levels": [
@@ -547,9 +547,9 @@
     "id": "FEA-CG1349",
     "role": "LookDev Artist",
     "directorate": "CGI Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "LookDev Artist",
     "badges": [
-      "Narrative Editorial"
+      "LookDev Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -560,9 +560,9 @@
     "id": "FEA-VX1791",
     "role": "Deep Compositor",
     "directorate": "VFX Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Deep Compositor",
     "badges": [
-      "Narrative Editorial"
+      "Deep Compositor"
     ],
     "level": "Tier III",
     "levels": [
@@ -573,9 +573,9 @@
     "id": "FEA-GD3700",
     "role": "Calligrapher",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Regional Calligraphy",
     "badges": [
-      "Key Art & Identity"
+      "Regional Calligraphy"
     ],
     "level": "Tier III",
     "levels": [
@@ -586,9 +586,9 @@
     "id": "FEA-MT4859",
     "role": "2D Animator",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "2D Animator",
     "badges": [
-      "Motion Choreography"
+      "2D Animator"
     ],
     "level": "Tier III",
     "levels": [
@@ -599,9 +599,9 @@
     "id": "FEA-SD2250",
     "role": "Wing Director",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Audio Directorate Launch",
     "badges": [
-      "Audio & Sound Mastering"
+      "Audio Directorate Launch"
     ],
     "level": "Tier I",
     "levels": [
@@ -612,9 +612,9 @@
     "id": "FEA-GC3647",
     "role": "Grid Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Editorial Grid Layout",
     "badges": [
-      "Narrative Editorial"
+      "Editorial Grid Layout"
     ],
     "level": "Tier II",
     "levels": [
@@ -625,9 +625,9 @@
     "id": "FEA-SD2541",
     "role": "Surround Mixer",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "5.1 / 7.1 Surround Mix",
     "badges": [
-      "Audio & Sound Mastering"
+      "5.1 / 7.1 Surround Mix"
     ],
     "level": "Tier II",
     "levels": [
@@ -638,9 +638,9 @@
     "id": "FEA-VX5762",
     "role": "Paint & Prep",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "Paint & Prep",
     "badges": [
-      "VFX Compositing"
+      "Paint & Prep"
     ],
     "level": "Tier III",
     "levels": [
@@ -651,9 +651,9 @@
     "id": "FEA-ED3388",
     "role": "Docu Editor",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Documentary Restoration",
     "badges": [
-      "Narrative Editorial"
+      "Documentary Restoration"
     ],
     "level": "Tier III",
     "levels": [
@@ -664,9 +664,9 @@
     "id": "FEA-CG3975",
     "role": "Rigging Artist",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "Rigging Artist",
     "badges": [
-      "CGI & LookDev"
+      "Rigging Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -677,9 +677,9 @@
     "id": "FEA-EC3682",
     "role": "DI Finishing Lead",
     "directorate": "Editing Craft Directorate",
-    "badge": "DI & Color Grading",
+    "badge": "DI Color Finishing",
     "badges": [
-      "DI & Color Grading"
+      "DI Color Finishing"
     ],
     "level": "Tier II",
     "levels": [
@@ -690,9 +690,9 @@
     "id": "FEA-MT9204",
     "role": "Promo Motion",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Promo Motion",
     "badges": [
-      "Motion Choreography"
+      "Promo Motion"
     ],
     "level": "Tier III",
     "levels": [
@@ -703,9 +703,9 @@
     "id": "FEA-ED8650",
     "role": "Supervising Editor",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Feature-Length Narrative Supervi",
     "badges": [
-      "Narrative Editorial"
+      "Feature-Length Narrative Supervi"
     ],
     "level": "Tier III",
     "levels": [
@@ -716,9 +716,9 @@
     "id": "FEA-GC1460",
     "role": "Campaign Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Campaign & Cover Art",
     "badges": [
-      "Narrative Editorial"
+      "Campaign & Cover Art"
     ],
     "level": "Tier II",
     "levels": [
@@ -729,24 +729,24 @@
     "id": "FEA-CC2951",
     "role": "President",
     "directorate": "Core Committee",
-    "badge": "Governance & Policy",
+    "badge": "Foundational Establishment",
     "badges": [
-      "Executive Council",
-      "Governance & Policy"
+      "Foundational Establishment",
+      "State Policy & Governance"
     ],
     "level": "Apex",
     "levels": [
       "Apex",
-      "Apex"
+      "Tier I"
     ]
   },
   "Neha Bisht": {
     "id": "FEA-CN9918",
     "role": "Storyboard Artist",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Storyboard Artist",
     "badges": [
-      "Narrative Editorial"
+      "Storyboard Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -757,9 +757,9 @@
     "id": "FEA-CC1041",
     "role": "PR Head",
     "directorate": "Core Committee",
-    "badge": "PR & Partnerships",
+    "badge": "Studio Partnerships",
     "badges": [
-      "PR & Partnerships"
+      "Studio Partnerships"
     ],
     "level": "Tier I",
     "levels": [
@@ -770,9 +770,9 @@
     "id": "FEA-ED2615",
     "role": "Assistant Editor",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Media Ingestion & Proxy Pipeline",
     "badges": [
-      "Narrative Editorial"
+      "Media Ingestion & Proxy Pipeline"
     ],
     "level": "Tier III",
     "levels": [
@@ -783,9 +783,9 @@
     "id": "FEA-FX5076",
     "role": "GFX QC Lead",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "GFX QC Lead",
     "badges": [
-      "Broadcast GFX"
+      "GFX QC Lead"
     ],
     "level": "Tier II",
     "levels": [
@@ -796,9 +796,9 @@
     "id": "FEA-ED4093",
     "role": "Associate Editor",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "High-Paced Commercial & Narrativ",
     "badges": [
-      "Narrative Editorial"
+      "High-Paced Commercial & Narrativ"
     ],
     "level": "Tier III",
     "levels": [
@@ -809,9 +809,9 @@
     "id": "FEA-CG2577",
     "role": "Groom & Cloth",
     "directorate": "CGI Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Groom & Cloth",
     "badges": [
-      "Narrative Editorial"
+      "Groom & Cloth"
     ],
     "level": "Tier III",
     "levels": [
@@ -822,9 +822,9 @@
     "id": "FEA-CG5796",
     "role": "FX Artist",
     "directorate": "CGI Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Houdini FX Simulations",
     "badges": [
-      "Narrative Editorial"
+      "Houdini FX Simulations"
     ],
     "level": "Tier III",
     "levels": [
@@ -835,9 +835,9 @@
     "id": "FEA-MT8973",
     "role": "3D Motion Lead",
     "directorate": "Motion Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "3D Motion Lead",
     "badges": [
-      "CGI & LookDev"
+      "3D Motion Lead"
     ],
     "level": "Tier II",
     "levels": [
@@ -848,9 +848,9 @@
     "id": "FEA-GC1947",
     "role": "Illustration Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Illustration & Concept",
     "badges": [
-      "Narrative Editorial"
+      "Illustration & Concept"
     ],
     "level": "Tier II",
     "levels": [
@@ -861,9 +861,9 @@
     "id": "FEA-CG8523",
     "role": "Houdini FX",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "Houdini FX",
     "badges": [
-      "CGI & LookDev"
+      "Houdini FX"
     ],
     "level": "Tier III",
     "levels": [
@@ -874,9 +874,9 @@
     "id": "FEA-ED4287",
     "role": "Post Producer",
     "directorate": "Editorial Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Post-Production Scheduling & Bud",
     "badges": [
-      "Post Finishing & QC"
+      "Post-Production Scheduling & Bud"
     ],
     "level": "Tier III",
     "levels": [
@@ -887,9 +887,9 @@
     "id": "FEA-CN9521",
     "role": "Scene Flow Lead",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Scene Flow Lead",
     "badges": [
-      "Narrative Editorial"
+      "Scene Flow Lead"
     ],
     "level": "Tier II",
     "levels": [
@@ -900,9 +900,9 @@
     "id": "FEA-FX5063",
     "role": "FUI Artist",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "FUI Artist",
     "badges": [
-      "Broadcast GFX"
+      "FUI Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -913,9 +913,9 @@
     "id": "FEA-FX8292",
     "role": "Lower-Thirds",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "Lower-Thirds",
     "badges": [
-      "Broadcast GFX"
+      "Lower-Thirds"
     ],
     "level": "Tier III",
     "levels": [
@@ -926,9 +926,9 @@
     "id": "FEA-ED7100",
     "role": "Asset Lead",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Plugin & LUT Resource Curation",
     "badges": [
-      "Narrative Editorial"
+      "Plugin & LUT Resource Curation"
     ],
     "level": "Tier II",
     "levels": [
@@ -939,24 +939,24 @@
     "id": "FEA-MT5078",
     "role": "Motion Lead",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Opening Title Motion",
     "badges": [
-      "Executive Council",
-      "Motion Choreography"
+      "Opening Title Motion",
+      "Keyframe Choreography"
     ],
-    "level": "Tier II",
+    "level": "Tier I",
     "levels": [
       "Tier I",
-      "Tier II"
+      "Tier I"
     ]
   },
   "Prateek Bisht": {
     "id": "FEA-VX9140",
     "role": "Plate Supervisor",
     "directorate": "VFX Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Plate Supervisor",
     "badges": [
-      "Post Finishing & QC"
+      "Plate Supervisor"
     ],
     "level": "Tier II",
     "levels": [
@@ -967,9 +967,9 @@
     "id": "FEA-EC5598",
     "role": "Promo Cut Lead",
     "directorate": "Editing Craft Directorate",
-    "badge": "Trailer & Promo Cuts",
+    "badge": "Trailers & Promo Cuts",
     "badges": [
-      "Trailer & Promo Cuts"
+      "Trailers & Promo Cuts"
     ],
     "level": "Tier II",
     "levels": [
@@ -980,9 +980,9 @@
     "id": "FEA-ED1519",
     "role": "DI Colorist",
     "directorate": "Editorial Directorate",
-    "badge": "DI & Color Grading",
+    "badge": "Theatrical DI Color Grading",
     "badges": [
-      "DI & Color Grading"
+      "Theatrical DI Color Grading"
     ],
     "level": "Tier II",
     "levels": [
@@ -993,10 +993,10 @@
     "id": "FEA-CC9042",
     "role": "Legal Head",
     "directorate": "Core Committee",
-    "badge": "Legal & Rights",
+    "badge": "Freelance Contract Charter",
     "badges": [
-      "Executive Council",
-      "Legal & Rights"
+      "Freelance Contract Charter",
+      "Workprint Security"
     ],
     "level": "Tier I",
     "levels": [
@@ -1008,9 +1008,9 @@
     "id": "FEA-GD3462",
     "role": "Concept Artist",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Concept Art & Moodboards",
     "badges": [
-      "Key Art & Identity"
+      "Concept Art & Moodboards"
     ],
     "level": "Tier III",
     "levels": [
@@ -1021,9 +1021,9 @@
     "id": "FEA-CN3598",
     "role": "Camera Blocking",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Camera Blocking",
     "badges": [
-      "Narrative Editorial"
+      "Camera Blocking"
     ],
     "level": "Tier III",
     "levels": [
@@ -1034,9 +1034,9 @@
     "id": "FEA-SD2128",
     "role": "Sound Designer",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Theatrical Soundscapes",
     "badges": [
-      "Audio & Sound Mastering"
+      "Theatrical Soundscapes"
     ],
     "level": "Tier III",
     "levels": [
@@ -1047,9 +1047,9 @@
     "id": "FEA-ED9244",
     "role": "Deputy Director",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Studio Pipeline Sync",
     "badges": [
-      "Narrative Editorial"
+      "Studio Pipeline Sync"
     ],
     "level": "Tier I",
     "levels": [
@@ -1060,9 +1060,9 @@
     "id": "FEA-ED9994",
     "role": "Colorist",
     "directorate": "Editorial Directorate",
-    "badge": "DI & Color Grading",
+    "badge": "Multi-Cam Shot Matching",
     "badges": [
-      "DI & Color Grading"
+      "Multi-Cam Shot Matching"
     ],
     "level": "Tier II",
     "levels": [
@@ -1073,10 +1073,10 @@
     "id": "FEA-GC3782",
     "role": "Wing Director",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Graphic Craft Pillars",
     "badges": [
-      "Executive Council",
-      "Narrative Editorial"
+      "Graphic Craft Pillars",
+      "Visual System Rules"
     ],
     "level": "Tier I",
     "levels": [
@@ -1088,9 +1088,9 @@
     "id": "FEA-ED3300",
     "role": "QC Lead",
     "directorate": "Editorial Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Master QC & Compliance",
     "badges": [
-      "Post Finishing & QC"
+      "Master QC & Compliance"
     ],
     "level": "Tier II",
     "levels": [
@@ -1101,9 +1101,9 @@
     "id": "FEA-CN9282",
     "role": "Continuity Lead",
     "directorate": "Cinematics Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "Continuity Lead",
     "badges": [
-      "Broadcast GFX"
+      "Continuity Lead"
     ],
     "level": "Tier II",
     "levels": [
@@ -1114,9 +1114,9 @@
     "id": "FEA-EC8508",
     "role": "LookDev Colorist",
     "directorate": "Editing Craft Directorate",
-    "badge": "DI & Color Grading",
+    "badge": "HDR / SDR LookDev",
     "badges": [
-      "DI & Color Grading"
+      "HDR / SDR LookDev"
     ],
     "level": "Tier II",
     "levels": [
@@ -1127,9 +1127,9 @@
     "id": "FEA-GD3332",
     "role": "Matte Painter",
     "directorate": "Creative Directorate",
-    "badge": "VFX Compositing",
+    "badge": "2.5D Matte Painting",
     "badges": [
-      "VFX Compositing"
+      "2.5D Matte Painting"
     ],
     "level": "Tier III",
     "levels": [
@@ -1140,9 +1140,9 @@
     "id": "FEA-CC8226",
     "role": "Registry Head",
     "directorate": "Core Committee",
-    "badge": "Registry & Audits",
+    "badge": "Verified Member IDs",
     "badges": [
-      "Registry & Audits"
+      "Verified Member IDs"
     ],
     "level": "Tier I",
     "levels": [
@@ -1153,9 +1153,9 @@
     "id": "FEA-VX8369",
     "role": "VFX Coordinator",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "VFX Coordinator",
     "badges": [
-      "VFX Compositing"
+      "VFX Coordinator"
     ],
     "level": "Tier III",
     "levels": [
@@ -1166,10 +1166,10 @@
     "id": "FEA-CC6234",
     "role": "Vice President",
     "directorate": "Core Committee",
-    "badge": "Operations & Charter",
+    "badge": "Commercial Pay Charter",
     "badges": [
-      "Executive Council",
-      "Operations & Charter"
+      "Commercial Pay Charter",
+      "Wing Operations"
     ],
     "level": "Tier I",
     "levels": [
@@ -1181,9 +1181,9 @@
     "id": "FEA-GD3598",
     "role": "Print Artist",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "CMYK Print Standards",
     "badges": [
-      "Key Art & Identity"
+      "CMYK Print Standards"
     ],
     "level": "Tier III",
     "levels": [
@@ -1194,9 +1194,9 @@
     "id": "FEA-MT3613",
     "role": "Rhythm Animator",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Rhythm Animator",
     "badges": [
-      "Motion Choreography"
+      "Rhythm Animator"
     ],
     "level": "Tier III",
     "levels": [
@@ -1207,9 +1207,9 @@
     "id": "FEA-GD8155",
     "role": "Brand Designer",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Social & Campaign Kits",
     "badges": [
-      "Key Art & Identity"
+      "Social & Campaign Kits"
     ],
     "level": "Tier III",
     "levels": [
@@ -1220,15 +1220,15 @@
     "id": "FEA-CN1480",
     "role": "Cinematics Lead",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Cinematic Framing",
     "badges": [
-      "Executive Council",
-      "Narrative Editorial"
+      "Cinematic Framing",
+      "Director-Editor Alignment"
     ],
-    "level": "Tier II",
+    "level": "Tier I",
     "levels": [
       "Tier I",
-      "Tier II"
+      "Tier I"
     ]
   },
   "Sarvesh Kushwaha": {
@@ -1237,7 +1237,7 @@
     "directorate": "Editorial Directorate",
     "badge": "VFX Supervision",
     "badges": [
-      "Executive Council",
+      "15,000+ Network Growth",
       "VFX Supervision"
     ],
     "level": "Apex",
@@ -1250,9 +1250,9 @@
     "id": "FEA-ED2251",
     "role": "Multi-Cam Lead",
     "directorate": "Editorial Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Live Multi-Cam Sync",
     "badges": [
-      "Narrative Editorial"
+      "Live Multi-Cam Sync"
     ],
     "level": "Tier II",
     "levels": [
@@ -1263,9 +1263,9 @@
     "id": "FEA-CG5975",
     "role": "CG Lighting Lead",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "HDRI Lighting & LookDev",
     "badges": [
-      "CGI & LookDev"
+      "HDRI Lighting & LookDev"
     ],
     "level": "Tier II",
     "levels": [
@@ -1276,9 +1276,9 @@
     "id": "FEA-GD4894",
     "role": "Retouch Artist",
     "directorate": "Creative Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Retouching & Masking",
     "badges": [
-      "Narrative Editorial"
+      "Retouching & Masking"
     ],
     "level": "Tier III",
     "levels": [
@@ -1302,24 +1302,24 @@
     "id": "FEA-GD5786",
     "role": "Creative Director",
     "directorate": "Creative Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Council Chair & Visuals",
     "badges": [
-      "Executive Council",
-      "Key Art & Identity"
+      "Council Chair & Visuals",
+      "Visual Identity & Key Art"
     ],
-    "level": "Apex",
+    "level": "Tier I",
     "levels": [
-      "Apex",
-      "Apex"
+      "Tier I",
+      "Tier I"
     ]
   },
   "Shreya Semwal": {
     "id": "FEA-SD9641",
     "role": "ADR Editor",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Dialogue & ADR Cleanup",
     "badges": [
-      "Audio & Sound Mastering"
+      "Dialogue & ADR Cleanup"
     ],
     "level": "Tier III",
     "levels": [
@@ -1330,9 +1330,9 @@
     "id": "FEA-GC9690",
     "role": "Identity Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Key Art & Identity",
+    "badge": "Brand Identity Systems",
     "badges": [
-      "Key Art & Identity"
+      "Brand Identity Systems"
     ],
     "level": "Tier II",
     "levels": [
@@ -1343,9 +1343,9 @@
     "id": "FEA-CN5777",
     "role": "Action Pre-Viz",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Action Pre-Viz",
     "badges": [
-      "Narrative Editorial"
+      "Action Pre-Viz"
     ],
     "level": "Tier III",
     "levels": [
@@ -1356,9 +1356,9 @@
     "id": "FEA-SD9684",
     "role": "Spatial Mixer",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Dolby Atmos Mixing",
     "badges": [
-      "Audio & Sound Mastering"
+      "Dolby Atmos Mixing"
     ],
     "level": "Tier II",
     "levels": [
@@ -1369,9 +1369,9 @@
     "id": "FEA-EC9544",
     "role": "Rhythm Editor",
     "directorate": "Editing Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Story & Rhythm Cuts",
     "badges": [
-      "Narrative Editorial"
+      "Story & Rhythm Cuts"
     ],
     "level": "Tier III",
     "levels": [
@@ -1382,9 +1382,9 @@
     "id": "FEA-FX3357",
     "role": "Screen UI Lead",
     "directorate": "GFX Directorate",
-    "badge": "Broadcast GFX",
+    "badge": "FUI & Screen Graphics",
     "badges": [
-      "Broadcast GFX"
+      "FUI & Screen Graphics"
     ],
     "level": "Tier II",
     "levels": [
@@ -1395,10 +1395,10 @@
     "id": "FEA-GD7626",
     "role": "Deputy Director",
     "directorate": "Creative Directorate",
-    "badge": "Creative Direction",
+    "badge": "Campaign Rollouts",
     "badges": [
-      "Executive Council",
-      "Creative Direction"
+      "Campaign Rollouts",
+      "Creative Pipeline"
     ],
     "level": "Tier I",
     "levels": [
@@ -1410,9 +1410,9 @@
     "id": "FEA-VX4420",
     "role": "Keying Artist",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "Keying Artist",
     "badges": [
-      "VFX Compositing"
+      "Keying Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -1423,9 +1423,9 @@
     "id": "FEA-CC2681",
     "role": "General Secretary",
     "directorate": "Core Committee",
-    "badge": "Office Governance",
+    "badge": "FEA Office Governance",
     "badges": [
-      "Office Governance"
+      "FEA Office Governance"
     ],
     "level": "Tier I",
     "levels": [
@@ -1436,9 +1436,9 @@
     "id": "FEA-VX6577",
     "role": "VFX Director",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "VFX Wing Architecture",
     "badges": [
-      "VFX Compositing"
+      "VFX Wing Architecture"
     ],
     "level": "Tier I",
     "levels": [
@@ -1449,9 +1449,9 @@
     "id": "FEA-MT1920",
     "role": "Logo Animator",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Logo Animator",
     "badges": [
-      "Motion Choreography"
+      "Logo Animator"
     ],
     "level": "Tier III",
     "levels": [
@@ -1462,9 +1462,9 @@
     "id": "FEA-CG6946",
     "role": "Render Engineer",
     "directorate": "CGI Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Render Engineer",
     "badges": [
-      "Narrative Editorial"
+      "Render Engineer"
     ],
     "level": "Tier III",
     "levels": [
@@ -1475,9 +1475,9 @@
     "id": "FEA-ED5382",
     "role": "Grading Lead",
     "directorate": "Editorial Directorate",
-    "badge": "DI & Color Grading",
+    "badge": "ACEScct & HDR Pipeline",
     "badges": [
-      "DI & Color Grading"
+      "ACEScct & HDR Pipeline"
     ],
     "level": "Tier II",
     "levels": [
@@ -1488,9 +1488,9 @@
     "id": "FEA-EC6503",
     "role": "Finishing QC",
     "directorate": "Editing Craft Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Master QC & Delivery",
     "badges": [
-      "Post Finishing & QC"
+      "Master QC & Delivery"
     ],
     "level": "Tier III",
     "levels": [
@@ -1501,9 +1501,9 @@
     "id": "FEA-VX6133",
     "role": "Roto Lead",
     "directorate": "VFX Directorate",
-    "badge": "VFX Compositing",
+    "badge": "Rotoscoping & Clean-Up",
     "badges": [
-      "VFX Compositing"
+      "Rotoscoping & Clean-Up"
     ],
     "level": "Tier II",
     "levels": [
@@ -1514,9 +1514,9 @@
     "id": "FEA-MT3591",
     "role": "Motion Finisher",
     "directorate": "Motion Directorate",
-    "badge": "Motion Choreography",
+    "badge": "Motion Finisher",
     "badges": [
-      "Motion Choreography"
+      "Motion Finisher"
     ],
     "level": "Tier III",
     "levels": [
@@ -1527,9 +1527,9 @@
     "id": "FEA-GD6708",
     "role": "Env Artist",
     "directorate": "Creative Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Environment Art",
     "badges": [
-      "Narrative Editorial"
+      "Environment Art"
     ],
     "level": "Tier III",
     "levels": [
@@ -1540,9 +1540,9 @@
     "id": "FEA-FX4951",
     "role": "Reel Graphics",
     "directorate": "GFX Directorate",
-    "badge": "Trailer & Promo Cuts",
+    "badge": "Reel Graphics",
     "badges": [
-      "Trailer & Promo Cuts"
+      "Reel Graphics"
     ],
     "level": "Tier III",
     "levels": [
@@ -1553,9 +1553,9 @@
     "id": "FEA-ED8671",
     "role": "Coordinator",
     "directorate": "Editorial Directorate",
-    "badge": "Post Finishing & QC",
+    "badge": "Timeline Versioning Control",
     "badges": [
-      "Post Finishing & QC"
+      "Timeline Versioning Control"
     ],
     "level": "Tier III",
     "levels": [
@@ -1566,9 +1566,9 @@
     "id": "FEA-CN6610",
     "role": "Layout Artist",
     "directorate": "Cinematics Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Layout Artist",
     "badges": [
-      "Narrative Editorial"
+      "Layout Artist"
     ],
     "level": "Tier III",
     "levels": [
@@ -1579,9 +1579,9 @@
     "id": "FEA-VX9840",
     "role": "Compositor Lead",
     "directorate": "VFX Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Nuke Node Compositing",
     "badges": [
-      "Narrative Editorial"
+      "Nuke Node Compositing"
     ],
     "level": "Tier II",
     "levels": [
@@ -1592,9 +1592,9 @@
     "id": "FEA-CC4931",
     "role": "Events Head",
     "directorate": "Core Committee",
-    "badge": "Events & Gala",
+    "badge": "Awards Gala Execution",
     "badges": [
-      "Events & Gala"
+      "Awards Gala Execution"
     ],
     "level": "Tier I",
     "levels": [
@@ -1605,9 +1605,9 @@
     "id": "FEA-SD7857",
     "role": "Location Sound",
     "directorate": "Audio & Sound Directorate",
-    "badge": "Audio & Sound Mastering",
+    "badge": "Location Sound & Sync",
     "badges": [
-      "Audio & Sound Mastering"
+      "Location Sound & Sync"
     ],
     "level": "Tier III",
     "levels": [
@@ -1618,9 +1618,9 @@
     "id": "FEA-GC7039",
     "role": "Composite Lead",
     "directorate": "Graphic Craft Directorate",
-    "badge": "Narrative Editorial",
+    "badge": "Photo Compositing",
     "badges": [
-      "Narrative Editorial"
+      "Photo Compositing"
     ],
     "level": "Tier II",
     "levels": [
@@ -1631,9 +1631,9 @@
     "id": "FEA-CG2703",
     "role": "Environment 3D",
     "directorate": "CGI Directorate",
-    "badge": "CGI & LookDev",
+    "badge": "Environment 3D",
     "badges": [
-      "CGI & LookDev"
+      "Environment 3D"
     ],
     "level": "Tier III",
     "levels": [
@@ -1706,7 +1706,7 @@
     };
 
     const st = levelStyles[level] || levelStyles["Tier II"];
-    const displayLabel = isCouncil ? "EXECUTIVE COUNCIL" : safeLabel;
+    const displayLabel = safeLabel;
 
     // Rosette / ribbon-tail seal SVG per level, with a clean readable banner strip across the center
     return `
