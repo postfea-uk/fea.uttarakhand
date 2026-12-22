@@ -504,6 +504,29 @@
             font-weight: 800;
         }
 
+
+        body.theme-home-vault .vault-main-stack > section {
+            width: 100%;
+            max-width: 100%;
+        }
+        body.theme-home-vault .dir-filter-toolbar {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body.theme-home-vault #home-vision-sec .about-grid {
+            max-width: 100% !important;
+        }
+
+
+        .card-hint-faded {
+            color: rgba(203, 213, 225, 0.62);
+            font-size: 0.78rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -607,7 +630,7 @@
                 <div class="about-grid">
                     <div class="about-box about-trigger" data-type="intro">
                         <h3>Overview</h3>
-                        <p>Established in 2021 on Sahastradhara Road, Dehradun, FEA Uttarakhand unites post-production artists across 13 districts.<br>Click to read the full overview covering FEA, our directorates, and the Executive Council.</p>
+                        <p>Established in 2021 on Sahastradhara Road, Dehradun, FEA Uttarakhand unites post-production artists across 13 districts.<br><span style="color:#64748b;opacity:0.75;font-size:0.76rem;font-style:italic;">(Click to read the full overview covering FEA, our directorates, and the Executive Council)</span></p>
                         <span class="notice-link">Full Overview ↗</span>
                     </div>
                     <div class="about-box about-trigger" data-type="mission">
@@ -623,32 +646,11 @@
                 </div>
             </section>
 
-            <!-- Quick Jump Strip in Related Directorate Sequence -->
-            <div style="max-width: 1520px; margin: 18px auto 10px; padding: 0 2.5%;">
-                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-radius: 14px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(212, 175, 55, 0.28);">
-                    <span style="font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #f6e27a;">Quick Jump:</span>
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                        <a href="board.html" style="text-decoration: none; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: #d4af37; color: #090d16;">Executive Council ↗</a>
-                        <a href="#committee" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Core Committee</a>
-                        <a href="#video-editing" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editorial</a>
-                        <a href="#editing-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Editing Craft</a>
-                        <a href="#audio-sound" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Audio &amp; Sound</a>
-                        <a href="#cinematics-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Cinematics</a>
-                        <a href="#vfx-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">VFX</a>
-                        <a href="#cgi-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">CGI</a>
-                        <a href="#motion-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Motion</a>
-                        <a href="#gfx-dir" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">GFX</a>
-                        <a href="#graphic-design" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Creative</a>
-                        <a href="#graphic-craft" style="text-decoration: none; font-size: 0.72rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);">Graphic Craft</a>
-                        </div>
-                </div>
-            </div>
-
             <!-- 1. CORE COMMITTEE -->
             <section id="committee">
                 <div class="section-header">
                     <h2>Core Committee</h2>
-                    <p class="directorate-work-summary">The Core Committee leads state-wide guild administration, policy representation, and member governance across all 13 districts of Uttarakhand. It oversees official records, contract and credit protection rules, and annual registry audits. It coordinates district chapters across Garhwal and Kumaon while managing workshops and events. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Core Committee leads state-wide guild administration, policy representation, and member governance across all 13 districts of Uttarakhand. It oversees official records, contract and credit protection rules, and annual registry audits. It coordinates district chapters across Garhwal and Kumaon while managing workshops and events. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -668,7 +670,7 @@
             <section id="video-editing">
                 <div class="section-header">
                     <h2>Editorial Directorate</h2>
-                    <p class="directorate-work-summary">The Editorial Directorate shapes raw camera footage into narrative feature cuts, trailers, promos, and documentary films. It manages proxy workflows, multi-cam syncing, timeline versioning, and DI color grading. It also handles timeline conform, delivery QC checks, and shared editing resources. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Editorial Directorate shapes raw camera footage into narrative feature cuts, trailers, promos, and documentary films. It manages proxy workflows, multi-cam syncing, timeline versioning, and DI color grading. It also handles timeline conform, delivery QC checks, and shared editing resources. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -697,7 +699,7 @@
             <section id="editing-craft">
                 <div class="section-header">
                     <h2>Editing Craft Directorate</h2>
-                    <p class="directorate-work-summary">The Editing Craft Directorate focuses on narrative pacing, rhythm assembly, DI color finishing, and look development. It manages EDL/XML conform roundtrips, promo cutdowns, and audio/title sync integration. It also ensures clean master exports before final theatrical or digital release. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Editing Craft Directorate focuses on narrative pacing, rhythm assembly, DI color finishing, and look development. It manages EDL/XML conform roundtrips, promo cutdowns, and audio/title sync integration. It also ensures clean master exports before final theatrical or digital release. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -720,7 +722,7 @@
             <section id="audio-sound">
                 <div class="section-header">
                     <h2>Audio &amp; Sound Directorate</h2>
-                    <p class="directorate-work-summary">The Audio &amp; Sound Directorate handles location sound capture, timecode sync, dialogue cleanup, and ADR recording. It creates layered soundscapes, organic foley effects, and original background scores for regional cinema. It also delivers surround mixing, spatial audio, and loudness-compliant mastering. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Audio &amp; Sound Directorate handles location sound capture, timecode sync, dialogue cleanup, and ADR recording. It creates layered soundscapes, organic foley effects, and original background scores for regional cinema. It also delivers surround mixing, spatial audio, and loudness-compliant mastering. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -740,7 +742,7 @@
             <section id="cinematics-dir">
                 <div class="section-header">
                     <h2>Cinematics Directorate</h2>
-                    <p class="directorate-work-summary">The Cinematics Directorate guides visual framing, shot composition, camera blocking, and scene flow. It develops storyboards, pre-visualization animatics, and 3D virtual stage layouts before principal photography. It aligns visual storytelling intent across camera and post teams. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Cinematics Directorate guides visual framing, shot composition, camera blocking, and scene flow. It develops storyboards, pre-visualization animatics, and 3D virtual stage layouts before principal photography. It aligns visual storytelling intent across camera and post teams. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -763,7 +765,7 @@
             <section id="vfx-dir">
                 <div class="section-header">
                     <h2>VFX Directorate</h2>
-                    <p class="directorate-work-summary">The VFX Directorate handles camera matchmove, planar tracking, rotoscoping, wire removal, and clean-plate prep. It integrates 3D renders, set extensions, and live-action plates through node-based compositing. It also applies AI-assisted visual and upscaling workflows. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The VFX Directorate handles camera matchmove, planar tracking, rotoscoping, wire removal, and clean-plate prep. It integrates 3D renders, set extensions, and live-action plates through node-based compositing. It also applies AI-assisted visual and upscaling workflows. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -786,7 +788,7 @@
             <section id="cgi-dir">
                 <div class="section-header">
                     <h2>CGI Directorate</h2>
-                    <p class="directorate-work-summary">The CGI Directorate builds 3D models, digital environments, PBR textures, and procedural shaders. It creates smoke, fire, snow, and particle simulations alongside HDRI lighting and look-development. It delivers clean CG passes ready for compositing integration. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The CGI Directorate builds 3D models, digital environments, PBR textures, and procedural shaders. It creates smoke, fire, snow, and particle simulations alongside HDRI lighting and look-development. It delivers clean CG passes ready for compositing integration. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -809,7 +811,7 @@
             <section id="motion-dir">
                 <div class="section-header">
                     <h2>Motion Directorate</h2>
-                    <p class="directorate-work-summary">The Motion Directorate designs animated opening titles, kinetic typography, and rhythmic motion sequences. It crafts smooth keyframe pacing, brand motion stings, and dynamic transition accents. It supports film openings, promos, and digital campaigns. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Motion Directorate designs animated opening titles, kinetic typography, and rhythmic motion sequences. It crafts smooth keyframe pacing, brand motion stings, and dynamic transition accents. It supports film openings, promos, and digital campaigns. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -832,7 +834,7 @@
             <section id="gfx-dir">
                 <div class="section-header">
                     <h2>GFX Directorate</h2>
-                    <p class="directorate-work-summary">The GFX Directorate creates broadcast graphics packages, lower-thirds, HUDs, and on-screen screen interfaces. It prepares reusable motion graphic templates and title cards for films, promos, and digital releases. It ensures clean visual legibility across widescreen and vertical formats. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The GFX Directorate creates broadcast graphics packages, lower-thirds, HUDs, and on-screen screen interfaces. It prepares reusable motion graphic templates and title cards for films, promos, and digital releases. It ensures clean visual legibility across widescreen and vertical formats. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -855,7 +857,7 @@
             <section id="graphic-design">
                 <div class="section-header">
                     <h2>Creative Directorate</h2>
-                    <p class="directorate-work-summary">The Creative Directorate leads theatrical key art, campaign posters, concept art, and visual moodboards. It develops regional script calligraphy, matte paintings, editorial layouts, and print-ready artwork. It sets cohesive visual standards across promotional and production materials. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Creative Directorate leads theatrical key art, campaign posters, concept art, and visual moodboards. It develops regional script calligraphy, matte paintings, editorial layouts, and print-ready artwork. It sets cohesive visual standards across promotional and production materials. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -878,7 +880,7 @@
             <section id="graphic-craft">
                 <div class="section-header">
                     <h2>Graphic Craft Directorate</h2>
-                    <p class="directorate-work-summary">The Graphic Craft Directorate specializes in poster composition, custom display typography, and brand identity systems. It produces multi-page editorial grids, digital illustrations, and composite photo-manipulated artwork. It also manages packaging layouts, CMYK pre-press specs, and title card styling. Click any card to view their full dossier and conferred titles.</p>
+                    <p class="directorate-work-summary">The Graphic Craft Directorate specializes in poster composition, custom display typography, and brand identity systems. It produces multi-page editorial grids, digital illustrations, and composite photo-manipulated artwork. It also manages packaging layouts, CMYK pre-press specs, and title card styling. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
                     <div class="divider"></div>
                 </div>
                 <div class="grid-container">
@@ -942,7 +944,7 @@
     <div id="site-modals"></div>
     <div id="site-footer"></div>
 
-    <script src="components.js?v=81"></script>
+    <script src="components.js?v=88"></script>
     <script src="script.js?v=209"></script>
 <script src="pwa.js?v=2"></script>
 <script>

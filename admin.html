@@ -730,7 +730,6 @@
             <li><a href="board.html">Executive Council</a></li>
             <li><a href="notices.html">Notices</a></li>
             <li><a href="voting.html">Voting 2026</a></li>
-            <li><a href="certifications.html">Certifications</a></li>
             <li><a href="verify.html">Verify</a></li>
             <li style="display:none;"></li>
             <li><a href="charter.html">Rules &amp; Charter</a></li>
@@ -830,7 +829,6 @@
                         <a href="notices.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">📋 Official Notice Board ↗</a>
                         <a href="voting.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🗳️ Voting 2026 Standings ↗</a>
                         <a href="gala.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🎟️ Gala VIP Pass Portal ↗</a>
-                        <a href="certifications.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🏅 Certifications Vault ↗</a>
                     </div>
 
                     <div class="admin-hub-cards" id="admin-hub-cards-grid">
@@ -841,21 +839,21 @@
                             <span class="hub-cta">Open Notices Panel →</span>
                         </div>
 
-                        <div class="admin-hub-card" data-open-panel="admin-assoc-cert-editor" style="border-left-color: #059669;">
+                        <div class="admin-hub-card" data-open-panel="admin-assoc-cert-editor" style="border-left-color: #059669;; display:none !important;">
                             <span class="admin-hub-card-num">02</span>
                             <h4>🏅 Association &amp; Wing Certificates</h4>
                             <p>Add new institutional certificates or edit any of the 750+ catalog certificates live.</p>
                             <span class="hub-cta">Open Certificates Panel →</span>
                         </div>
 
-                        <div class="admin-hub-card" data-open-panel="admin-ind-cert-editor" style="border-left-color: #0d3b4c;">
+                        <div class="admin-hub-card" data-open-panel="admin-ind-cert-editor" style="border-left-color: #0d3b4c;; display:none !important;">
                             <span class="admin-hub-card-num">03</span>
                             <h4>🪪 Edit Individual Certificates</h4>
                             <p>Search and edit any member's <code>FEA-CERT-2026/...</code> title, date, post, citation, or signatories.</p>
                             <span class="hub-cta">Open Individual Editor →</span>
                         </div>
 
-                        <div class="admin-hub-card" data-open-panel="admin-issue-mcert-card" style="border-left-color: #7c3aed;">
+                        <div class="admin-hub-card" data-open-panel="admin-issue-mcert-card" style="border-left-color: #7c3aed;; display:none !important;">
                             <span class="admin-hub-card-num">04</span>
                             <h4>➕ Issue New Member Certificate</h4>
                             <p>Create and publish a brand-new custom individual member certificate live via Firebase.</p>
@@ -959,7 +957,6 @@
                     <h3>Issue &amp; Manage Official Certificates</h3>
                     <p>Add new accreditations &amp; certificates (dates strictly up to today) with every detail covered and instant sync to the Certifications Vault.</p>
                     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
-                        <a href="certifications.html" class="glass-btn" style="text-align: center; text-decoration: none;">Open Certifications Vault ↗</a>
                     </div>
 
                     <form id="admin-add-cert-form" class="admin-mini-card" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
@@ -1013,7 +1010,7 @@
 
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
                             <div>
-                                <label class="admin-field-label">Spearheaded By (Lead Name) *</label>
+                                <label class="admin-field-label">Led By (Lead Name) *</label>
                                 <input type="text" id="cert-admin-lead" class="glass-input" placeholder="e.g. Sarvesh Kushwaha" required>
                             </div>
                             <div>
@@ -1378,7 +1375,7 @@
         <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
 </footer>
-<script src="components.js?v=81"></script>
+<script src="components.js?v=88"></script>
 <script src="script.js?v=107"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
