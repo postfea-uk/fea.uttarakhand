@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voting 2026 | FEA Uttarakhand Titles</title>
+    <title>2027 Winners | FEA Uttarakhand Titles</title>
     <link rel="icon" type="image/png" href="1000021500-modified.png">
     <meta property="og:title" content="Voting 2026 | FEA Uttarakhand Titles">
     <meta property="og:description" content="Official certified results across 35 post-production categories for the FEA Uttarakhand Titles 2026.">
@@ -229,7 +229,7 @@
             margin: 0 auto 80px;
             padding: 0 2.5%;
             display: grid;
-            grid-template-columns: 280px 1fr;
+            grid-template-columns: 1fr;
             gap: 24px;
             align-items: start;
         }
@@ -599,6 +599,283 @@
             color: #7e22ce !important;
             font-weight: 800 !important;
         }
+    
+        /* =========================================================
+           CLEAN FULL-WIDTH 2027 WINNERS CARDS GRID (NO FILTER SIDEBAR)
+           ========================================================= */
+        body.theme-voting .category-banners-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 20px !important;
+            padding: 0 !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+        }
+
+        body.theme-voting .category-banner-card {
+            position: relative !important;
+            min-height: 220px !important;
+            background: #ffffff !important;
+            border: 1.5px solid #e9d5ff !important;
+            border-top: 4px solid #9333ea !important;
+            border-left: 1.5px solid #e9d5ff !important;
+            border-radius: 16px !important;
+            padding: 20px 22px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            gap: 14px !important;
+            align-items: stretch !important;
+            color: #0f172a !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36) !important;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+        }
+
+        body.theme-voting .category-banner-card:hover {
+            transform: translateY(-4px) !important;
+            border-color: #c084fc !important;
+            background: #fcfaff !important;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(168, 85, 247, 0.24) !important;
+        }
+
+        body.theme-voting .category-banner-card .banner-bg-img {
+            opacity: 0.05 !important;
+            filter: grayscale(100%) !important;
+        }
+
+        body.theme-voting .category-banner-card::before {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 245, 255, 0.96) 100%) !important;
+        }
+
+        body.theme-voting .category-banner-card .corner-mark {
+            display: none !important;
+        }
+
+        body.theme-voting .banner-top-meta {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px !important;
+            margin: 0 !important;
+            padding-right: 0 !important;
+            padding-bottom: 10px !important;
+            border-right: none !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        body.theme-voting .banner-body {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 6px !important;
+            min-width: 0 !important;
+        }
+
+        body.theme-voting .banner-footer {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            text-align: left !important;
+            gap: 8px !important;
+            margin: 0 !important;
+            padding: 12px 0 0 !important;
+            border-left: none !important;
+            border-top: 1px solid #e2e8f0 !important;
+        }
+
+    
+        @media (max-width: 1050px) {
+            body.theme-voting .category-banners-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 680px) {
+            body.theme-voting .category-banners-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        .voting-closed-note {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #6b21a8;
+            background: #faf5ff;
+            border: 1px solid #e9d5ff;
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin-top: 8px;
+        }
+
+    
+        /* =========================================================
+           TOP-NOTCH OBSIDIAN SAPPHIRE & CHAMPAGNE GOLD THEME (v8)
+           ========================================================= */
+        body.theme-voting {
+            --bg-color: #040812;
+            --obsidian: #081226;
+            --obsidian-elevated: #0f1d3a;
+            --accent-gold: #e5b869;
+            --gold-light: #fef3c7;
+            --gold-mid: #c59b27;
+            --gold-deep: #8a6510;
+            --theme-rgb: 212, 175, 55;
+            background-color: #040812 !important;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.18), transparent 44%),
+                radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.16), transparent 46%),
+                radial-gradient(circle at 50% 100%, rgba(15, 29, 58, 0.72), transparent 55%),
+                linear-gradient(180deg, #071022 0%, #03060d 100%) !important;
+            color: #f8fafc;
+        }
+
+        body.theme-voting .archive-hero {
+            border-bottom: 1px solid rgba(229, 184, 105, 0.30) !important;
+        }
+
+        body.theme-voting .archive-kicker {
+            color: #6ee7b7 !important;
+            background: rgba(16, 185, 129, 0.14) !important;
+            border-color: rgba(110, 231, 183, 0.42) !important;
+        }
+
+        body.theme-voting .archive-hero h1 span {
+            background: linear-gradient(135deg, #fef3c7 0%, #e5b869 52%, #10b981 100%) !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+        }
+
+        body.theme-voting .archive-hero-sub {
+            color: #cbd5e1 !important;
+        }
+
+        body.theme-voting .archive-kpi {
+            background: linear-gradient(145deg, rgba(11, 23, 46, 0.92), rgba(7, 14, 29, 0.96)) !important;
+            border: 1px solid rgba(229, 184, 105, 0.42) !important;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42) !important;
+        }
+
+        body.theme-voting .archive-kpi strong {
+            color: #fde68a !important;
+        }
+
+        body.theme-voting .archive-kpi span {
+            color: #94a3b8 !important;
+        }
+
+        body.theme-voting .archive-kpi.kpi-closed {
+            background: linear-gradient(145deg, rgba(6, 44, 34, 0.92), rgba(4, 26, 20, 0.96)) !important;
+            border: 1.5px solid rgba(52, 211, 153, 0.55) !important;
+        }
+
+        body.theme-voting .archive-kpi.kpi-closed strong {
+            color: #6ee7b7 !important;
+        }
+
+        body.theme-voting .archive-kpi.kpi-closed span {
+            color: #d1fae5 !important;
+        }
+
+        body.theme-voting .apex-ribbon {
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%) !important;
+            border: 1.5px solid #e5b869 !important;
+            border-left: 5px solid #0f766e !important;
+        }
+
+        body.theme-voting .apex-ribbon-tag {
+            background: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #065f46 !important;
+        }
+
+        body.theme-voting .apex-ribbon .voting-countdown-bar {
+            background: #f8fafc !important;
+            border: 1.5px solid #cbd5e1 !important;
+        }
+
+        body.theme-voting .apex-ribbon .countdown-status-label {
+            color: #0f766e !important;
+        }
+
+        body.theme-voting .category-banner-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%) !important;
+            border: 1.5px solid #dbeafe !important;
+            border-top: 4px solid #c59b27 !important;
+            border-left: 1.5px solid #dbeafe !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38) !important;
+        }
+
+        body.theme-voting .category-banner-card::before {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.96) 100%) !important;
+        }
+
+        body.theme-voting .category-banner-card:hover {
+            border-color: #10b981 !important;
+            border-top-color: #0f766e !important;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 22px rgba(16, 185, 129, 0.22) !important;
+        }
+
+        body.theme-voting .banner-index-tag {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+            color: #fde68a !important;
+        }
+
+        body.theme-voting .banner-index-tag span {
+            color: #10b981 !important;
+        }
+
+        body.theme-voting .banner-voted-pill.sealed-pill {
+            background: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #065f46 !important;
+        }
+
+        body.theme-voting .category-banner-card:hover .banner-title {
+            color: #0f766e !important;
+        }
+
+        body.theme-voting .banner-votes-count strong,
+        body.theme-voting .pct-pill {
+            color: #0f766e !important;
+        }
+
+        body.theme-voting .vote-bar-fill {
+            background: linear-gradient(90deg, #0f766e 0%, #10b981 55%, #d4af37 100%) !important;
+        }
+
+        body.theme-voting .active-category-hero {
+            border: 1.5px solid #e5b869 !important;
+            border-left: 5px solid #0f766e !important;
+        }
+
+        body.theme-voting .active-category-hero .banner-dir-tag {
+            background: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #065f46 !important;
+        }
+
+        body.theme-voting .active-category-hero .live-indicator {
+            border-color: #e5b869 !important;
+        }
+
+        body.theme-voting .active-category-hero .live-indicator strong {
+            color: #0f766e !important;
+        }
+
+        body.theme-voting .nominee-card.leader-card {
+            border-color: #c59b27 !important;
+            border-left: 5px solid #0f766e !important;
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%) !important;
+        }
+
+    
+        body.theme-voting .category-banner-card,
+        body.theme-voting .winner-only-card {
+            cursor: default !important;
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -615,13 +892,17 @@
 <div class="archive-hero">
     <div>
         <div class="archive-kicker">✦ Official Titles Ballot & Certified Results • 2026</div>
-        <h1>FEA Titles <span>2026 Results</span></h1>
-        <p class="archive-hero-sub">Official certified standings across all 35 post-production categories. Inspect category vote margins.</p>
+        <h1>FEA Titles <span>2027 Winners</span></h1>
+        <p class="archive-hero-sub">Official 2027 winners list across all 35 categories — winner name, post, total ballots across all categories, category total votes, and winner vote share (%).</p>
     </div>
     <div class="archive-kpi-strip">
         <div class="archive-kpi">
             <strong id="total-votes-count">0</strong>
-            <span>Total Ballots</span>
+            <span>Total Votes (All Categories)</span>
+        </div>
+        <div class="archive-kpi kpi-closed">
+            <strong>5 Dec 2026</strong>
+            <span>Voting Closed • 23:59:59</span>
         </div>
         <div class="archive-kpi">
             <strong id="total-categories-count">35</strong>
@@ -640,7 +921,7 @@
         <div>
             <span class="apex-ribbon-tag">Official Election Registry • FEA Uttarakhand</span>
             <h2>FEA Uttarakhand 2026 Directorate Title Standings</h2>
-            <p>Click any category strip below to view full candidate standings, vote shares.</p>
+            <p>Clean full-width winner cards for 2027 — elected post, winner name, category total votes, winner votes, and vote share (%).</p>
         </div>
         <div id="voting-countdown-bar" class="voting-countdown-bar">
             <span id="countdown-status-label" class="countdown-status-label">Loading Ballot Status...</span>
@@ -655,30 +936,6 @@
 </div>
 <!-- Split-Screen Voting Vault Workspace -->
 <div class="vault-workspace">
-    <!-- Left Sticky White Filter Vault -->
-    <aside class="vault-sidebar">
-        <div class="vault-side-title">Ballot Filter Vault</div>
-
-        <div class="vault-field-group">
-            <label for="category-search">Search Categories</label>
-            <input type="text" id="category-search" class="vault-search-input" placeholder="Category or nominee name...">
-        </div>
-
-        <div class="vault-field-group">
-            <label>Directorate Wing</label>
-            <div class="wing-pills" id="voting-filters">
-                <button type="button" class="filter-btn wing-pill active" data-directorate="all">All Categories (35)</button>
-                <button type="button" class="filter-btn wing-pill" data-directorate="Editorial Directorate">Editorial Directorate (19)</button>
-                <button type="button" class="filter-btn wing-pill" data-directorate="Creative Directorate">Creative Directorate (16)</button>
-            </div>
-        </div>
-
-        <div class="vault-note-box">
-            <strong>Official Certification</strong>
-            Click any category strip on the right or expand the 35 Winners Roll above.
-        </div>
-    </aside>
-
     <!-- Right Side Horizontal White Category Strips & Active Ballot View -->
     <main>
         <p id="voting-empty-state" class="empty-search-msg" style="display: none;">No matching categories or nominees found.</p>
@@ -721,7 +978,7 @@
 
 <script src="components.js?v=88"></script>
 <script src="script.js?v=107"></script>
-<script src="voting.js?v=12"></script>
+<script src="voting.js?v=17"></script>
 <script src="pwa.js?v=2"></script>
 </body>
 </html>

@@ -35,7 +35,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Sarvesh Kushwaha": {
-    "role": "Executive Director & Vice Chairperson (Executive Council)",
+    "role": "Executive Director",
     "contributions": [
       "15,000+ Network Growth: Expanded FEA's network from 600 to 6,000 members in January 2025, scaled to 10,000 by December 2025, and surpassed 15,000+ active members by September 2026.",
       "170 GB Resource Library: Contributed his complete personal archive (170 GB of editing assets, LUTs, VFX packs, SFX libraries, and production workflows) to the association."
@@ -133,7 +133,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Shivani Joshi": {
-    "role": "Chairperson (Executive Council) & Creative Director",
+    "role": "Creative Director",
     "contributions": [
       "Council Chair & Visuals: Presides over the FEA Executive Council while setting unified design and visual identity standards across Uttarakhand.",
       "Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding."
@@ -175,7 +175,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Devika Bora": {
-    "role": "Resource Person / Post-Production",
+    "role": "Post-Production Resource",
     "contributions": [
       "Design Asset Vault: Organized shared texture packs, overlays, and design templates for Creative Directorate artists.",
       "Final Artwork Polish: Led finishing retouches and visual quality checks on key theatrical campaigns."
@@ -238,49 +238,49 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Neha Karki": {
-    "role": "PR & Communications Head",
+    "role": "PR Head",
     "contributions": [
       "Studio Partnerships: Forged media and talent collaborations with regional and national film banners.",
       "Press & Media Outreach: Amplified FEA's initiatives, awards, and member achievements across media channels."
     ]
   },
   "Ankit Khanduri": {
-    "role": "Lead Narrative Assembly Editor",
+    "role": "Lead Narrative Editor",
     "contributions": [
       "Narrative Assembly: Sculpted emotionally resonant feature cuts and dramatic scene transitions.",
       "Story & Pacing Clinics: Led editorial workshops on narrative rhythm and tension building."
     ]
   },
   "Anurag Shukla": {
-    "role": "Trailer & Promo Editorial Supervisor",
+    "role": "Trailer Supervisor",
     "contributions": [
       "Trailers & Teasers: Crafted three-act promotional trailers and dual-format 16:9 / 9:16 teaser cuts.",
       "Trailer Pacing Guide: Set structural trailer guidelines for Uttarakhand film releases."
     ]
   },
   "Meenakshi Bhatt": {
-    "role": "Archival & Documentary Lead Editor",
+    "role": "Documentary Lead Editor",
     "contributions": [
       "Documentary Restoration: Digitized, stabilized, and structured long-form non-fiction heritage films.",
       "Archival Indexing: Cataloged regional archival reels with timecoded transcripts and metadata."
     ]
   },
   "Abhishek Yadav": {
-    "role": "Master Conform & Finishing Supervisor",
+    "role": "Conform Supervisor",
     "contributions": [
       "RAW Conform & DCP: Executed frame-accurate XML/AAF roundtrips and zero-error DCP deliverables.",
       "VFX Plate Roundtrips: Streamlined color-managed plate exchanges between editorial and compositing."
     ]
   },
   "Saurabh Panwar": {
-    "role": "Multi-Cam & Live Production Editorial Lead",
+    "role": "Multi-Cam Lead",
     "contributions": [
       "Live Multi-Cam Sync: Engineered timecode-locked multi-camera workflows for cultural festivals and live shows.",
       "Live Broadcast Cuts: Delivered rapid multi-angle highlights for regional broadcast."
     ]
   },
   "Ritu Srivastava": {
-    "role": "QC & Delivery Supervisor",
+    "role": "QC Supervisor",
     "contributions": [
       "Master QC & Compliance: Enforced broadcast/OTT compliance, lip-sync tolerance, and color-space verification.",
       "Festival QC Standards: Cleared regional features for national film festival submissions."
@@ -315,14 +315,14 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Amit Rajput": {
-    "role": "Texture & LookDev Artist",
+    "role": "Texture Artist",
     "contributions": [
       "PBR 3D Texturing: Built realistic surface materials and weathered textures in Substance Painter for CG assets.",
       "Shader & Map Standards: Unified shader and texture maps across collaborative 3D production pipelines."
     ]
   },
   "Mallika Arora": {
-    "role": "Director of Audio & Sound",
+    "role": "Audio & Sound Director",
     "contributions": [
       "Audio Directorate Launch: Unified regional foley artists, dialogue editors, BGM composers, and surround mixing engineers under FEA-SD.",
       "Loudness & Mix Standards: Instituted LUFS and theatrical surround mastering benchmarks for Uttarakhand films."
@@ -343,21 +343,21 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Shreya Semwal": {
-    "role": "Dialogue & ADR Editor",
+    "role": "ADR Editor",
     "contributions": [
       "Dialogue & ADR Cleanup: Cleaned outdoor wind/noise artifacts using iZotope RX and integrated seamless ADR loops.",
       "Location Vocal Clarity: Preserved natural actor performances recorded across challenging outdoor terrains."
     ]
   },
   "Manish Kandari": {
-    "role": "Re-Recording & Surround Mixer",
+    "role": "Surround Mixer",
     "contributions": [
       "5.1 / 7.1 Surround Mix: Balanced dialogue, foley, SFX, and scores to -24 LKFS broadcast and cinema standards.",
       "Final Stem Mastering: Delivered multiplex-ready and OTT-compliant final audio mixes."
     ]
   },
   "Aarav Uniyal": {
-    "role": "Background Score (BGM) Composer",
+    "role": "BGM Composer",
     "contributions": [
       "Original Film Scores: Composed orchestral and Garhwali-Kumaoni folk-hybrid scores for regional films.",
       "Composer Onboarding: Helped unite regional music producers under FEA-SD."
@@ -371,42 +371,42 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Siddharth Gairola": {
-    "role": "Spatial & Dolby Atmos Specialist",
+    "role": "Dolby Atmos Specialist",
     "contributions": [
       "Dolby Atmos Mixing: Engineered object-based surround mixes and binaural headphone fold-downs.",
       "3D Spatial Workflows: Introduced immersive audio positioning to Uttarakhand studios."
     ]
   },
   "Yashika Dobhal": {
-    "role": "Sync & Location Sound Lead",
+    "role": "Location Sound Lead",
     "contributions": [
       "Location Sound & Sync: Captured clean production dialogue and jammed timecode on set for zero-drift edits.",
       "Field Sound Protocols: Standardized on-set mic placement and sound report logs."
     ]
   },
   "Sunita Dandriyal": {
-    "role": "Director of VFX & CGI",
+    "role": "VFX Director",
     "contributions": [
       "VFX Wing Architecture: Established standardized Nuke compositing, 3D matchmove, and AI visual workflow protocols across Uttarakhand.",
       "VFX Mentorship: Trained emerging compositors and rotoscoping artists for theatrical and OTT deliverables."
     ]
   },
   "Prashant": {
-    "role": "Lead Motion & Title Animator",
+    "role": "Lead Motion Animator",
     "contributions": [
       "Opening Title Motion: Directed high-impact 2D/3D title sequences and kinetic motion packages under FEA-VX.",
       "Keyframe Choreography: Mentored motion artists on smooth graph-editor easing and visual rhythm."
     ]
   },
   "Arjun Bisht": {
-    "role": "Lead 3D & CGI Generalist",
+    "role": "Lead 3D Generalist",
     "contributions": [
       "3D CGI & Environments: Built photorealistic 3D models, volumetric scenes, and CGI shots in Blender and Unreal.",
       "3D Pipeline Mentorship: Trained regional artists in 3D scene optimization and rendering."
     ]
   },
   "Keshav Rawat": {
-    "role": "Camera Matchmove & Tracking Lead",
+    "role": "Camera Matchmove Lead",
     "contributions": [
       "3D Camera Matchmove: Solved complex handheld camera tracks and planar inserts in SynthEyes and Mocha Pro.",
       "Planar & Camera Tracking: Enabled seamless 3D CGI and set-extension locking on live-action plates."
@@ -420,168 +420,168 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     ]
   },
   "Tanya Bisht": {
-    "role": "Rotoscoping & Clean-Up Lead",
+    "role": "Rotoscoping Lead",
     "contributions": [
       "Rotoscoping & Clean-Up: Led Silhouette roto mattes, rig clean-ups, and invisible clean-plate reconstruction.",
       "Clean-Plate Workflows: Delivered hair-detail mattes for complex compositing shots."
     ]
   },
   "Harshita Negi": {
-    "role": "AI Visual Workflow Specialist",
+    "role": "AI VFX Specialist",
     "contributions": [
       "AI & ComfyUI Pipelines: Integrated neural upscaling, AI pre-viz, and assisted roto into modern VFX pipelines.",
       "Generative AI Workflows: Trained FEA-VX members on responsible generative visual tools."
     ]
   },
   "Nitin Bhatt": {
-    "role": "FX & Houdini Simulation Artist",
+    "role": "Houdini FX Artist",
     "contributions": [
       "Houdini FX Simulations: Created realistic mountain mist, snow, fire, and particle simulations for cinema.",
       "Dynamic FX Caching: Optimized VDB simulation pipelines for studio workstations."
     ]
   },
   "Saurav Joshi": {
-    "role": "CG Lighting & LookDev Lead",
+    "role": "CG Lighting Lead",
     "contributions": [
       "HDRI Lighting & LookDev: Matched on-set HDRI lighting probes with 3D renders for photorealistic integration.",
       "AOV Render Optimization: Streamlined multi-AOV lighting deliverables for Nuke compositors."
     ]
   },
   "Devansh Bhatt": {
-    "role": "Director of Editing Craft & Finishing",
+    "role": "Editing Craft Director",
     "contributions": [
       "Editing Craft Pillars: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under FEA-EC.",
       "Finishing Pipeline: Standardized cut-to-grade and final delivery handoffs for regional productions."
     ]
   },
   "Kavya Rawat": {
-    "role": "Lead Narrative Cut & Pacing Editor",
+    "role": "Narrative Pacing Editor",
     "contributions": [
       "Narrative Cut & Pacing: Sculpted emotional arc, scene rhythm, and dramatic tension across feature and short timelines.",
       "Rough-to-Fine Cuts: Refined pacing beats so every cut serves story momentum."
     ]
   },
   "Siddharth Joshi": {
-    "role": "Senior Story & Rhythm Assembly Editor",
+    "role": "Rhythm Assembly Editor",
     "contributions": [
       "Story & Rhythm Cuts: Built tight scene assemblies and dialogue/action tempo across multi-reel edits.",
       "Editorial Continuity: Maintained clean dramatic beats from assembly through picture lock."
     ]
   },
   "Megha Bisht": {
-    "role": "Lead Color Grading & DI Artist",
+    "role": "Lead DI Colorist",
     "contributions": [
       "DI Color Finishing: Crafted cinema-grade tonal palettes, skin-tone balance, and mood consistency in DI.",
       "Finishing Look Control: Delivered calibrated visual looks across theatrical and digital masters."
     ]
   },
   "Rohan Kandpal": {
-    "role": "HDR / SDR LookDev & Finishing Colorist",
+    "role": "HDR LookDev Colorist",
     "contributions": [
       "HDR / SDR LookDev: Built camera-matched look profiles and highlight/shadow roll-off across HDR and SDR deliverables.",
       "Color Consistency: Ensured unified color response across sequences and camera sources."
     ]
   },
   "Aarohi Negi": {
-    "role": "Lead Sound Sync & Mix Integrator",
+    "role": "Sound Sync Lead",
     "contributions": [
       "Sound Sync & Mix: Aligned dialogue sync, SFX stems, and music levels with picture cuts before final export.",
       "Audio-Cut Clarity: Prevented phase, sync, or level jumps during timeline finishing."
     ]
   },
   "Harshvardhan Pant": {
-    "role": "Motion Titles & Kinetic Typography Lead",
+    "role": "Kinetic Type Lead",
     "contributions": [
       "Motion Titles & Type: Designed clean title cards, lower-thirds, and motion accents integrated with edit pacing.",
       "Title Finishing: Kept motion graphics crisp and readable over graded picture."
     ]
   },
   "Ishita Chauhan": {
-    "role": "Cut-to-Color Conform & XML Specialist",
+    "role": "XML Conform Specialist",
     "contributions": [
       "Cut-to-Color Conform: Executed accurate EDL/XML roundtrips and frame-accurate conform between edit and grade.",
       "Reel Version Tracking: Kept reel timings and shot counts synchronized across finishing stages."
     ]
   },
   "Prateek Uniyal": {
-    "role": "Trailer, Teaser & Promo Cut Specialist",
+    "role": "Promo Cut Specialist",
     "contributions": [
       "Trailers & Promo Cuts: Built punchy hook structures, pacing builds, and sound/title hits for promo releases.",
       "Promo Cut Finishing: Tuned high-impact cutdowns tailored for audience retention."
     ]
   },
   "Tanvi Dobhal": {
-    "role": "Master QC & Final Delivery Engineer",
+    "role": "QC Delivery Engineer",
     "contributions": [
       "Master QC & Delivery: Checked frame rates, loudness, resolution, and export integrity prior to final release.",
       "Delivery Checklist: Maintained clean master checklists across finishing deliverables."
     ]
   },
   "Ritika Nautiyal": {
-    "role": "Director of Graphic Craft & Visual Identity",
+    "role": "Graphic Craft Director",
     "contributions": [
       "Graphic Craft Pillars: United Key Art & Poster Design, Typography & Brand Identity, and Layout & Visual Composition under FEA-GC.",
       "Visual System Rules: Established cohesive poster, title, and layout guidelines across regional releases."
     ]
   },
   "Aryan Semwal": {
-    "role": "Lead Key Art & Theatrical Poster Designer",
+    "role": "Key Art Lead",
     "contributions": [
       "Key Art & Posters: Designed flagship theatrical one-sheets, teaser posters, and digital key art.",
       "Key Art Hierarchy: Crafted iconic focal hierarchy for film and web releases."
     ]
   },
   "Nandini Pant": {
-    "role": "Senior Campaign & Cover Art Designer",
+    "role": "Campaign Art Designer",
     "contributions": [
       "Campaign & Cover Art: Produced cohesive promotional rollouts, album covers, and digital banners.",
       "Multi-Format Key Art: Maintained visual consistency across vertical and widescreen formats."
     ]
   },
   "Karan Bisht": {
-    "role": "Lead Typography & Custom Lettering Artist",
+    "role": "Lead Typography Artist",
     "contributions": [
       "Typography & Lettering: Crafted bespoke Hindi, Garhwali, Kumaoni, and English title logotypes.",
       "Display Type Hierarchy: Defined expressive display typography for theatrical and digital titles."
     ]
   },
   "Shruti Kandari": {
-    "role": "Brand Identity & Visual System Architect",
+    "role": "Brand Identity Architect",
     "contributions": [
       "Brand Identity Systems: Built unified logos, color palettes, and style guides for studios and productions.",
       "Brand Consistency: Ensured consistent visual language across print and digital touchpoints."
     ]
   },
   "Manan Joshi": {
-    "role": "Lead Editorial Layout & Grid Designer",
+    "role": "Editorial Layout Lead",
     "contributions": [
       "Editorial Grid Layout: Structured clean multi-page lookbooks, pitch decks, and festival brochures.",
       "Swiss-Grid Precision: Applied Swiss-grid spacing and alignment across visual publications."
     ]
   },
   "Pallavi Rawat": {
-    "role": "Senior Digital Illustration & Concept Lead",
+    "role": "Digital Illustration Lead",
     "contributions": [
       "Illustration & Concept: Created custom vector and painted illustrations for posters and title sequences.",
       "Visual Storytelling: Developed bespoke character and scenic artwork."
     ]
   },
   "Yashvardhan Negi": {
-    "role": "Visual Composition & Photo-Manipulation Artist",
+    "role": "Photo Composition Artist",
     "contributions": [
       "Photo Compositing: Blended multi-layer composites, lighting grades, and atmospheric depth for key art.",
       "Composite Polish: Delivered clean high-resolution composite artwork."
     ]
   },
   "Ankita Bahuguna": {
-    "role": "Packaging, Print & Pre-Press Specialist",
+    "role": "Pre-Press Specialist",
     "contributions": [
       "Print & Pre-Press: Prepared CMYK print-ready files, bleed margins, and physical collateral specs.",
       "Print QA Standards: Ensured color accuracy across physical banners, cards, and sleeves."
     ]
   },
   "Dhruv Gairola": {
-    "role": "Motion Graphic & Title Card Stylist",
+    "role": "Title Card Stylist",
     "contributions": [
       "Title Card Motion: Translated static key art and typography into animated title cards.",
       "Motion Brand Continuity: Kept animated graphic stings aligned with poster brand identity."
@@ -625,16 +625,16 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
   const EXECUTIVE_COUNCIL_LIST = [
     { name: "Shivani Joshi", role: "Chairperson (Executive Council)", id: "FEA-GD5786", councilContrib: "Council Chairmanship: Presided over Executive Council sessions, inter-wing policy approvals, and unified institutional governance across Uttarakhand." },
     { name: "Sarvesh Kushwaha", role: "Vice Chairperson (Executive Council)", id: "FEA-ED2322", councilContrib: "Council Vice Chair: Co-led council initiatives, technical directorate scaling, and state-wide post-production unification." },
-    { name: "Narendra Negi", role: "Director of Founding & Policy", id: "FEA-CC2951", councilContrib: "Charter & Policy: Guided foundational association principles, long-term policy direction, and state-level guild representation." },
-    { name: "Ronish", role: "Director of Operations", id: "FEA-CC6234", councilContrib: "Operations Governance: Directed operational execution, inter-wing workflows, and standardized commercial pay charters." },
-    { name: "Sneha Rana", role: "Director of Outreach & Programs", id: "FEA-GD3190", councilContrib: "Outreach & Programs: Led council-backed outreach initiatives, artist mentorship programs, and regional engagement." },
-    { name: "Priya Rawat", role: "Director of Legal & Rights Governance", id: "FEA-CC9042", councilContrib: "Legal & Rights Charter: Safeguarded member contracts, credit protection policies, and legal governance across Uttarakhand." },
-    { name: "Devansh Bhatt", role: "Director of Editing Craft & Finishing", id: "FEA-EC5993", councilContrib: "Editing Craft Pillars: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under the Executive Council." },
-    { name: "Sarthak", role: "Director of Cinematics", id: "FEA-CN1480", councilContrib: "Cinematics Governance: Guides visual framing, pre-visualization animatics, and camera blocking standards under the Executive Council." },
-    { name: "Arjun Bisht", role: "Director of CGI", id: "FEA-CG1066", councilContrib: "CGI Governance: Leads 3D asset production, environment building, and LookDev standards under the Executive Council." },
-    { name: "Prashant", role: "Director of Motion", id: "FEA-MT5078", councilContrib: "Motion Governance: Oversees opening title animation, kinetic typography, and motion choreography under the Executive Council." },
-    { name: "Aryan", role: "Director of GFX", id: "FEA-FX6026", councilContrib: "GFX Governance: Directs broadcast graphics packages, HUDs, and on-screen interface standards under the Executive Council." },
-    { name: "Ritika Nautiyal", role: "Director of Graphic Craft & Visual Identity", id: "FEA-GC3782", councilContrib: "Graphic Craft Governance: Unites Key Art, typography systems, and editorial grid standards under the Executive Council." }
+    { name: "Narendra Negi", role: "Founding & Policy Director", id: "FEA-CC2951", councilContrib: "Charter & Policy: Guided foundational association principles, long-term policy direction, and state-level guild representation." },
+    { name: "Ronish", role: "Operations Director", id: "FEA-CC6234", councilContrib: "Operations Governance: Directed operational execution, inter-wing workflows, and standardized commercial pay charters." },
+    { name: "Sneha Rana", role: "Outreach Director", id: "FEA-GD3190", councilContrib: "Outreach & Programs: Led council-backed outreach initiatives, artist mentorship programs, and regional engagement." },
+    { name: "Priya Rawat", role: "Legal Rights Director", id: "FEA-CC9042", councilContrib: "Legal & Rights Charter: Safeguarded member contracts, credit protection policies, and legal governance across Uttarakhand." },
+    { name: "Devansh Bhatt", role: "Council Director of Standards", id: "FEA-EC5993", councilContrib: "Editing Craft Pillars: United Narrative Cut & Pacing, Color Grading & DI Finishing, and Sound & Motion Integration under the Executive Council." },
+    { name: "Sarthak", role: "Council Director of Vision", id: "FEA-CN1480", councilContrib: "Cinematics Governance: Guides visual framing, pre-visualization animatics, and camera blocking standards under the Executive Council." },
+    { name: "Arjun Bisht", role: "Council Director of Innovation", id: "FEA-CG1066", councilContrib: "CGI Governance: Leads 3D asset production, environment building, and LookDev standards under the Executive Council." },
+    { name: "Prashant", role: "Council Director of Programs", id: "FEA-MT5078", councilContrib: "Motion Governance: Oversees opening title animation, kinetic typography, and motion choreography under the Executive Council." },
+    { name: "Aryan", role: "Council Director of Quality", id: "FEA-FX6026", councilContrib: "GFX Governance: Directs broadcast graphics packages, HUDs, and on-screen interface standards under the Executive Council." },
+    { name: "Ritika Nautiyal", role: "Council Director of Heritage", id: "FEA-GC3782", councilContrib: "Graphic Craft Governance: Unites Key Art, typography systems, and editorial grid standards under the Executive Council." }
   ];
 
   // Exception rule: Narendra Negi's post ALWAYS shows "President"
@@ -642,15 +642,15 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     if (name === "Narendra Negi") return "President";
     if (name === "Shivani Joshi") return "Chairperson (Executive Council)";
     if (name === "Sarvesh Kushwaha") return "Vice Chairperson (Executive Council)";
-    if (name === "Ronish") return "Director of Operations (Executive Council)";
-    if (name === "Sneha Rana") return "Director of Outreach & Programs (Executive Council)";
-    if (name === "Priya Rawat") return "Director of Legal & Rights Governance (Executive Council)";
-    if (name === "Devansh Bhatt") return "Director of Editing Craft & Finishing (Executive Council)";
-    if (name === "Sarthak") return "Director of Cinematics (Executive Council)";
-    if (name === "Arjun Bisht") return "Director of CGI (Executive Council)";
-    if (name === "Prashant") return "Director of Motion (Executive Council)";
-    if (name === "Aryan") return "Director of GFX (Executive Council)";
-    if (name === "Ritika Nautiyal") return "Director of Graphic Craft & Visual Identity (Executive Council)";
+    if (name === "Ronish") return "Operations Director";
+    if (name === "Sneha Rana") return "Outreach Director";
+    if (name === "Priya Rawat") return "Legal Rights Director";
+    if (name === "Devansh Bhatt") return "Council Director of Standards";
+    if (name === "Sarthak") return "Council Director of Vision";
+    if (name === "Arjun Bisht") return "Council Director of Innovation";
+    if (name === "Prashant") return "Council Director of Programs";
+    if (name === "Aryan") return "Council Director of Quality";
+    if (name === "Ritika Nautiyal") return "Council Director of Heritage";
     if (name === "Karanveer Rawat") return "Secretary (Core Committee)";
     return fallbackRole || "Verified FEA Member";
   }

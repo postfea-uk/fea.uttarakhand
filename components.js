@@ -505,16 +505,6 @@ list.push(["admin.html", "Admin Portal"]);
 })();
 
 
-(function loadFeaAiWidget() {
-  if (document.getElementById("fea-ai-script-tag")) return;
-  var s = document.createElement("script");
-  s.id = "fea-ai-script-tag";
-  s.src = "fea-ai.js?v=9";
-  s.defer = true;
-  document.body.appendChild(s);
-})();
-
-
 (function bindFeaAboutCardClicks() {
   document.addEventListener("click", function (e) {
     var dirCard = e.target.closest("[data-fea-dir-target]");

@@ -51,12 +51,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const categories = [
             { id: "exec_director", title: "Executive Director", directorate: "Editorial Directorate", lead: "Sarvesh Kushwaha", members: ["Aditya Bisht", "Gaurav Rawat", "Himani Negi", "Rishabh Pant"] },
             { id: "post_prod_sup", title: "Post-Production Supervisor", directorate: "Editorial Directorate", lead: "Deepak", members: ["Pankaj Joshi", "Nitin Rawat", "Sakshi Bhatt", "Mayank Negi"] },
-            { id: "lead_editor", title: "Lead Narrative Assembly Editor", directorate: "Editorial Directorate", lead: "Ankit Khanduri", members: ["Harshvardhan Bisht", "Komal Pandey", "Tarun Chauhan", "Dheeraj Rana"] },
+            { id: "lead_editor", title: "Lead Narrative Editor", directorate: "Editorial Directorate", lead: "Ankit Khanduri", members: ["Harshvardhan Bisht", "Komal Pandey", "Tarun Chauhan", "Dheeraj Rana"] },
             { id: "trailer_sup", title: "Trailer & Promo Supervisor", directorate: "Editorial Directorate", lead: "Anurag Shukla", members: ["Shubham Karki", "Aayushi Joshi", "Vikram Singh", "Lalit Bora"] },
             { id: "doc_editor", title: "Archival & Documentary Editor", directorate: "Editorial Directorate", lead: "Meenakshi Bhatt", members: ["Pooja Rawat", "Naveen Tiwari", "Sonal Bisht", "Hemant Pant"] },
-            { id: "finishing_sup", title: "Master Conform & Finishing Supervisor", directorate: "Editorial Directorate", lead: "Abhishek Yadav", members: ["Rajat Negi", "Prateek Joshi", "Anjali Rautela", "Karan Mehra"] },
+            { id: "finishing_sup", title: "Conform Supervisor", directorate: "Editorial Directorate", lead: "Abhishek Yadav", members: ["Rajat Negi", "Prateek Joshi", "Anjali Rautela", "Karan Mehra"] },
             { id: "multicam_lead", title: "Multi-Cam Editorial Lead", directorate: "Editorial Directorate", lead: "Saurabh Panwar", members: ["Mohit Bisht", "Deeksha Rawat", "Ashish Kandpal", "Yashwant Rana"] },
-            { id: "qc_sup", title: "QC & Delivery Supervisor", directorate: "Editorial Directorate", lead: "Ritu Srivastava", members: ["Swati Pandey", "Gagan Negi", "Bhaskar Joshi", "Tanuja Karki"] },
+            { id: "qc_sup", title: "QC Supervisor", directorate: "Editorial Directorate", lead: "Ritu Srivastava", members: ["Swati Pandey", "Gagan Negi", "Bhaskar Joshi", "Tanuja Karki"] },
             { id: "assoc_editor", title: "Associate Editor", directorate: "Editorial Directorate", lead: "Niharika", members: ["Riya Bisht", "Kunal Rawat", "Nikhil Bhatt", "Shruti Tiwari"] },
             { id: "post_producer", title: "Post-Producer", directorate: "Editorial Directorate", lead: "Payal Rawat", members: ["Manisha Negi", "Sumit Joshi", "Aakash Pant", "Kavya Bora"] },
             { id: "proj_coord", title: "Project Coordinator", directorate: "Editorial Directorate", lead: "Varun", members: ["Hitesh Bisht", "Priyanka Rawat", "Sandeep Rana", "Jatin Pandey"] },
@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
             { id: "uiux_screen", title: "UI/UX Screen Designer", directorate: "Creative Directorate", lead: "Simran Bisht", members: ["Jhanvi Rawat", "Prakhar Tiwari", "Shalini Bhatt", "Abhinav Rana"] },
             { id: "calligrapher", title: "Cinematic Calligrapher", directorate: "Creative Directorate", lead: "Kunal Pandey", members: ["Madhuri Joshi", "Sushant Negi", "Chitra Bisht", "Vaibhav Karki"] },
             { id: "storyboard", title: "Storyboard Illustrator", directorate: "Creative Directorate", lead: "Kavita Rautela", members: ["Niharika Pant", "Himanshu Rawat", "Radhika Joshi", "Anuj Bora"] },
-            { id: "texture_lookdev", title: "Texture & LookDev Artist", directorate: "Creative Directorate", lead: "Amit Rajput", members: ["Karanveer Negi", "Shivani Bisht", "Pradeep Pandey", "Tanya Rawat"] }
+            { id: "texture_lookdev", title: "Texture Artist", directorate: "Creative Directorate", lead: "Amit Rajput", members: ["Karanveer Negi", "Shivani Bisht", "Pradeep Pandey", "Tanya Rawat"] }
         ];
 
         categories.forEach((cat, idx) => {
@@ -512,9 +512,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span class="winner-roll-meta" style="display:block; margin-bottom: 10px;">
                             ${top.votes.toLocaleString("en-IN")} Votes (${top.pct}%) • Runner-up: ${runner.name} (${runner.votes})
                         </span>
-                        <button type="button" class="share-ballot-btn btn-dl-winner-card" data-cat-id="${cat.id}" style="width:100%; padding: 7px 10px; font-size: 0.64rem;">
-                            ⬇ Download 9:16 Winner Letter
-                        </button>
+                        
                     </div>
                 `;
             }).join("");
@@ -616,10 +614,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const filtered = categories.filter(cat => {
                 const matchDir = activeDirectorate === "all" || cat.directorate === activeDirectorate;
                 const q = searchQuery;
+                const standings = getSortedStandings(cat);
+                const topWinner = standings[0];
                 const matchSearch =
                     !q ||
                     cat.title.toLowerCase().includes(q) ||
-                    cat.nominees.some(n => n.name.toLowerCase().includes(q));
+                    (topWinner && topWinner.name.toLowerCase().includes(q));
                 return matchDir && matchSearch;
             });
 
@@ -628,12 +628,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             filtered.forEach(cat => {
                 const catVotes = getCategoryTotalVotes(cat);
-                const hasVoted = Boolean(userVotedMap[cat.id]);
                 const standings = getSortedStandings(cat);
                 const topWinner = standings[0];
 
                 const card = document.createElement("div");
-                card.className = "category-banner-card";
+                card.className = "category-banner-card winner-only-card";
                 card.setAttribute("data-cat-id", cat.id);
                 card.innerHTML = `
                     <div class="banner-bg-img" style="background-image: url('${cat.bannerImg}')"></div>
@@ -642,21 +641,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <div class="banner-top-meta">
                         <span class="banner-index-tag">CAT. ${cat.indexNum} <span>//</span> ${cat.shortDir}</span>
-                        ${isVotingClosed() ? `<span class="banner-voted-pill sealed-pill">🔒 Sealed</span>` : (hasVoted ? `<span class="banner-voted-pill">✓ Voted</span>` : "")}
+                        <span class="banner-voted-pill sealed-pill">👑 Elected for 2027</span>
                     </div>
 
                     <div class="banner-body">
                         <h3 class="banner-title">${cat.title}</h3>
-                        <p class="banner-nominee-line">
-                            ${isVotingClosed()
-                                ? `Official Winner: <strong>👑 ${topWinner.name}</strong>`
-                                : `Featuring <strong>${cat.lead}</strong> & ${cat.members.length} FEA Members`}
+                        <p class="banner-nominee-line" style="font-size:0.95rem;">
+                            Winner: <strong style="color:#0f172a;">${topWinner.name}</strong>
                         </p>
+                        <div class="vote-meter-wrap" style="margin-top:8px;">
+                            <div class="vote-meter-labels" style="margin-bottom:4px;">
+                                <span>Winner Votes: <strong>${topWinner.votes.toLocaleString("en-IN")}</strong> / ${catVotes.toLocaleString("en-IN")} Total</span>
+                                <span class="pct-pill">${topWinner.pct}%</span>
+                            </div>
+                            <div class="vote-bar-bg">
+                                <div class="vote-bar-fill" style="width: ${topWinner.pct}%"></div>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="banner-footer">
-                        <span class="banner-votes-count"><strong>${catVotes.toLocaleString("en-IN")}</strong> Votes</span>
-                        <span class="banner-cta">${isVotingClosed() ? "View Results & 9:16 Letter ↗" : "Enter Ballot ↗"}</span>
+                        <span class="banner-votes-count"><strong>${topWinner.votes.toLocaleString("en-IN")}</strong> (${topWinner.pct}%)</span>
+                        <span class="banner-votes-count" style="font-size:0.68rem;">Category Total: <strong>${catVotes.toLocaleString("en-IN")}</strong></span>
                     </div>
                 `;
                 bannersGrid.appendChild(card);
@@ -667,77 +673,55 @@ document.addEventListener("DOMContentLoaded", () => {
             const cat = categories.find(c => c.id === catId);
             if (!cat || !nomineesGrid) return;
 
-            const closed = isVotingClosed();
+            const catTotal = getCategoryTotalVotes(cat);
+            const sortedNominees = getSortedStandings(cat);
+            const winner = sortedNominees[0];
+
             if (downloadActiveWinnerBtn) {
-                downloadActiveWinnerBtn.style.display = closed ? "inline-flex" : "none";
+                downloadActiveWinnerBtn.style.display = "none";
             }
 
-            const catTotal = getCategoryTotalVotes(cat);
             if (activeCatHero) {
                 activeCatHero.style.backgroundImage = `url('${cat.bannerImg}')`;
             }
-            if (activeCatDirEl) activeCatDirEl.innerText = `CATEGORY ${cat.indexNum} // ${cat.directorate}`;
+            if (activeCatDirEl) activeCatDirEl.innerText = `ELECTED FOR 2027 // ${cat.directorate}`;
             if (activeCatTitleEl) activeCatTitleEl.innerText = cat.title;
             if (activeCatVotesEl) activeCatVotesEl.innerText = catTotal.toLocaleString("en-IN");
 
-            const votedNomineeId = userVotedMap[cat.id];
             nomineesGrid.innerHTML = "";
 
-            const sortedNominees = getSortedStandings(cat);
+            const card = document.createElement("div");
+            card.className = "nominee-card leader-card";
+            card.style.gridTemplateColumns = "56px 1.25fr 1.6fr auto";
+            card.innerHTML = `
+                <div class="rank-badge">01</div>
 
-            sortedNominees.forEach((n, idx) => {
-                const isThisVoted = votedNomineeId === n.id;
-                const isLeader = idx === 0 && (n.votes > 0 || closed);
-                const rankText = String(idx + 1).padStart(2, "0");
-
-                const card = document.createElement("div");
-                card.className = `nominee-card ${isLeader ? "leader-card" : ""} ${isThisVoted ? "voted-card" : ""}`;
-                card.innerHTML = `
-                    <div class="rank-badge">${rankText}</div>
-
-                    <div class="nominee-top">
-                        <div class="nominee-avatar">${getInitials(n.name)}</div>
-                        <div>
-                            <span class="status-badge ${n.isLead ? "incumbent" : "member"}">
-                                ${n.isLead ? "Defending " + cat.title : "FEA Member"}
-                            </span>
-                            <h3 class="nominee-name">${n.name}</h3>
-                        </div>
+                <div class="nominee-top">
+                    <div class="nominee-avatar">${getInitials(winner.name)}</div>
+                    <div>
+                        <span class="status-badge incumbent">👑 Winner — ${cat.title} (2027)</span>
+                        <h3 class="nominee-name">${winner.name}</h3>
                     </div>
+                </div>
 
-                    <div class="vote-meter-wrap">
-                        <div class="vote-meter-labels">
-                            <span><strong>${n.votes.toLocaleString("en-IN")}</strong> Votes</span>
-                            <span class="pct-pill">${n.pct}%</span>
-                        </div>
-                        <div class="vote-bar-bg">
-                            <div class="vote-bar-fill" style="width: ${n.pct}%"></div>
-                        </div>
+                <div class="vote-meter-wrap">
+                    <div class="vote-meter-labels">
+                        <span>Winner Votes: <strong>${winner.votes.toLocaleString("en-IN")}</strong> / ${catTotal.toLocaleString("en-IN")} Category Total</span>
+                        <span class="pct-pill">${winner.pct}%</span>
                     </div>
+                    <div class="vote-bar-bg">
+                        <div class="vote-bar-fill" style="width: ${winner.pct}%"></div>
+                    </div>
+                </div>
 
-                    <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" class="btn-vote ${isThisVoted ? "voted" : ""} ${closed && isLeader ? "winner-btn" : ""}" data-cat="${cat.id}" data-nominee="${n.id}" ${(votedNomineeId || closed) ? "disabled" : ""}>
-                            ${closed ? (isLeader ? "👑 Official Winner" : "Results Sealed") : (isThisVoted ? "✓ Vote Cast" : (votedNomineeId ? "Ballot Closed" : "Cast Vote"))}
-                        </button>
-                        ${closed && idx === 0 ? `<button type="button" class="share-ballot-btn btn-dl-ballot-winner" data-cat="${cat.id}" style="padding: 8px 14px; font-size: 0.66rem;">⬇ Download 9:16 Letter</button>` : ""}
-                    </div>
-                `;
-                nomineesGrid.appendChild(card);
-            });
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <button type="button" class="btn-vote winner-btn" disabled>👑 Elected 2027</button>
+                </div>
+            `;
+            nomineesGrid.appendChild(card);
         }
 
-        if (bannersGrid) {
-            bannersGrid.addEventListener("click", (e) => {
-                const banner = e.target.closest(".category-banner-card");
-                if (!banner) return;
-                activeCategoryId = banner.getAttribute("data-cat-id");
-                if (bannersView) bannersView.style.display = "none";
-                if (categoryView) categoryView.classList.add("active");
-                history.replaceState(null, "", `?cat=${activeCategoryId}`);
-                renderCategoryVotingView(activeCategoryId);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            });
-        }
+        // Winner cards are display-only; clicking does nothing.
 
         const backBtn = document.getElementById("back-to-banners");
         if (backBtn) {
@@ -810,12 +794,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        const initialCat = new URLSearchParams(window.location.search).get("cat");
-        if (initialCat && categories.some(c => c.id === initialCat)) {
-            activeCategoryId = initialCat;
-            if (bannersView) bannersView.style.display = "none";
-            if (categoryView) categoryView.classList.add("active");
-        }
+        // Winner cards only; ?cat= detail view disabled.
 
         const shareBallotBtn = document.getElementById("share-ballot-btn");
         if (shareBallotBtn) {

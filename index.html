@@ -527,6 +527,73 @@
             font-weight: 400;
         }
 
+    
+        /* --- Synced Post Text Color & Left Border + Styled Wing Details Card --- */
+        body.theme-home-vault {
+            --post-accent: #0d5c75;
+        }
+        body.theme-home-vault .card:not(.spotlight-card) {
+            border-left: 4px solid var(--post-accent) !important;
+        }
+        body.theme-home-vault .card:not(.spotlight-card) h3 {
+            color: var(--post-accent) !important;
+            font-weight: 800 !important;
+        }
+        body.theme-home-vault .card:not(.spotlight-card):hover {
+            border-color: var(--post-accent) !important;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42), 0 0 16px rgba(13, 92, 117, 0.22) !important;
+        }
+        body.theme-home-vault .wing-intro-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+            border: 1.5px solid #bae6fd;
+            border-left: 5px solid var(--post-accent);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin: 14px 0 22px;
+            color: #0f172a;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            text-align: left;
+        }
+        body.theme-home-vault .wing-intro-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        body.theme-home-vault .wing-intro-card h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a !important;
+            margin: 0;
+        }
+        body.theme-home-vault .wing-intro-badge {
+            font-size: 0.66rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--post-accent);
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        body.theme-home-vault .wing-intro-card .directorate-work-summary {
+            color: #334155 !important;
+            text-align: left !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            font-size: 0.88rem !important;
+            line-height: 1.65 !important;
+        }
+        body.theme-home-vault .wing-intro-card .card-hint-faded {
+            color: #64748b !important;
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -648,108 +715,88 @@
 
             <!-- 1. CORE COMMITTEE -->
             <section id="committee">
-                <div class="section-header">
-                    <h2>Core Committee</h2>
-                    <p class="directorate-work-summary">The Core Committee leads state-wide guild administration, policy representation, and member governance across all 13 districts of Uttarakhand. It oversees official records, contract and credit protection rules, and annual registry audits. It coordinates district chapters across Garhwal and Kumaon while managing workshops and events. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Core Committee</h2><span class="wing-intro-badge">FEA-CC • Wing Details</span></div><p class="directorate-work-summary">The Core Committee leads state-wide guild administration, policy representation, and member governance across all 13 districts of Uttarakhand. It oversees official records, contract and credit protection rules, and annual registry audits. It coordinates district chapters across Garhwal and Kumaon while managing workshops and events. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
                     <div class="card profile-trigger" data-member="Narendra Negi"><h3>President</h3><p>Narendra Negi</p></div>
                     <div class="card profile-trigger" data-member="Ronish"><h3>Vice President</h3><p>Ronish</p></div>
                     <div class="card profile-trigger" data-member="Karanveer Rawat"><h3>Secretary</h3><p>Karanveer Rawat</p></div>
                     <div class="card profile-trigger" data-member="Hemchand Pandey"><h3>Joint Secretary</h3><p>Hemchand Pandey</p></div>
                     <div class="card profile-trigger" data-member="Sumit"><h3>General Secretary</h3><p>Sumit</p></div>
-                    <div class="card profile-trigger" data-member="Priya Rawat"><h3>Legal Head</h3><p>Priya Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Rohit Chauhan"><h3>Registry Head</h3><p>Rohit Chauhan</p></div>
-                    <div class="card profile-trigger" data-member="Vivek Singh"><h3>Events Head</h3><p>Vivek Singh</p></div>
+                    <div class="card profile-trigger" data-member="Priya Rawat"><h3>Chief Legal Advisor</h3><p>Priya Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Rohit Chauhan"><h3>Membership Director</h3><p>Rohit Chauhan</p></div>
+                    <div class="card profile-trigger" data-member="Vivek Singh"><h3>Event Logistics Head</h3><p>Vivek Singh</p></div>
                     <div class="card profile-trigger" data-member="Neha Karki"><h3>PR Head</h3><p>Neha Karki</p></div>
                 </div>
             </section>
 
             <!-- 2. EDITORIAL DIRECTORATE -->
             <section id="video-editing">
-                <div class="section-header">
-                    <h2>Editorial Directorate</h2>
-                    <p class="directorate-work-summary">The Editorial Directorate shapes raw camera footage into narrative feature cuts, trailers, promos, and documentary films. It manages proxy workflows, multi-cam syncing, timeline versioning, and DI color grading. It also handles timeline conform, delivery QC checks, and shared editing resources. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Editorial Directorate</h2><span class="wing-intro-badge">FEA-ED • Wing Details</span></div><p class="directorate-work-summary">The Editorial Directorate shapes raw camera footage into narrative feature cuts, trailers, promos, and documentary films. It manages proxy workflows, multi-cam syncing, timeline versioning, and DI color grading. It also handles timeline conform, delivery QC checks, and shared editing resources. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
                     <div class="card profile-trigger" data-member="Sarvesh Kushwaha"><h3>Executive Director</h3><p>Sarvesh Kushwaha</p></div>
-                    <div class="card profile-trigger" data-member="Raghavendra Negi"><h3>Deputy Director</h3><p>Raghavendra Negi</p></div>
-                    <div class="card profile-trigger" data-member="Deepak"><h3>Post Supervisor</h3><p>Deepak</p></div>
-                    <div class="card profile-trigger" data-member="Ankit Khanduri"><h3>Lead Editor</h3><p>Ankit Khanduri</p></div>
-                    <div class="card profile-trigger" data-member="Anurag Shukla"><h3>Promo Lead</h3><p>Anurag Shukla</p></div>
-                    <div class="card profile-trigger" data-member="Meenakshi Bhatt"><h3>Docu Editor</h3><p>Meenakshi Bhatt</p></div>
-                    <div class="card profile-trigger" data-member="Abhishek Yadav"><h3>Conform Lead</h3><p>Abhishek Yadav</p></div>
+                    <div class="card profile-trigger" data-member="Raghavendra Negi"><h3>Deputy Executive Director</h3><p>Raghavendra Negi</p></div>
+                    <div class="card profile-trigger" data-member="Deepak"><h3>Post-Production Supervisor</h3><p>Deepak</p></div>
+                    <div class="card profile-trigger" data-member="Ankit Khanduri"><h3>Lead Narrative Editor</h3><p>Ankit Khanduri</p></div>
+                    <div class="card profile-trigger" data-member="Anurag Shukla"><h3>Trailer Supervisor</h3><p>Anurag Shukla</p></div>
+                    <div class="card profile-trigger" data-member="Meenakshi Bhatt"><h3>Documentary Lead Editor</h3><p>Meenakshi Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Abhishek Yadav"><h3>Conform Supervisor</h3><p>Abhishek Yadav</p></div>
                     <div class="card profile-trigger" data-member="Saurabh Panwar"><h3>Multi-Cam Lead</h3><p>Saurabh Panwar</p></div>
-                    <div class="card profile-trigger" data-member="Ritu Srivastava"><h3>QC Lead</h3><p>Ritu Srivastava</p></div>
+                    <div class="card profile-trigger" data-member="Ritu Srivastava"><h3>QC Supervisor</h3><p>Ritu Srivastava</p></div>
                     <div class="card profile-trigger" data-member="Niharika"><h3>Associate Editor</h3><p>Niharika</p></div>
-                    <div class="card profile-trigger" data-member="Payal Rawat"><h3>Post Producer</h3><p>Payal Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Varun"><h3>Coordinator</h3><p>Varun</p></div>
-                    <div class="card profile-trigger" data-member="Pranit Bisht"><h3>Asset Lead</h3><p>Pranit Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Prerna"><h3>DI Colorist</h3><p>Prerna</p></div>
+                    <div class="card profile-trigger" data-member="Payal Rawat"><h3>Post-Producer</h3><p>Payal Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Varun"><h3>Project Coordinator</h3><p>Varun</p></div>
+                    <div class="card profile-trigger" data-member="Pranit Bisht"><h3>Resource Person</h3><p>Pranit Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Prerna"><h3>Colorist / DI</h3><p>Prerna</p></div>
                     <div class="card profile-trigger" data-member="Nandini Nautiyal"><h3>Supervising Editor</h3><p>Nandini Nautiyal</p></div>
                     <div class="card profile-trigger" data-member="Neha Sharma"><h3>Assistant Editor</h3><p>Neha Sharma</p></div>
-                    <div class="card profile-trigger" data-member="Tanmay Pant"><h3>Grading Lead</h3><p>Tanmay Pant</p></div>
-                    <div class="card profile-trigger" data-member="Ritika Bisht"><h3>Colorist</h3><p>Ritika Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Tanmay Pant"><h3>Chief Grading Architect</h3><p>Tanmay Pant</p></div>
+                    <div class="card profile-trigger" data-member="Ritika Bisht"><h3>Junior Colorist</h3><p>Ritika Bisht</p></div>
                 </div>
             </section>
 
             <!-- 3. EDITING CRAFT DIRECTORATE -->
             <section id="editing-craft">
-                <div class="section-header">
-                    <h2>Editing Craft Directorate</h2>
-                    <p class="directorate-work-summary">The Editing Craft Directorate focuses on narrative pacing, rhythm assembly, DI color finishing, and look development. It manages EDL/XML conform roundtrips, promo cutdowns, and audio/title sync integration. It also ensures clean master exports before final theatrical or digital release. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Editing Craft Directorate</h2><span class="wing-intro-badge">FEA-EC • Wing Details</span></div><p class="directorate-work-summary">The Editing Craft Directorate focuses on narrative pacing, rhythm assembly, DI color finishing, and look development. It manages EDL/XML conform roundtrips, promo cutdowns, and audio/title sync integration. It also ensures clean master exports before final theatrical or digital release. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Devansh Bhatt"><h3>Cut Director</h3><p>Devansh Bhatt</p></div>
-                    <div class="card profile-trigger" data-member="Kavya Rawat"><h3>Pacing Editor</h3><p>Kavya Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Siddharth Joshi"><h3>Rhythm Editor</h3><p>Siddharth Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Megha Bisht"><h3>DI Finishing Lead</h3><p>Megha Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Rohan Kandpal"><h3>LookDev Colorist</h3><p>Rohan Kandpal</p></div>
-                    <div class="card profile-trigger" data-member="Aarohi Negi"><h3>Sync Integrator</h3><p>Aarohi Negi</p></div>
-                    <div class="card profile-trigger" data-member="Ishita Chauhan"><h3>Conform Lead</h3><p>Ishita Chauhan</p></div>
-                    <div class="card profile-trigger" data-member="Prateek Uniyal"><h3>Promo Cut Lead</h3><p>Prateek Uniyal</p></div>
-                    <div class="card profile-trigger" data-member="Tanvi Dobhal"><h3>Finishing QC</h3><p>Tanvi Dobhal</p></div>
-                    <div class="card profile-trigger" data-member="Deepak"><h3>Post Supervisor</h3><p>Deepak</p></div>
-                    <div class="card profile-trigger" data-member="Ankit Khanduri"><h3>Assembly Editor</h3><p>Ankit Khanduri</p></div>
-                    <div class="card profile-trigger" data-member="Prerna"><h3>Colorist</h3><p>Prerna</p></div>
+                    <div class="card profile-trigger" data-member="Devansh Bhatt"><h3>Editing Craft Director</h3><p>Devansh Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Kavya Rawat"><h3>Narrative Pacing Editor</h3><p>Kavya Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Siddharth Joshi"><h3>Rhythm Assembly Editor</h3><p>Siddharth Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Megha Bisht"><h3>Lead DI Colorist</h3><p>Megha Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Rohan Kandpal"><h3>HDR LookDev Colorist</h3><p>Rohan Kandpal</p></div>
+                    <div class="card profile-trigger" data-member="Aarohi Negi"><h3>Sound Sync Lead</h3><p>Aarohi Negi</p></div>
+                    <div class="card profile-trigger" data-member="Ishita Chauhan"><h3>XML Conform Specialist</h3><p>Ishita Chauhan</p></div>
+                    <div class="card profile-trigger" data-member="Prateek Uniyal"><h3>Promo Cut Specialist</h3><p>Prateek Uniyal</p></div>
+                    <div class="card profile-trigger" data-member="Tanvi Dobhal"><h3>QC Delivery Engineer</h3><p>Tanvi Dobhal</p></div>
+                    <div class="card profile-trigger" data-member="Deepak"><h3>Post-Production Supervisor</h3><p>Deepak</p></div>
+                    <div class="card profile-trigger" data-member="Ankit Khanduri"><h3>Lead Narrative Editor</h3><p>Ankit Khanduri</p></div>
+                    <div class="card profile-trigger" data-member="Prerna"><h3>Colorist / DI</h3><p>Prerna</p></div>
                 </div>
             </section>
 
             <!-- 4. AUDIO & SOUND DIRECTORATE -->
             <section id="audio-sound">
-                <div class="section-header">
-                    <h2>Audio &amp; Sound Directorate</h2>
-                    <p class="directorate-work-summary">The Audio &amp; Sound Directorate handles location sound capture, timecode sync, dialogue cleanup, and ADR recording. It creates layered soundscapes, organic foley effects, and original background scores for regional cinema. It also delivers surround mixing, spatial audio, and loudness-compliant mastering. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Audio &amp; Sound Directorate</h2><span class="wing-intro-badge">FEA-SD • Wing Details</span></div><p class="directorate-work-summary">The Audio &amp; Sound Directorate handles location sound capture, timecode sync, dialogue cleanup, and ADR recording. It creates layered soundscapes, organic foley effects, and original background scores for regional cinema. It also delivers surround mixing, spatial audio, and loudness-compliant mastering. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Mallika Arora"><h3>Wing Director</h3><p>Mallika Arora</p></div>
-                    <div class="card profile-trigger" data-member="Raghavendra Joshi"><h3>Sound Designer</h3><p>Raghavendra Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Devansh Nautiyal"><h3>Foley Artist</h3><p>Devansh Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Mallika Arora"><h3>Audio & Sound Director</h3><p>Mallika Arora</p></div>
+                    <div class="card profile-trigger" data-member="Raghavendra Joshi"><h3>Lead Sound Designer</h3><p>Raghavendra Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Devansh Nautiyal"><h3>Senior Foley Artist</h3><p>Devansh Nautiyal</p></div>
                     <div class="card profile-trigger" data-member="Shreya Semwal"><h3>ADR Editor</h3><p>Shreya Semwal</p></div>
                     <div class="card profile-trigger" data-member="Manish Kandari"><h3>Surround Mixer</h3><p>Manish Kandari</p></div>
                     <div class="card profile-trigger" data-member="Aarav Uniyal"><h3>BGM Composer</h3><p>Aarav Uniyal</p></div>
-                    <div class="card profile-trigger" data-member="Kanika Bahuguna"><h3>Mastering Lead</h3><p>Kanika Bahuguna</p></div>
-                    <div class="card profile-trigger" data-member="Siddharth Gairola"><h3>Spatial Mixer</h3><p>Siddharth Gairola</p></div>
-                    <div class="card profile-trigger" data-member="Yashika Dobhal"><h3>Location Sound</h3><p>Yashika Dobhal</p></div>
+                    <div class="card profile-trigger" data-member="Kanika Bahuguna"><h3>Audio Mastering Engineer</h3><p>Kanika Bahuguna</p></div>
+                    <div class="card profile-trigger" data-member="Siddharth Gairola"><h3>Dolby Atmos Specialist</h3><p>Siddharth Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Yashika Dobhal"><h3>Location Sound Lead</h3><p>Yashika Dobhal</p></div>
                 </div>
             </section>
 
             <!-- 5. CINEMATICS DIRECTORATE -->
             <section id="cinematics-dir">
-                <div class="section-header">
-                    <h2>Cinematics Directorate</h2>
-                    <p class="directorate-work-summary">The Cinematics Directorate guides visual framing, shot composition, camera blocking, and scene flow. It develops storyboards, pre-visualization animatics, and 3D virtual stage layouts before principal photography. It aligns visual storytelling intent across camera and post teams. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Cinematics Directorate</h2><span class="wing-intro-badge">FEA-CN • Wing Details</span></div><p class="directorate-work-summary">The Cinematics Directorate guides visual framing, shot composition, camera blocking, and scene flow. It develops storyboards, pre-visualization animatics, and 3D virtual stage layouts before principal photography. It aligns visual storytelling intent across camera and post teams. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Sarthak"><h3>Cinematics Lead</h3><p>Sarthak</p></div>
-                    <div class="card profile-trigger" data-member="Divyansh"><h3>Pre-Viz Lead</h3><p>Divyansh</p></div>
-                    <div class="card profile-trigger" data-member="Devendra Joshi"><h3>Virtual Stage Lead</h3><p>Devendra Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Shot Planner</h3><p>Kavita Rautela</p></div>
+                    <div class="card profile-trigger" data-member="Sarthak"><h3>Cinematics Supervisor</h3><p>Sarthak</p></div>
+                    <div class="card profile-trigger" data-member="Divyansh"><h3>Visualizer</h3><p>Divyansh</p></div>
+                    <div class="card profile-trigger" data-member="Devendra Joshi"><h3>Virtual Set Designer</h3><p>Devendra Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Storyboard Illustrator</h3><p>Kavita Rautela</p></div>
                     <div class="card profile-trigger" data-member="Raghav Rawat"><h3>Camera Blocking</h3><p>Raghav Rawat</p></div>
                     <div class="card profile-trigger" data-member="Neha Bisht"><h3>Storyboard Artist</h3><p>Neha Bisht</p></div>
                     <div class="card profile-trigger" data-member="Karan Mehra"><h3>Animatics Editor</h3><p>Karan Mehra</p></div>
@@ -763,17 +810,13 @@
 
             <!-- 6. VFX DIRECTORATE -->
             <section id="vfx-dir">
-                <div class="section-header">
-                    <h2>VFX Directorate</h2>
-                    <p class="directorate-work-summary">The VFX Directorate handles camera matchmove, planar tracking, rotoscoping, wire removal, and clean-plate prep. It integrates 3D renders, set extensions, and live-action plates through node-based compositing. It also applies AI-assisted visual and upscaling workflows. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>VFX Directorate</h2><span class="wing-intro-badge">FEA-VX • Wing Details</span></div><p class="directorate-work-summary">The VFX Directorate handles camera matchmove, planar tracking, rotoscoping, wire removal, and clean-plate prep. It integrates 3D renders, set extensions, and live-action plates through node-based compositing. It also applies AI-assisted visual and upscaling workflows. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
                     <div class="card profile-trigger" data-member="Sunita Dandriyal"><h3>VFX Director</h3><p>Sunita Dandriyal</p></div>
-                    <div class="card profile-trigger" data-member="Keshav Rawat"><h3>Matchmove Lead</h3><p>Keshav Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Vikrant Rawat"><h3>Compositor Lead</h3><p>Vikrant Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Tanya Bisht"><h3>Roto Lead</h3><p>Tanya Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Harshita Negi"><h3>AI VFX Lead</h3><p>Harshita Negi</p></div>
+                    <div class="card profile-trigger" data-member="Keshav Rawat"><h3>Camera Matchmove Lead</h3><p>Keshav Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Vikrant Rawat"><h3>Senior Nuke Compositor</h3><p>Vikrant Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Tanya Bisht"><h3>Rotoscoping Lead</h3><p>Tanya Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Harshita Negi"><h3>AI VFX Specialist</h3><p>Harshita Negi</p></div>
                     <div class="card profile-trigger" data-member="Mayank Pant"><h3>Paint & Prep</h3><p>Mayank Pant</p></div>
                     <div class="card profile-trigger" data-member="Sonal Rawat"><h3>Keying Artist</h3><p>Sonal Rawat</p></div>
                     <div class="card profile-trigger" data-member="Deepak Joshi"><h3>Cleanup Artist</h3><p>Deepak Joshi</p></div>
@@ -786,14 +829,10 @@
 
             <!-- 7. CGI DIRECTORATE -->
             <section id="cgi-dir">
-                <div class="section-header">
-                    <h2>CGI Directorate</h2>
-                    <p class="directorate-work-summary">The CGI Directorate builds 3D models, digital environments, PBR textures, and procedural shaders. It creates smoke, fire, snow, and particle simulations alongside HDRI lighting and look-development. It delivers clean CG passes ready for compositing integration. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>CGI Directorate</h2><span class="wing-intro-badge">FEA-CG • Wing Details</span></div><p class="directorate-work-summary">The CGI Directorate builds 3D models, digital environments, PBR textures, and procedural shaders. It creates smoke, fire, snow, and particle simulations alongside HDRI lighting and look-development. It delivers clean CG passes ready for compositing integration. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Arjun Bisht"><h3>CGI Lead</h3><p>Arjun Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Nitin Bhatt"><h3>FX Artist</h3><p>Nitin Bhatt</p></div>
+                    <div class="card profile-trigger" data-member="Arjun Bisht"><h3>Lead 3D Generalist</h3><p>Arjun Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Nitin Bhatt"><h3>Houdini FX Artist</h3><p>Nitin Bhatt</p></div>
                     <div class="card profile-trigger" data-member="Saurav Joshi"><h3>CG Lighting Lead</h3><p>Saurav Joshi</p></div>
                     <div class="card profile-trigger" data-member="Harshit Kandpal"><h3>Shader Artist</h3><p>Harshit Kandpal</p></div>
                     <div class="card profile-trigger" data-member="Amit Rajput"><h3>Texture Artist</h3><p>Amit Rajput</p></div>
@@ -809,15 +848,11 @@
 
             <!-- 8. MOTION DIRECTORATE -->
             <section id="motion-dir">
-                <div class="section-header">
-                    <h2>Motion Directorate</h2>
-                    <p class="directorate-work-summary">The Motion Directorate designs animated opening titles, kinetic typography, and rhythmic motion sequences. It crafts smooth keyframe pacing, brand motion stings, and dynamic transition accents. It supports film openings, promos, and digital campaigns. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Motion Directorate</h2><span class="wing-intro-badge">FEA-MT • Wing Details</span></div><p class="directorate-work-summary">The Motion Directorate designs animated opening titles, kinetic typography, and rhythmic motion sequences. It crafts smooth keyframe pacing, brand motion stings, and dynamic transition accents. It supports film openings, promos, and digital campaigns. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Prashant"><h3>Motion Lead</h3><p>Prashant</p></div>
+                    <div class="card profile-trigger" data-member="Prashant"><h3>Lead Motion Animator</h3><p>Prashant</p></div>
                     <div class="card profile-trigger" data-member="Harshvardhan Pant"><h3>Kinetic Type Lead</h3><p>Harshvardhan Pant</p></div>
-                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Motion Lead</h3><p>Dhruv Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Card Stylist</h3><p>Dhruv Gairola</p></div>
                     <div class="card profile-trigger" data-member="Lakshya Rawat"><h3>2D Animator</h3><p>Lakshya Rawat</p></div>
                     <div class="card profile-trigger" data-member="Palak Joshi"><h3>3D Motion Lead</h3><p>Palak Joshi</p></div>
                     <div class="card profile-trigger" data-member="Ankur Negi"><h3>Keyframe Artist</h3><p>Ankur Negi</p></div>
@@ -832,15 +867,11 @@
 
             <!-- 9. GFX DIRECTORATE -->
             <section id="gfx-dir">
-                <div class="section-header">
-                    <h2>GFX Directorate</h2>
-                    <p class="directorate-work-summary">The GFX Directorate creates broadcast graphics packages, lower-thirds, HUDs, and on-screen screen interfaces. It prepares reusable motion graphic templates and title cards for films, promos, and digital releases. It ensures clean visual legibility across widescreen and vertical formats. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>GFX Directorate</h2><span class="wing-intro-badge">FEA-FX • Wing Details</span></div><p class="directorate-work-summary">The GFX Directorate creates broadcast graphics packages, lower-thirds, HUDs, and on-screen screen interfaces. It prepares reusable motion graphic templates and title cards for films, promos, and digital releases. It ensures clean visual legibility across widescreen and vertical formats. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Aryan"><h3>GFX Lead</h3><p>Aryan</p></div>
-                    <div class="card profile-trigger" data-member="Simran Bisht"><h3>Screen UI Lead</h3><p>Simran Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Divyansh"><h3>Animatics Lead</h3><p>Divyansh</p></div>
+                    <div class="card profile-trigger" data-member="Aryan"><h3>GFX Supervisor</h3><p>Aryan</p></div>
+                    <div class="card profile-trigger" data-member="Simran Bisht"><h3>UI/UX Screen Designer</h3><p>Simran Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Divyansh"><h3>Visualizer</h3><p>Divyansh</p></div>
                     <div class="card profile-trigger" data-member="Jhanvi Rawat"><h3>HUD Designer</h3><p>Jhanvi Rawat</p></div>
                     <div class="card profile-trigger" data-member="Prakhar Tiwari"><h3>Lower-Thirds</h3><p>Prakhar Tiwari</p></div>
                     <div class="card profile-trigger" data-member="Shalini Bhatt"><h3>Broadcast GFX</h3><p>Shalini Bhatt</p></div>
@@ -855,45 +886,37 @@
 
             <!-- 10. CREATIVE DIRECTORATE -->
             <section id="graphic-design">
-                <div class="section-header">
-                    <h2>Creative Directorate</h2>
-                    <p class="directorate-work-summary">The Creative Directorate leads theatrical key art, campaign posters, concept art, and visual moodboards. It develops regional script calligraphy, matte paintings, editorial layouts, and print-ready artwork. It sets cohesive visual standards across promotional and production materials. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Creative Directorate</h2><span class="wing-intro-badge">FEA-GD • Wing Details</span></div><p class="directorate-work-summary">The Creative Directorate leads theatrical key art, campaign posters, concept art, and visual moodboards. It develops regional script calligraphy, matte paintings, editorial layouts, and print-ready artwork. It sets cohesive visual standards across promotional and production materials. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
                     <div class="card profile-trigger" data-member="Shivani Joshi"><h3>Creative Director</h3><p>Shivani Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Sneha Rana"><h3>Deputy Director</h3><p>Sneha Rana</p></div>
-                    <div class="card profile-trigger" data-member="Sachin"><h3>Print Artist</h3><p>Sachin</p></div>
-                    <div class="card profile-trigger" data-member="Devika Bora"><h3>Design Lead</h3><p>Devika Bora</p></div>
+                    <div class="card profile-trigger" data-member="Sneha Rana"><h3>Deputy Creative Director</h3><p>Sneha Rana</p></div>
+                    <div class="card profile-trigger" data-member="Sachin"><h3>Production Artist</h3><p>Sachin</p></div>
+                    <div class="card profile-trigger" data-member="Devika Bora"><h3>Post-Production Resource</h3><p>Devika Bora</p></div>
                     <div class="card profile-trigger" data-member="Priyanshi Joshi"><h3>Concept Artist</h3><p>Priyanshi Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Udit Sharma"><h3>Env Artist</h3><p>Udit Sharma</p></div>
-                    <div class="card profile-trigger" data-member="Sanyam"><h3>Brand Designer</h3><p>Sanyam</p></div>
-                    <div class="card profile-trigger" data-member="Shailendra Singh"><h3>Retouch Artist</h3><p>Shailendra Singh</p></div>
-                    <div class="card profile-trigger" data-member="Rohan Mishra"><h3>Matte Painter</h3><p>Rohan Mishra</p></div>
-                    <div class="card profile-trigger" data-member="Kunal Pandey"><h3>Calligrapher</h3><p>Kunal Pandey</p></div>
-                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Storyboarder</h3><p>Kavita Rautela</p></div>
+                    <div class="card profile-trigger" data-member="Udit Sharma"><h3>Concept Artist</h3><p>Udit Sharma</p></div>
+                    <div class="card profile-trigger" data-member="Sanyam"><h3>Associate Graphic Designer</h3><p>Sanyam</p></div>
+                    <div class="card profile-trigger" data-member="Shailendra Singh"><h3>Assistant Graphic Designer</h3><p>Shailendra Singh</p></div>
+                    <div class="card profile-trigger" data-member="Rohan Mishra"><h3>Lead Matte Painter</h3><p>Rohan Mishra</p></div>
+                    <div class="card profile-trigger" data-member="Kunal Pandey"><h3>Cinematic Calligrapher</h3><p>Kunal Pandey</p></div>
+                    <div class="card profile-trigger" data-member="Kavita Rautela"><h3>Storyboard Illustrator</h3><p>Kavita Rautela</p></div>
                     <div class="card profile-trigger" data-member="Ananya Nautiyal"><h3>Layout Designer</h3><p>Ananya Nautiyal</p></div>
                 </div>
             </section>
 
             <!-- 11. GRAPHIC CRAFT DIRECTORATE -->
             <section id="graphic-craft">
-                <div class="section-header">
-                    <h2>Graphic Craft Directorate</h2>
-                    <p class="directorate-work-summary">The Graphic Craft Directorate specializes in poster composition, custom display typography, and brand identity systems. It produces multi-page editorial grids, digital illustrations, and composite photo-manipulated artwork. It also manages packaging layouts, CMYK pre-press specs, and title card styling. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p>
-                    <div class="divider"></div>
-                </div>
+                <div class="wing-intro-card"><div class="wing-intro-top"><h2>Graphic Craft Directorate</h2><span class="wing-intro-badge">FEA-GC • Wing Details</span></div><p class="directorate-work-summary">The Graphic Craft Directorate specializes in poster composition, custom display typography, and brand identity systems. It produces multi-page editorial grids, digital illustrations, and composite photo-manipulated artwork. It also manages packaging layouts, CMYK pre-press specs, and title card styling. <span class="card-hint-faded">(Click any card to view their full dossier and conferred titles)</span></p></div>
                 <div class="grid-container">
-                    <div class="card profile-trigger" data-member="Ritika Nautiyal"><h3>Wing Director</h3><p>Ritika Nautiyal</p></div>
+                    <div class="card profile-trigger" data-member="Ritika Nautiyal"><h3>Graphic Craft Director</h3><p>Ritika Nautiyal</p></div>
                     <div class="card profile-trigger" data-member="Aryan Semwal"><h3>Key Art Lead</h3><p>Aryan Semwal</p></div>
-                    <div class="card profile-trigger" data-member="Nandini Pant"><h3>Campaign Lead</h3><p>Nandini Pant</p></div>
-                    <div class="card profile-trigger" data-member="Karan Bisht"><h3>Type Lead</h3><p>Karan Bisht</p></div>
-                    <div class="card profile-trigger" data-member="Shruti Kandari"><h3>Identity Lead</h3><p>Shruti Kandari</p></div>
-                    <div class="card profile-trigger" data-member="Manan Joshi"><h3>Grid Lead</h3><p>Manan Joshi</p></div>
-                    <div class="card profile-trigger" data-member="Pallavi Rawat"><h3>Illustration Lead</h3><p>Pallavi Rawat</p></div>
-                    <div class="card profile-trigger" data-member="Yashvardhan Negi"><h3>Composite Lead</h3><p>Yashvardhan Negi</p></div>
-                    <div class="card profile-trigger" data-member="Ankita Bahuguna"><h3>Pre-Press Lead</h3><p>Ankita Bahuguna</p></div>
-                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Card Lead</h3><p>Dhruv Gairola</p></div>
+                    <div class="card profile-trigger" data-member="Nandini Pant"><h3>Campaign Art Designer</h3><p>Nandini Pant</p></div>
+                    <div class="card profile-trigger" data-member="Karan Bisht"><h3>Lead Typography Artist</h3><p>Karan Bisht</p></div>
+                    <div class="card profile-trigger" data-member="Shruti Kandari"><h3>Brand Identity Architect</h3><p>Shruti Kandari</p></div>
+                    <div class="card profile-trigger" data-member="Manan Joshi"><h3>Editorial Layout Lead</h3><p>Manan Joshi</p></div>
+                    <div class="card profile-trigger" data-member="Pallavi Rawat"><h3>Digital Illustration Lead</h3><p>Pallavi Rawat</p></div>
+                    <div class="card profile-trigger" data-member="Yashvardhan Negi"><h3>Photo Composition Artist</h3><p>Yashvardhan Negi</p></div>
+                    <div class="card profile-trigger" data-member="Ankita Bahuguna"><h3>Pre-Press Specialist</h3><p>Ankita Bahuguna</p></div>
+                    <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Card Stylist</h3><p>Dhruv Gairola</p></div>
                 </div>
             </section>
         </main>

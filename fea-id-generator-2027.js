@@ -9,15 +9,15 @@
     "Shivani Joshi": "Chairperson (Executive Council)",
     "Sarvesh Kushwaha": "Vice Chairperson (Executive Council)",
     "Narendra Negi": "President",
-    "Ronish": "Director of Operations (Executive Council)",
-    "Sneha Rana": "Director of Outreach & Programs (Executive Council)",
-    "Priya Rawat": "Director of Legal & Rights Governance (Executive Council)",
-    "Devansh Bhatt": "Director of Editing Craft & Finishing (Executive Council)",
-    "Sarthak": "Director of Cinematics (Executive Council)",
-    "Arjun Bisht": "Director of CGI (Executive Council)",
-    "Prashant": "Director of Motion (Executive Council)",
-    "Aryan": "Director of GFX (Executive Council)",
-    "Ritika Nautiyal": "Director of Graphic Craft & Visual Identity (Executive Council)"
+    "Ronish": "Operations Director",
+    "Sneha Rana": "Outreach Director",
+    "Priya Rawat": "Legal Rights Director",
+    "Devansh Bhatt": "Council Director of Standards",
+    "Sarthak": "Council Director of Vision",
+    "Arjun Bisht": "Council Director of Innovation",
+    "Prashant": "Council Director of Programs",
+    "Aryan": "Council Director of Quality",
+    "Ritika Nautiyal": "Council Director of Heritage"
   };
 
   let cachedLogoImg = null;
