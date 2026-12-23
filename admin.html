@@ -839,14 +839,7 @@
                             <span class="hub-cta">Open Notices Panel →</span>
                         </div>
 
-                        <div class="admin-hub-card" data-open-panel="admin-assoc-cert-editor" style="border-left-color: #059669;; display:none !important;">
-                            <span class="admin-hub-card-num">02</span>
-                            <h4>🏅 Association &amp; Wing Certificates</h4>
-                            <p>Add new institutional certificates or edit any of the 750+ catalog certificates live.</p>
-                            <span class="hub-cta">Open Certificates Panel →</span>
-                        </div>
-
-                        <div class="admin-hub-card" data-open-panel="admin-ind-cert-editor" style="border-left-color: #0d3b4c;; display:none !important;">
+<div class="admin-hub-card" data-open-panel="admin-ind-cert-editor" style="border-left-color: #0d3b4c;; display:none !important;">
                             <span class="admin-hub-card-num">03</span>
                             <h4>🪪 Edit Individual Certificates</h4>
                             <p>Search and edit any member's <code>FEA-CERT-2026/...</code> title, date, post, citation, or signatories.</p>
@@ -947,100 +940,7 @@
                     </div>
                 </div>
 
-                
-                <!-- 2. CERTIFICATES & ACCREDITATIONS MANAGER -->
-                <div class="notice-card" id="admin-assoc-cert-editor">
-                    <div class="notice-meta">
-                        <span class="notice-badge live">Certifications</span>
-                        <span class="notice-date">UP TO TODAY ONLY</span>
-                    </div>
-                    <h3>Issue &amp; Manage Official Certificates</h3>
-                    <p>Add new accreditations &amp; certificates (dates strictly up to today) with every detail covered and instant sync to the Certifications Vault.</p>
-                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
-                    </div>
 
-                    <form id="admin-add-cert-form" class="admin-mini-card" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
-                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
-                            <h4 id="cert-form-heading" style="margin: 0;">+ Add New Certificate / Accreditation</h4>
-                            <button type="button" id="cert-cancel-edit-btn" class="admin-shift-btn" style="display: none;">✕ Cancel Edit</button>
-                        </div>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
-                            <div>
-                                <label class="admin-field-label">Directorate Wing *</label>
-                                <select id="cert-admin-wing" class="glass-input" required>
-                                    <option value="core" data-code="CC" data-name="Governance & Guild (Core Committee)">Governance &amp; Guild (FEA-CC)</option>
-                                    <option value="editorial" data-code="ED" data-name="Editorial Directorate (FEA-ED)">Editorial Directorate (FEA-ED)</option>
-                                    <option value="creative" data-code="GD" data-name="Creative Directorate (FEA-GD)">Creative Directorate (FEA-GD)</option>
-                                    <option value="audio" data-code="SD" data-name="Audio & Sound Directorate (FEA-SD)">Audio &amp; Sound Directorate (FEA-SD)</option>
-                                    <option value="vfx" data-code="VX" data-name="VFX, CGI & Motion Directorate (FEA-VX)">VFX, CGI &amp; Motion (FEA-VX)</option>
-                                    <option value="editing-craft" data-code="EC" data-name="Editing Craft & Finishing Directorate (FEA-EC)">Editing Craft &amp; Finishing (FEA-EC)</option>
-                                    <option value="graphic-craft" data-code="GC" data-name="Graphic Craft & Visual Identity Directorate (FEA-GC)">Graphic Craft &amp; Visual Identity (FEA-GC)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="admin-field-label">Specialized Division *</label>
-                                <input type="text" id="cert-admin-division" class="glass-input" placeholder="e.g. DI Color Grading & Finishing" required>
-                            </div>
-                            <div>
-                                <label class="admin-field-label">Classification Tier *</label>
-                                <select id="cert-admin-priority" class="glass-input" required>
-                                    <option value="1">P1 • Apex Honor</option>
-                                    <option value="2" selected>P2 • National Standard</option>
-                                    <option value="3">P3 • Directorate Seal</option>
-                                    <option value="4">P4 • Technical Compliance</option>
-                                    <option value="5">P5 • Guild Recognition</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
-                            <div>
-                                <label class="admin-field-label">Certificate / Citation Title *</label>
-                                <input type="text" id="cert-admin-title" class="glass-input" placeholder="e.g. ACEScct & HDR Finishing Excellence Seal" required>
-                            </div>
-                            <div>
-                                <label class="admin-field-label">Date Conferred (Max Today) *</label>
-                                <input type="date" id="cert-admin-date" class="glass-input" required>
-                            </div>
-                            <div>
-                                <label class="admin-field-label">Reference No. (Auto / Custom)</label>
-                                <input type="text" id="cert-admin-ref" class="glass-input" placeholder="Auto-generated if blank">
-                            </div>
-                        </div>
-
-                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px;">
-                            <div>
-                                <label class="admin-field-label">Led By (Lead Name) *</label>
-                                <input type="text" id="cert-admin-lead" class="glass-input" placeholder="e.g. Sarvesh Kushwaha" required>
-                            </div>
-                            <div>
-                                <label class="admin-field-label">Conferred Upon *</label>
-                                <input type="text" id="cert-admin-recipient" class="glass-input" value="Film Editor's Association (FEA), Uttarakhand" required>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="admin-field-label">Reason Conferred *</label>
-                            <textarea id="cert-admin-why" class="glass-input" rows="2" placeholder="Describe the technical or institutional achievement..." required style="resize: vertical;"></textarea>
-                        </div>
-
-                        <div>
-                            <label class="admin-field-label">Objective &amp; Impact *</label>
-                            <textarea id="cert-admin-purpose" class="glass-input" rows="2" placeholder="Describe the industry standard or creator benefit established..." required style="resize: vertical;"></textarea>
-                        </div>
-
-                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-                            <button type="submit" id="cert-form-submit-btn" class="glass-btn" style="min-width: auto;">✦ Publish Certificate Live</button>
-                            <span id="cert-admin-status" style="font-size: 0.8rem; color: #92400e; font-weight: 700;"></span>
-                        </div>
-                    </form>
-
-                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px;">
-                        <span id="cert-scope-summary" style="font-size: 0.74rem; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: 0.8px;">Editable Certificates</span>
-                        <input type="text" id="cert-admin-search" class="glass-input" placeholder="Filter certificates by title, ref no., or lead..." style="max-width: 300px; padding: 8px 12px; font-size: 0.78rem;">
-                    </div>
-                    <div id="admin-custom-certs-list" class="admin-log-list" style="margin-top: 8px;"></div>
-                </div>
 
 
                 
@@ -1780,7 +1680,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
             if (isMemberOnly) {
                 document.getElementById("admin-notice-sched-editor")?.classList.add("admin-panel-hidden");
-                document.getElementById("admin-assoc-cert-editor")?.classList.add("admin-panel-hidden");
+                document.getElementById()?.classList.add("admin-panel-hidden");
                 document.getElementById("admin-ind-cert-editor")?.classList.add("admin-panel-hidden");
                 document.getElementById("admin-issue-mcert-card")?.classList.add("admin-panel-hidden");
                 document.getElementById("admin-audit-log-card")?.classList.add("admin-panel-hidden");
@@ -2484,7 +2384,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const panelIds = [
     "admin-idgen-tab-card",
     "admin-notice-sched-editor",
-    "admin-assoc-cert-editor",
     "admin-ind-cert-editor",
     "admin-issue-mcert-card",
     "admin-authority-matrix-card",

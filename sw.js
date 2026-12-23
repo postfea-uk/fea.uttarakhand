@@ -1,4 +1,4 @@
-const CACHE_NAME = "fea-uk-app-v156";
+const CACHE_NAME = "fea-uk-app-v157";
 const CORE_ASSETS = [
   "./",
   "./index.html",
