@@ -234,6 +234,23 @@ document.addEventListener("DOMContentLoaded", () => {
         return `FEA-UK/${year}/${num}`;
     }
 
+    
+    function normalizeNoticeWing(rawWing) {
+        const w = String(rawWing || "").trim();
+        if (w === "Graphic Designer" || w === "Creative Directorate (GD)") return "Creative Directorate";
+        if (w === "VFX, CGI & Motion Directorate" || w === "VFX Directorate (VX)") return "VFX Directorate";
+        if (w === "Editing Craft & Finishing Directorate" || w === "Editing Craft Directorate (EC)") return "Editing Craft Directorate";
+        if (w === "Graphic Craft & Visual Identity Directorate" || w === "Graphic Craft Directorate (GC)") return "Graphic Craft Directorate";
+        if (w === "Editorial Directorate (ED)") return "Editorial Directorate";
+        if (w === "Audio & Sound Directorate (SD)") return "Audio & Sound Directorate";
+        if (w === "Cinematics Directorate (CN)") return "Cinematics Directorate";
+        if (w === "CGI Directorate (CG)") return "CGI Directorate";
+        if (w === "Motion Directorate (MT)") return "Motion Directorate";
+        if (w === "GFX Directorate (FX)") return "GFX Directorate";
+        if (w === "Core Committee (CC)") return "Core Committee";
+        return w;
+    }
+
     function getWingDisplayName(wing) {
         return wing === "Board of Directors" ? "Executive Council" : wing;
     }
@@ -685,10 +702,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const allBtn = document.querySelector('#notices-filters .wing-pill[data-wing="all"]');
         if (allBtn) allBtn.innerText = `All Notices (${all.length})`;
+        const wingCounts = {};
+        all.forEach(n => {
+            const nw = normalizeNoticeWing(n.adminType);
+            wingCounts[nw] = (wingCounts[nw] || 0) + 1;
+        });
+        document.querySelectorAll('#notices-filters .wing-pill[data-wing]').forEach(btn => {
+            const dw = btn.getAttribute('data-wing');
+            if (dw === 'all') return;
+            if (!btn.dataset.baseLabel) btn.dataset.baseLabel = btn.textContent.replace(/\s*\(\d+\)$/, '').trim();
+            const cnt = wingCounts[dw] || 0;
+            btn.textContent = `${btn.dataset.baseLabel} (${cnt})`;
+        });
 
         const filtered = all
             .filter(n => {
-                const matchWing = activeWing === "all" || n.adminType === activeWing;
+                const matchWing = activeWing === "all" || normalizeNoticeWing(n.adminType) === activeWing;
                 const matchTag = activeTag === "all" || (n.badge || "").toLowerCase() === activeTag.toLowerCase();
                 const hay = `${n.refNo || ""} ${n.title} ${n.body} ${n.postedBy} ${n.designation || ""} ${n.adminType} ${n.badge} ${n.date}`.toLowerCase();
                 const matchSearch = !searchQuery || hay.includes(searchQuery);

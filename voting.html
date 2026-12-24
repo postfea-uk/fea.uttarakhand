@@ -876,6 +876,48 @@
             cursor: default !important;
         }
 
+    
+        body.theme-voting .banner-votes-count,
+        body.theme-voting .vote-meter-labels,
+        body.theme-voting .vote-meter-labels span,
+        body.theme-voting .pct-pill {
+            color: #0f172a !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        body.theme-voting .banner-votes-count strong,
+        body.theme-voting .vote-meter-labels strong,
+        body.theme-voting .pct-pill {
+            color: #0f766e !important;
+            font-weight: 800 !important;
+        }
+
+    
+        /* --- Fix: ensure vote counts & progress bars sit ABOVE card ::before overlay --- */
+        body.theme-voting .category-banner-card .banner-top-meta,
+        body.theme-voting .category-banner-card .banner-body,
+        body.theme-voting .category-banner-card .banner-footer,
+        body.theme-voting .category-banner-card .vote-meter-wrap,
+        body.theme-voting .category-banner-card .banner-votes-count {
+            position: relative !important;
+            z-index: 3 !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        body.theme-voting .category-banner-card .vote-bar-bg {
+            background: #e2e8f0 !important;
+            height: 8px !important;
+            border-radius: 999px !important;
+            overflow: hidden !important;
+            position: relative !important;
+            z-index: 3 !important;
+        }
+        body.theme-voting .category-banner-card .vote-bar-fill {
+            height: 100% !important;
+            border-radius: 999px !important;
+            display: block !important;
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
