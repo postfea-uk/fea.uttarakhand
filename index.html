@@ -1661,16 +1661,207 @@ document.addEventListener("DOMContentLoaded", () => {
         pdfBtn.id = "fea-download-dossier-btn";
         pdfBtn.textContent = "⬇ Download Dossier (PDF)";
         pdfBtn.style.cssText = "background:#0f766e; border:1px solid #6ee7b7; color:#ffffff; border-radius:999px; padding:5px 12px; font-size:0.68rem; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; cursor:pointer; margin-left:6px;";
+        
+function buildDirectFeaDossierPdfBytes(data, logoDataUrl) {
+    // Pure client-side PDF 1.4 generator (A4 portrait, Helvetica + Helvetica-Bold, crisp vector/text + FEA header)
+    const escPdf = (s) => String(s || "")
+        .replace(/[^\x20-\x7E]/g, (ch) => {
+            const map = { "\u2014": "-", "\u2013": "-", "\u2022": "*", "\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"', "\u00b7": "*" };
+            return map[ch] || " ";
+        })
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+
+    const wrapLines = (text, maxChars) => {
+        const words = String(text || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+        if (!words.length) return [];
+        const lines = [];
+        let cur = "";
+        for (const w of words) {
+            const next = cur ? cur + " " + w : w;
+            if (next.length <= maxChars) {
+                cur = next;
+            } else {
+                if (cur) lines.push(cur);
+                cur = w.length > maxChars ? w.slice(0, maxChars) : w;
+            }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+    };
+
+    const pageW = 595.28;
+    const pageH = 841.89;
+    const marginX = 46;
+    const contentW = pageW - marginX * 2;
+    const pages = [];
+    let ops = [];
+    let y = pageH - 54;
+
+    const newPage = () => {
+        if (ops.length) pages.push(ops.join("\n"));
+        ops = [];
+        y = pageH - 54;
+        // Top accent bar
+        ops.push(`0.05 0.23 0.30 rg 0 ${pageH - 12} ${pageW} 12 re f`);
+        ops.push(`0.77 0.61 0.15 rg 0 ${pageH - 15} ${pageW} 3 re f`);
+        // Header text
+        ops.push(`BT /F2 11 Tf 0.05 0.23 0.30 rg ${marginX} ${y} Td (FILM EDITOR'S ASSOCIATION \\(FEA\\), UTTARAKHAND) Tj ET`);
+        y -= 14;
+        ops.push(`BT /F1 8.5 Tf 0.30 0.36 0.44 rg ${marginX} ${y} Td (Official Verified Member Dossier  |  Sahastradhara Road, Dehradun) Tj ET`);
+        y -= 10;
+        ops.push(`0.05 0.23 0.30 RG 0.8 w ${marginX} ${y} m ${pageW - marginX} ${y} l S`);
+        y -= 24;
+    };
+
+    const ensureSpace = (needed) => {
+        if (y - needed < 56) newPage();
+    };
+
+    const drawSectionHeading = (title) => {
+        ensureSpace(30);
+        ops.push(`0.95 0.96 0.98 rg ${marginX} ${y - 4} ${contentW} 18 re f`);
+        ops.push(`0.77 0.61 0.15 rg ${marginX} ${y - 4} 3 18 re f`);
+        ops.push(`BT /F2 9 Tf 0.05 0.23 0.30 rg ${marginX + 9} ${y + 1} Td (${escPdf(title.toUpperCase())}) Tj ET`);
+        y -= 24;
+    };
+
+    const drawParagraph = (text, font = "F1", size = 9.8, color = "0.10 0.13 0.18", indent = 0) => {
+        const maxChars = Math.max(40, Math.floor((contentW - indent) / (size * 0.52)));
+        const lines = wrapLines(text, maxChars);
+        for (const line of lines) {
+            ensureSpace(size + 5);
+            ops.push(`BT /${font} ${size} Tf ${color} rg ${marginX + indent} ${y} Td (${escPdf(line)}) Tj ET`);
+            y -= (size + 4.5);
+        }
+    };
+
+    const drawBullets = (items) => {
+        for (const item of items) {
+            const lines = wrapLines(item, 86);
+            lines.forEach((line, idx) => {
+                ensureSpace(15);
+                const prefix = idx === 0 ? "- " : "  ";
+                ops.push(`BT /F1 9.4 Tf 0.12 0.16 0.22 rg ${marginX + 8} ${y} Td (${escPdf(prefix + line)}) Tj ET`);
+                y -= 14;
+            });
+            y -= 2;
+        }
+    };
+
+    newPage();
+
+    // Name & ID
+    const titleLines = wrapLines((data.name || "Member").toUpperCase(), 34);
+    for (const tl of titleLines) {
+        ensureSpace(24);
+        ops.push(`BT /F2 18 Tf 0.06 0.09 0.16 rg ${marginX} ${y} Td (${escPdf(tl)}) Tj ET`);
+        y -= 22;
+    }
+
+    const metaLine = [
+        data.id ? `ID: ${data.id}` : "",
+        data.verified ? `Status: ${data.verified}` : "",
+        data.exp ? `Exp: ${data.exp}` : "",
+        data.status ? `Member Status: ${data.status}` : ""
+    ].filter(Boolean).join("   |   ");
+    if (metaLine) {
+        drawParagraph(metaLine, "F2", 9.2, "0.57 0.25 0.05");
+        y -= 4;
+    }
+
+    if (data.role) {
+        drawSectionHeading("Designation(s)");
+        drawParagraph(data.role, "F2", 9.8, "0.10 0.13 0.18");
+        y -= 4;
+    }
+
+    if (data.wing) {
+        drawSectionHeading("Wing / Directorate");
+        drawParagraph(data.wing, "F1", 9.8, "0.10 0.13 0.18");
+        y -= 4;
+    }
+
+    if (data.bio) {
+        drawSectionHeading("Profile Summary");
+        drawParagraph(data.bio, "F1", 9.6, "0.12 0.16 0.22");
+        y -= 4;
+    }
+
+    if (data.skills && data.skills.length) {
+        drawSectionHeading("Core Expertise");
+        drawParagraph(data.skills.join("  •  "), "F1", 9.5, "0.06 0.09 0.16");
+        y -= 4;
+    }
+
+    if (data.contributions && data.contributions.length) {
+        drawSectionHeading("Key Contributions");
+        drawBullets(data.contributions);
+        y -= 4;
+    }
+
+    if (data.awards && data.awards.length) {
+        drawSectionHeading("Conferred Titles & Honors");
+        drawBullets(data.awards);
+        y -= 4;
+    }
+
+    if (data.badges && data.badges.length) {
+        drawSectionHeading("Badges & Recognition");
+        drawBullets(data.badges);
+        y -= 4;
+    }
+
+    // Footer on last page
+    const footY = 30;
+    ops.push(`0.75 0.78 0.82 RG 0.5 w ${marginX} ${footY + 12} m ${pageW - marginX} ${footY + 12} l S`);
+    ops.push(`BT /F1 8 Tf 0.40 0.45 0.52 rg ${marginX} ${footY} Td (Verify: verify.html?id=${escPdf(data.id || "")}   |   Generated: ${escPdf(data.issuedDate || "")}) Tj ET`);
+    pages.push(ops.join("\n"));
+
+    // Assemble PDF 1.4 objects
+    const objects = [];
+    const addObj = (body) => {
+        objects.push(body);
+        return objects.length;
+    };
+
+    const catalogId = addObj(""); // placeholder
+    const pagesId = addObj("");   // placeholder
+    const font1Id = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    const font2Id = addObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+
+    const pageIds = [];
+    for (const streamStr of pages) {
+        const bytesLen = streamStr.length;
+        const contentId = addObj(`<< /Length ${bytesLen} >>\nstream\n${streamStr}\nendstream`);
+        const pageId = addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 ${font1Id} 0 R /F2 ${font2Id} 0 R >> >> /Contents ${contentId} 0 R >>`);
+        pageIds.push(pageId);
+    }
+
+    objects[pagesId - 1] = `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
+    objects[catalogId - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    for (let i = 0; i < objects.length; i++) {
+        offsets.push(pdf.length);
+        pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+    }
+    const xrefPos = pdf.length;
+    pdf += `xref\n0 ${objects.length + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+    for (let i = 1; i <= objects.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    }
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+    return new Blob([pdf], { type: "application/pdf" });
+}
+
         pdfBtn.addEventListener("click", () => {
             const modalEl = document.getElementById("profile-modal");
             const modalRoot = modalEl ? (modalEl.querySelector(".modal-content") || modalEl) : document.body;
             const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const esc = (s) => String(s || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-
             const byId = (id) => {
                 const el = document.getElementById(id);
                 return el ? clean(el.innerText) : "";
@@ -1681,323 +1872,70 @@ document.addEventListener("DOMContentLoaded", () => {
             const role = byId("profile-modal-role");
             const wing = byId("profile-modal-wing");
             const bio = byId("profile-modal-bio");
-            const expVal = byId("profile-modal-exp-val");
-            const statusVal = byId("profile-modal-status");
-            const verifiedBadge = byId("profile-modal-verified-badge") || "VERIFIED UPTO 2027";
+            const exp = byId("profile-modal-exp-val");
+            const status = byId("profile-modal-status");
+            const verified = byId("profile-modal-verified-badge") || "VERIFIED UPTO 2027";
 
-            // 1. Skills / Core Expertise from #profile-modal-skills
-            const skills = [];
-            const skillsEl = document.getElementById("profile-modal-skills");
-            if (skillsEl) {
-                skillsEl.querySelectorAll("span, div, li, button, a").forEach(el => {
-                    if (el.children.length > 0) return;
-                    const t = clean(el.innerText);
-                    if (t && !skills.includes(t)) skills.push(t);
+            const collectList = (el, sepRegex) => {
+                const out = [];
+                if (!el) return out;
+                el.querySelectorAll("li, span, div, p, button, a").forEach(node => {
+                    if (node.closest("button") && node.tagName !== "BUTTON") return;
+                    if (node.children.length > 0 && node.tagName === "DIV") return;
+                    const t = clean(node.innerText);
+                    if (t && !out.includes(t)) out.push(t);
                 });
-                if (!skills.length && clean(skillsEl.innerText)) {
-                    clean(skillsEl.innerText).split(/[,|•·]+/).forEach(s => {
+                if (!out.length && clean(el.innerText)) {
+                    clean(el.innerText).split(sepRegex).forEach(s => {
                         const t = clean(s);
-                        if (t && !skills.includes(t)) skills.push(t);
+                        if (t && !out.includes(t)) out.push(t);
                     });
                 }
-            }
+                return out;
+            };
 
-            // 2. Contributions from #profile-modal-contributions
-            const contributions = [];
-            const contribEl = document.getElementById("profile-modal-contributions");
-            if (contribEl) {
-                contribEl.querySelectorAll("li, p, div").forEach(el => {
-                    if (el.tagName === "DIV" && el.querySelector("li, p")) return;
-                    const t = clean(el.innerText);
-                    if (t && !contributions.includes(t)) contributions.push(t);
-                });
-                if (!contributions.length && clean(contribEl.innerText)) {
-                    contribEl.innerText.split(/\n+/).forEach(s => {
-                        const t = clean(s);
-                        if (t && !contributions.includes(t)) contributions.push(t);
-                    });
-                }
-            }
+            const skills = collectList(document.getElementById("profile-modal-skills"), /[,|•·]+/);
+            const contributions = collectList(document.getElementById("profile-modal-contributions"), /\n+/);
+            const awards = collectList(document.getElementById("profile-modal-awards"), /[,|•·\n]+/);
 
-            // 3. Awards / Titles / Honors from #profile-modal-awards
-            const awards = [];
-            const awardsEl = document.getElementById("profile-modal-awards");
-            if (awardsEl) {
-                awardsEl.querySelectorAll("li, span, div, p").forEach(el => {
-                    if (el.children.length > 0 && el.tagName === "DIV") return;
-                    const t = clean(el.innerText);
-                    if (t && !awards.includes(t)) awards.push(t);
-                });
-                if (!awards.length && clean(awardsEl.innerText)) {
-                    clean(awardsEl.innerText).split(/[,|•·\n]+/).forEach(s => {
-                        const t = clean(s);
-                        if (t && !awards.includes(t)) awards.push(t);
-                    });
-                }
-            }
-
-            // 4. Badges as-it-is (exact cloned HTML of any badge/medal/ribbon nodes outside the action buttons)
-            const badgeHtmlList = [];
-            const seenBadge = new Set();
+            const badges = [];
+            const seenB = new Set();
             modalRoot.querySelectorAll("[class*='badge'], [class*='apex'], [class*='medal'], [class*='ribbon']").forEach(el => {
                 if (el.id === "profile-modal-verified-badge" || el.id === "profile-modal-id") return;
                 if (el.closest("button") || el.id === "fea-download-dossier-btn") return;
                 if (el.parentElement && el.parentElement.closest("[class*='badge'], [class*='apex'], [class*='medal'], [class*='ribbon']")) return;
                 const t = clean(el.innerText);
-                if (!t || seenBadge.has(t.toLowerCase())) return;
-                seenBadge.add(t.toLowerCase());
-                badgeHtmlList.push(el.outerHTML);
+                if (t && !seenB.has(t.toLowerCase())) {
+                    seenB.add(t.toLowerCase());
+                    badges.push(t);
+                }
             });
 
-            // 5. Any extra text blocks inside modalRoot not already captured
-            const known = new Set([name, id, role, wing, bio, expVal, statusVal, verifiedBadge, ...skills, ...contributions, ...awards].map(x => x.toLowerCase()));
-            const extraLines = [];
+            const known = new Set([name, id, role, wing, bio, exp, status, verified, ...skills, ...contributions, ...awards, ...badges].map(x => x.toLowerCase()));
+            const extra = [];
             modalRoot.querySelectorAll("p, li, div").forEach(el => {
                 if (el.closest("button") || el.classList.contains("close-modal") || el.id === "fea-download-dossier-btn") return;
                 if (el.id && el.id.startsWith("profile-modal-")) return;
                 if (el.querySelector("p, li, h1, h2, h3, h4")) return;
                 const t = clean(el.innerText);
                 if (!t || t.length < 2 || /^(download dossier|download dossier \(pdf\)|×|close)$/i.test(t)) return;
-                if (known.has(t.toLowerCase())) return;
-                if (!extraLines.includes(t)) extraLines.push(t);
+                if (!known.has(t.toLowerCase()) && !extra.includes(t)) extra.push(t);
             });
 
-            const logoUrl = new URL("1000021500-modified.png", window.location.href).href;
             const issuedDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+            const pdfBlob = buildDirectFeaDossierPdfBytes({
+                name, id, role, wing, bio, exp, status, verified,
+                skills, contributions, awards, badges, extra, issuedDate
+            });
 
-            const w = window.open("", "_blank", "width=880,height=980");
-            if (!w) {
-                alert("Please allow pop-ups to download the CV / Dossier PDF.");
-                return;
-            }
-
-            w.document.write(`<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>${esc(name)} (${esc(id)}) — FEA Official CV</title>
-<style>
-    @page { size: A4 portrait; margin: 14mm 15mm; }
-    * { box-sizing: border-box; }
-    html, body {
-        background: #ffffff !important;
-        color: #111827 !important;
-        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-        font-size: 9.8pt;
-        line-height: 1.5;
-        margin: 0;
-        padding: 0;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-    .cv-header {
-        display: flex;
-        align-items: center;
-        gap: 12pt;
-        padding-bottom: 10pt;
-        border-bottom: 2pt solid #0d3b4c;
-        margin-bottom: 12pt;
-    }
-    .cv-logo {
-        width: 48pt;
-        height: 48pt;
-        border-radius: 50%;
-        border: 1.5pt solid #c59b27;
-        object-fit: contain;
-        padding: 2pt;
-        background: #ffffff;
-        flex-shrink: 0;
-    }
-    .cv-org-name {
-        font-size: 11.5pt;
-        font-weight: 800;
-        color: #0d3b4c;
-        text-transform: uppercase;
-        letter-spacing: 0.4pt;
-    }
-    .cv-org-sub {
-        font-size: 8.2pt;
-        color: #475569;
-        margin-top: 2pt;
-    }
-    .cv-top-meta {
-        display: flex;
-        align-items: center;
-        gap: 8pt;
-        margin-bottom: 6pt;
-    }
-    .cv-id {
-        font-size: 8.2pt;
-        font-weight: 700;
-        color: #92400e;
-        background: #fef3c7;
-        border: 1pt solid #f59e0b;
-        padding: 2.5pt 8pt;
-        border-radius: 4pt;
-    }
-    .cv-verified {
-        font-size: 7.8pt;
-        font-weight: 700;
-        color: #065f46;
-        background: #ecfdf5;
-        border: 1pt solid #6ee7b7;
-        padding: 2.5pt 8pt;
-        border-radius: 999px;
-    }
-    .cv-name {
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 20pt;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: #0f172a;
-        margin: 0 0 3pt;
-    }
-    .cv-role {
-        font-size: 9pt;
-        font-weight: 700;
-        color: #92400e;
-        text-transform: uppercase;
-        letter-spacing: 0.5pt;
-        margin: 0 0 2pt;
-    }
-    .cv-wing {
-        font-size: 8.8pt;
-        color: #334155;
-        margin: 0;
-    }
-    .cv-sec {
-        margin-top: 12pt;
-        padding-top: 8pt;
-        border-top: 0.75pt solid #cbd5e1;
-        break-inside: avoid;
-    }
-    .cv-sec-title {
-        font-size: 8.4pt;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1pt;
-        color: #0d3b4c;
-        margin: 0 0 6pt;
-    }
-    .cv-bio {
-        font-size: 9.6pt;
-        color: #1e293b;
-        margin: 0;
-        line-height: 1.55;
-    }
-    .cv-badges-raw {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8pt;
-        align-items: center;
-    }
-    .cv-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6pt;
-    }
-    .cv-chip {
-        font-size: 8.5pt;
-        font-weight: 600;
-        color: #0f172a;
-        background: #f8fafc;
-        border: 0.75pt solid #cbd5e1;
-        border-radius: 999px;
-        padding: 3pt 10pt;
-    }
-    .cv-list {
-        margin: 0;
-        padding-left: 16pt;
-        font-size: 9.4pt;
-        color: #1e293b;
-    }
-    .cv-list li {
-        margin-bottom: 4.5pt;
-    }
-    .cv-awards {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6pt;
-    }
-    .cv-award {
-        font-size: 8.6pt;
-        font-weight: 700;
-        color: #0f172a;
-        background: #fefce8;
-        border: 0.75pt solid #eab308;
-        border-radius: 5pt;
-        padding: 3.5pt 9pt;
-    }
-    .cv-stats {
-        display: flex;
-        gap: 24pt;
-    }
-    .cv-stat strong {
-        display: block;
-        font-size: 13pt;
-        color: #0f172a;
-    }
-    .cv-stat span {
-        font-size: 8pt;
-        font-weight: 700;
-        text-transform: uppercase;
-        color: #475569;
-    }
-    .cv-footer {
-        margin-top: 18pt;
-        padding-top: 7pt;
-        border-top: 1pt solid #94a3b8;
-        font-size: 7.8pt;
-        color: #475569;
-        display: flex;
-        justify-content: space-between;
-    }
-</style>
-</head>
-<body>
-    <div class="cv-header">
-        <img class="cv-logo" src="${logoUrl}" alt="FEA Logo">
-        <div>
-            <div class="cv-org-name">Film Editor's Association (FEA), Uttarakhand</div>
-            <div class="cv-org-sub">Official Verified Member CV &bull; Sahastradhara Road, Dehradun</div>
-        </div>
-    </div>
-
-    <div class="cv-top-meta">
-        <span class="cv-id">${esc(id)}</span>
-        <span class="cv-verified">&#10003; ${esc(verifiedBadge)}</span>
-    </div>
-    <h1 class="cv-name">${esc(name)}</h1>
-    ${role ? `<div class="cv-role">${esc(role)}</div>` : ""}
-    ${wing ? `<div class="cv-wing"><strong>Wing:</strong> ${esc(wing)}</div>` : ""}
-
-    ${bio ? `<div class="cv-sec"><div class="cv-sec-title">Profile Summary</div><p class="cv-bio">${esc(bio)}</p></div>` : ""}
-
-    ${badgeHtmlList.length ? `<div class="cv-sec"><div class="cv-sec-title">Badges</div><div class="cv-badges-raw">${badgeHtmlList.join("")}</div></div>` : ""}
-
-    ${skills.length ? `<div class="cv-sec"><div class="cv-sec-title">Core Expertise</div><div class="cv-chips">${skills.map(s => `<span class="cv-chip">${esc(s)}</span>`).join("")}</div></div>` : ""}
-
-    ${contributions.length ? `<div class="cv-sec"><div class="cv-sec-title">Key Contributions</div><ul class="cv-list">${contributions.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
-
-    ${awards.length ? `<div class="cv-sec"><div class="cv-sec-title">Conferred Titles &amp; Honors</div><div class="cv-awards">${awards.map(a => `<span class="cv-award">${esc(a)}</span>`).join("")}</div></div>` : ""}
-
-    ${(expVal || statusVal) ? `<div class="cv-sec"><div class="cv-sec-title">Experience &amp; Status</div><div class="cv-stats">${expVal ? `<div class="cv-stat"><strong>${esc(expVal)}</strong><span>Years Exp.</span></div>` : ""}${statusVal ? `<div class="cv-stat"><strong>${esc(statusVal)}</strong><span>Member Status</span></div>` : ""}</div></div>` : ""}
-
-    ${extraLines.length ? `<div class="cv-sec"><div class="cv-sec-title">Additional Details</div><ul class="cv-list">${extraLines.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
-
-    <div class="cv-footer">
-        <span>Verify online: verify.html?id=${encodeURIComponent(id)}</span>
-        <span>Generated: ${issuedDate}</span>
-    </div>
-
-    <script>
-        window.onload = function() {
-            setTimeout(function() { window.print(); }, 300);
-        };
-    <\\/script>
-</body>
-</html>`);
-            w.document.close();
+            const dlUrl = URL.createObjectURL(pdfBlob);
+            const a = document.createElement("a");
+            a.href = dlUrl;
+            a.download = `FEA-Dossier-${id.replace(/[^a-zA-Z0-9_-]/g, "")}.pdf`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(dlUrl), 2000);
         });
         targetParent.appendChild(pdfBtn);
     }
