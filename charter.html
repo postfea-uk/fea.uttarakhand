@@ -321,6 +321,130 @@
                 position: static;
             }
         }
+    
+                @media print {
+            @page {
+                size: A4 portrait;
+                margin: 18mm 16mm;
+            }
+            html, body, body.theme-charter {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-family: Georgia, "Times New Roman", serif !important;
+                font-size: 11pt !important;
+                line-height: 1.55 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            header,
+            footer,
+            .archive-hero,
+            .apex-ribbon-wrap,
+            .vault-sidebar,
+            #fea-mobile-tab-bar,
+            #fea-pwa-install-pill,
+            .back-to-top,
+            #site-header,
+            #site-footer,
+            #site-modals,
+            .modal-overlay {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            .vault-workspace {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .charter-stack {
+                display: block !important;
+                width: 100% !important;
+                gap: 0 !important;
+            }
+            .charter-card {
+                background: transparent !important;
+                border: none !important;
+                border-left: none !important;
+                border-bottom: 1px solid #cbd5e1 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                padding: 0 0 14pt 0 !important;
+                margin: 0 0 16pt 0 !important;
+                color: #000000 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .charter-card:last-child {
+                border-bottom: none !important;
+            }
+            .charter-kicker {
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 0 4pt 0 !important;
+                color: #333333 !important;
+                font-size: 8.5pt !important;
+                font-weight: 700 !important;
+                letter-spacing: 0.8pt !important;
+                text-transform: uppercase !important;
+            }
+            .charter-card h2 {
+                color: #000000 !important;
+                font-family: Georgia, "Times New Roman", serif !important;
+                font-size: 14pt !important;
+                font-weight: 700 !important;
+                margin: 0 0 8pt 0 !important;
+            }
+            .charter-card p,
+            .charter-list,
+            .charter-list li {
+                color: #000000 !important;
+                font-size: 10.5pt !important;
+                line-height: 1.55 !important;
+            }
+            .charter-list {
+                padding-left: 18pt !important;
+                gap: 5pt !important;
+            }
+            .wing-grid {
+                display: block !important;
+                margin-top: 8pt !important;
+            }
+            .wing-box {
+                background: transparent !important;
+                border: none !important;
+                border-top: none !important;
+                border-radius: 0 !important;
+                padding: 4pt 0 8pt 0 !important;
+                margin: 0 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .wing-box-code {
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                color: #333333 !important;
+                font-size: 8.5pt !important;
+                font-weight: 700 !important;
+            }
+            .wing-box h3 {
+                color: #000000 !important;
+                font-family: Georgia, "Times New Roman", serif !important;
+                font-size: 11pt !important;
+                margin: 2pt 0 !important;
+            }
+            .wing-box p {
+                color: #000000 !important;
+                font-size: 10pt !important;
+                margin: 0 !important;
+            }
+        }
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -368,6 +492,11 @@
 <div class="vault-workspace">
     <aside class="vault-sidebar">
         <div class="vault-side-title">Charter Sections</div>
+        <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:4px;">
+            <label for="charter-search-input" style="font-size:0.67rem; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#475569;">Search Rules &amp; Articles</label>
+            <input type="text" id="charter-search-input" placeholder="e.g. NDA, credit, single-ID..." style="width:100%; padding:9px 11px; border-radius:8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#0f172a; font-size:0.8rem; outline:none;">
+            <button type="button" id="charter-print-btn" style="width:100%; padding:9px 12px; border-radius:8px; background:#0d3b4c; border:1px solid #0d3b4c; color:#ffffff; font-size:0.72rem; font-weight:800; letter-spacing:0.8px; text-transform:uppercase; cursor:pointer; margin-top:4px;">🖨 Print / Save Charter PDF</button>
+        </div>
         <div class="wing-pills">
             <a href="#charter-conduct" class="wing-pill">01 • Code of Conduct</a>
             <a href="#charter-eligibility" class="wing-pill">02 • Membership Eligibility</a>
@@ -527,5 +656,25 @@
 <script src="components.js?v=88"></script>
 <script src="script.js?v=107"></script>
 <script src="pwa.js?v=2"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const inp = document.getElementById("charter-search-input");
+    const printBtn = document.getElementById("charter-print-btn");
+    const cards = document.querySelectorAll(".charter-stack .charter-card");
+
+    inp?.addEventListener("input", () => {
+        const q = inp.value.trim().toLowerCase();
+        cards.forEach(c => {
+            c.style.display = (!q || c.innerText.toLowerCase().includes(q)) ? "" : "none";
+        });
+    });
+
+    printBtn?.addEventListener("click", () => {
+        window.print();
+    });
+});
+</script>
+
 </body>
 </html>

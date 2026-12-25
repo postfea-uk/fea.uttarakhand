@@ -598,10 +598,19 @@ document.addEventListener("DOMContentLoaded", () => {
                         <span>Official Registry Note</span>
                         <strong style="font-weight:600; font-size:0.82rem; line-height:1.5;">${esc(bioStr)}</strong>
                     </div>` : ""}
-                    <div class="id-detail-item">
-                        <span>Full Member Verification URL</span>
-                        <strong style="font-family:monospace; font-size:0.74rem; color:#0d3b4c;">${esc(fullMemberUrl)}</strong>
-                        <button type="button" class="copy-cert-url-btn" data-cert-url="${esc(fullMemberUrl)}" style="margin-top:8px; background:#065f46; border:1px solid #065f46; color:#ffffff; cursor:pointer; padding:7px 12px; border-radius:7px; font-size:0.7rem; font-weight:800; letter-spacing:0.6px;">🔗 Copy Full Member URL</button>
+                    <div class="id-detail-item" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                        <div style="flex:1 1 180px;">
+                            <span>Full Member Verification URL &amp; QR</span>
+                            <strong style="font-family:monospace; font-size:0.74rem; color:#0d3b4c; word-break:break-all;">${esc(fullMemberUrl)}</strong>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                                <button type="button" class="copy-cert-url-btn" data-cert-url="${esc(fullMemberUrl)}" style="background:#065f46; border:1px solid #065f46; color:#ffffff; cursor:pointer; padding:7px 12px; border-radius:7px; font-size:0.7rem; font-weight:800; letter-spacing:0.6px;">🔗 Copy URL</button>
+                                <a href="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(fullMemberUrl)}" download="QR-${esc(memberId)}.png" target="_blank" rel="noopener" style="text-decoration:none; background:#eef2ff; border:1px solid #a5b4fc; color:#3730a3; padding:7px 12px; border-radius:7px; font-size:0.7rem; font-weight:800; letter-spacing:0.6px;">⬇ Save QR</a>
+                            </div>
+                        </div>
+                        <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:10px; padding:6px; text-align:center; flex-shrink:0;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(fullMemberUrl)}" alt="Verification QR Code for ${esc(memberId)}" style="width:92px; height:92px; display:block; border-radius:6px;">
+                            <span style="display:block; font-size:0.56rem; font-weight:800; color:#475569; margin-top:3px; letter-spacing:0.6px;">SCAN TO VERIFY</span>
+                        </div>
                     </div>
                 </div>
             </aside>

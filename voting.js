@@ -584,16 +584,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 onValue(ref(db, "fea_2026_cat_votes"), (snapshot) => {
                     const data = snapshot.val() || {};
-                    const hasFirebaseVotes = Object.values(data).some(v => Number(v) > 0);
-                    if (hasFirebaseVotes) {
-                        categories.forEach(cat => {
-                            cat.nominees.forEach(n => {
-                                voteCounts[n.id] = Number(data[n.id] || 0);
-                            });
+                    categories.forEach(cat => {
+                        cat.nominees.forEach(n => {
+                            voteCounts[n.id] = Number(data[n.id] || 0);
                         });
-                        saveLocalVotes();
-                    } else {
-                                }
+                    });
+                    saveLocalVotes();
                     renderCurrentView();
                 });
             } catch (err) {
@@ -854,6 +850,29 @@ document.addEventListener("DOMContentLoaded", () => {
         setInterval(updateCountdown, 1000);
 
         initDatabase();
+
+        async function fetchVotesViaRESTFallback() {
+            try {
+                const res = await fetch(`${firebaseConfig.databaseURL}/fea_2026_cat_votes.json`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || typeof data !== "object") return;
+                let anyPositive = false;
+                categories.forEach(cat => {
+                    cat.nominees.forEach(n => {
+                        const val = Number(data[n.id] || 0);
+                        if (val > 0) anyPositive = true;
+                        voteCounts[n.id] = val;
+                    });
+                });
+                if (anyPositive) {
+                    saveLocalVotes();
+                    renderCurrentView();
+                }
+            } catch (e) {}
+        }
+        fetchVotesViaRESTFallback();
+
     } catch (fatalErr) {
         console.error("Voting initialization error:", fatalErr);
         const grid = document.getElementById("category-banners-grid");
