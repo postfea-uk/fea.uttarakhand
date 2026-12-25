@@ -593,7 +593,293 @@
         body.theme-home-vault .wing-intro-card .card-hint-faded {
             color: #64748b !important;
         }
-</style>
+
+        /* =========================================================
+           SPLIT-SCREEN QUICK JUMP FILTER (Desktop Sticky + Mobile Bar)
+           ========================================================= */
+        .dir-split-layout {
+            display: grid;
+            grid-template-columns: 245px minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+            margin-top: 24px;
+        }
+        .dir-quick-jump {
+            position: sticky;
+            top: 84px;
+            max-height: calc(100vh - 104px);
+            overflow-y: auto;
+            background: rgba(10, 16, 28, 0.92);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            z-index: 20;
+            scrollbar-width: thin;
+        }
+        .dir-qj-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: #f6e27a;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .dir-qj-search {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 0.78rem;
+            outline: none;
+        }
+        .dir-qj-search:focus {
+            border-color: #d4af37;
+        }
+        .dir-qj-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .dir-qj-list .dir-filter-pill {
+            width: 100%;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .dir-qj-list .dir-filter-pill:hover {
+            border-color: #d4af37;
+            color: #fde68a;
+        }
+        .dir-qj-list .dir-filter-pill.active {
+            background: linear-gradient(135deg, #0d3b4c 0%, #0f766e 100%);
+            border-color: #6ee7b7;
+            color: #ffffff;
+        }
+        .dir-split-content {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+        /* Mobile: pin filter bar across top while whole page slides */
+        @media (max-width: 900px) {
+            .dir-split-layout {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .dir-quick-jump {
+                position: sticky;
+                top: 62px;
+                max-height: none;
+                overflow-y: visible;
+                padding: 10px 12px;
+                border-radius: 12px;
+            }
+            .dir-qj-title {
+                display: none;
+            }
+            .dir-qj-list {
+                flex-direction: row;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .dir-qj-list .dir-filter-pill {
+                width: auto;
+                white-space: nowrap;
+                flex-shrink: 0;
+                padding: 6px 12px;
+                font-size: 0.72rem;
+            }
+        }
+
+    
+        /* =========================================================
+           ALWAYS-VISIBLE STICKY FILTER VAULT (HOME TAB)
+           ========================================================= */
+        html,
+        body,
+        body.theme-home-vault,
+        .vault-workspace,
+        .vault-main-stack,
+        .dir-split-layout,
+        .dir-split-content {
+            overflow-x: visible !important;
+        }
+
+        .dir-split-layout {
+            display: grid !important;
+            grid-template-columns: 260px minmax(0, 1fr) !important;
+            gap: 22px !important;
+            align-items: start !important;
+            overflow: visible !important;
+        }
+
+        .dir-quick-jump {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 84px !important;
+            align-self: start !important;
+            max-height: calc(100vh - 104px) !important;
+            overflow-y: auto !important;
+            z-index: 40 !important;
+        }
+
+        @media (max-width: 900px) {
+            .dir-split-layout {
+                grid-template-columns: 1fr !important;
+                gap: 14px !important;
+            }
+            .dir-quick-jump {
+                position: -webkit-sticky !important;
+                position: sticky !important;
+                top: 58px !important;
+                max-height: none !important;
+                overflow: visible !important;
+                z-index: 45 !important;
+            }
+        }
+
+    
+        /* =========================================================
+           HOME PAGE v23: 3 CARDS PER ROW + NOTICES-STYLE FILTER VAULT
+           (Home Page Obsidian + Champagne Gold Color Combo)
+           ========================================================= */
+        .dir-split-content .grid-container {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+        }
+        @media (max-width: 1120px) {
+            .dir-split-content .grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 680px) {
+            .dir-split-content .grid-container {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Notices-style Filter Vault structure, Home page Gold & Obsidian palette */
+        .dir-quick-jump {
+            position: -webkit-sticky !important;
+            position: sticky !important;
+            top: 90px !important;
+            align-self: start !important;
+            background: #ffffff !important;
+            border: 1.5px solid #e5b869 !important;
+            border-top: 4px solid #c59b27 !important;
+            border-radius: 16px !important;
+            padding: 15px 14px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 10px !important;
+            color: #0f172a !important;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+            max-height: calc(100vh - 110px) !important;
+            overflow-y: auto !important;
+            z-index: 40 !important;
+        }
+        .dir-qj-title {
+            font-size: 0.72rem !important;
+            font-weight: 800 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 1.4px !important;
+            color: #8a6510 !important;
+            padding-bottom: 8px !important;
+            border-bottom: 1.5px solid #fde68a !important;
+        }
+        .dir-qj-search {
+            width: 100% !important;
+            height: 32px !important;
+            min-height: 32px !important;
+            max-height: 32px !important;
+            padding: 4px 9px !important;
+            border-radius: 7px !important;
+            border: 1px solid #cbd5e1 !important;
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            font-size: 0.72rem !important;
+            line-height: 1.2 !important;
+            outline: none !important;
+            box-sizing: border-box !important;
+        }
+        .dir-qj-search:focus {
+            border-color: #c59b27 !important;
+            background: #ffffff !important;
+        }
+        .dir-qj-list {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 7px !important;
+        }
+        .dir-qj-list .dir-filter-pill {
+            width: 100% !important;
+            text-align: left !important;
+            padding: 9px 12px !important;
+            border-radius: 9px !important;
+            font-size: 0.75rem !important;
+            font-weight: 700 !important;
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            color: #0f172a !important;
+            cursor: pointer !important;
+            transition: all 0.16s ease !important;
+        }
+        .dir-qj-list .dir-filter-pill:hover {
+            background: #fefcf5 !important;
+            border-color: #d4af37 !important;
+            color: #8a6510 !important;
+        }
+        .dir-qj-list .dir-filter-pill.active {
+            background: linear-gradient(135deg, #090b14 0%, #1c2238 100%) !important;
+            border-color: #d4af37 !important;
+            color: #f6e27a !important;
+        }
+
+    
+/* =========================================================
+   STRICT 3 MEMBER CARDS PER ROW (HOME PAGE v26)
+   ========================================================= */
+.dir-split-content .grid-container,
+.vault-main-stack .grid-container,
+section[id] .grid-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+@media (max-width: 1120px) {
+    .dir-split-content .grid-container,
+    .vault-main-stack .grid-container,
+    section[id] .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 680px) {
+    .dir-split-content .grid-container,
+    .vault-main-stack .grid-container,
+    section[id] .grid-container {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+    </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -647,6 +933,10 @@
         </div>
         <div class="archive-kpi-strip">
             <div class="archive-kpi">
+                <strong>11 + 1</strong>
+                <span>11 Wing + 1 Council</span>
+            </div>
+            <div class="archive-kpi">
                 <strong class="stat-number" data-target="15000" data-suffix="+">15,000+</strong>
                 <span>Registered Members</span>
             </div>
@@ -660,29 +950,6 @@
     <!-- Split-Screen Home Vault Workspace -->
     <div class="vault-workspace">
         <main class="vault-main-stack">
-                        <!-- Directorate-Wise Quick Search & Filter Pills -->
-            <div class="dir-filter-toolbar">
-                <div class="dir-filter-card">
-                    <div class="dir-search-row">
-                        <input type="text" id="home-directory-search" placeholder="Search 124 members by name, role, or ID (e.g. Sarvesh, VFX, FEA-CN, FEA-CG)...">
-                        <span id="home-directory-count" style="display: none;">0 Found</span>
-                    </div>
-                    <div class="dir-pills-row" id="home-vault-filters">
-                        <button type="button" class="dir-filter-pill wing-pill active" data-section="all">All (124)</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="committee">Core Committee</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="video-editing">Editorial</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="editing-craft">Editing Craft</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="audio-sound">Audio &amp; Sound</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="cinematics-dir">Cinematics</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="vfx-dir">VFX</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="cgi-dir">CGI</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="motion-dir">Motion</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="gfx-dir">GFX</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="graphic-design">Creative</button>
-                        <button type="button" class="dir-filter-pill wing-pill" data-section="graphic-craft">Graphic Craft</button>
-                    </div>
-                </div>
-            </div>
 
             <p id="home-directory-empty" class="empty-search-msg" style="display: none;">No matching members found in the FEA directory.</p>
 
@@ -711,6 +978,29 @@
                     </div>
                 </div>
             </section>
+
+            <div class="dir-split-layout">
+
+        <aside class="dir-quick-jump" id="home-quick-jump" aria-label="Quick Jump Filter">
+            <div class="dir-qj-title">Quick Jump</div>
+            <input type="text" id="home-directory-search" class="dir-qj-search" placeholder="Search 124 members...">
+            <span id="home-directory-count" style="display: none; font-size:0.7rem; font-weight:700; color:#0f766e;">0 Found</span>
+            <div class="dir-qj-list" id="home-vault-filters">
+                <button type="button" class="dir-filter-pill wing-pill active" data-section="all">All (124)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="committee">Core Committee (CC)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="video-editing">Editorial (ED)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="editing-craft">Editing Craft (EC)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="audio-sound">Audio &amp; Sound (SD)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="cinematics-dir">Cinematics (CN)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="vfx-dir">VFX (VX)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="cgi-dir">CGI (CG)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="motion-dir">Motion (MT)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="gfx-dir">GFX (FX)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="graphic-design">Creative (GD)</button>
+                <button type="button" class="dir-filter-pill wing-pill" data-section="graphic-craft">Graphic Craft (GC)</button>
+            </div>
+        </aside>
+        <div class="dir-split-content">
 
             <!-- 1. CORE COMMITTEE -->
             <section id="committee">
@@ -918,6 +1208,8 @@
                     <div class="card profile-trigger" data-member="Dhruv Gairola"><h3>Title Card Stylist</h3><p>Dhruv Gairola</p></div>
                 </div>
             </section>
+                </div>
+    </div>
         </main>
     </div>
 
@@ -1060,5 +1352,485 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
     <script src="fea-badges-idcard.js?v=1"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("profile-modal");
+    const modalIdEl = document.getElementById("profile-modal-id");
+    if (modal && modalIdEl && modalIdEl.parentElement && !document.getElementById("fea-download-dossier-btn")) {
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.id = "fea-download-dossier-btn";
+        dlBtn.textContent = "⬇ Download Dossier";
+        dlBtn.style.cssText = "background:#0f766e; border:1px solid #6ee7b7; color:#ffffff; border-radius:999px; padding:5px 12px; font-size:0.68rem; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; cursor:pointer; margin-left:6px;";
+        dlBtn.addEventListener("click", () => {
+            const name = (document.getElementById("profile-modal-name")?.textContent || "Member").trim();
+            const id = (document.getElementById("profile-modal-id")?.textContent || "FEA").trim();
+            const role = (document.getElementById("profile-modal-role")?.textContent || "").trim();
+            const wing = (document.getElementById("profile-modal-wing")?.textContent || "").trim();
+            const bio = (document.getElementById("profile-modal-bio")?.textContent || "").trim();
+            const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${name} (${id}) — FEA Dossier</title>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:24px;color:#0f172a;line-height:1.6;}
+h1{margin:0 0 6px;font-size:24pt;} .meta{color:#475569;font-size:11pt;margin-bottom:18px;border-bottom:2px solid #0d3b4c;padding-bottom:10px;}
+.label{font-weight:bold;color:#0d3b4c;} p{margin:8px 0;}</style></head><body>
+<h1>${name}</h1>
+<div class="meta"><strong>Member ID:</strong> ${id} &nbsp;|&nbsp; <strong>Post:</strong> ${role} ${wing ? "&nbsp;|&nbsp; <strong>Wing:</strong> " + wing : ""}</div>
+${bio ? `<p><span class="label">Profile Bio:</span> ${bio}</p>` : ""}
+<p style="margin-top:28px;font-size:9pt;color:#64748b;">Issued from Film Editor's Association (FEA), Uttarakhand Official Portal — Verified Record.</p>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const qj = document.getElementById("home-quick-jump");
+    if (!qj) return;
+
+    // Ensure no ancestor clips sticky positioning on desktop/mobile
+    let el = qj.parentElement;
+    while (el && el !== document.documentElement) {
+        const cs = getComputedStyle(el);
+        if (cs.overflowX === "hidden" || cs.overflowX === "clip") {
+            el.style.overflowX = "visible";
+        }
+        el = el.parentElement;
+    }
+
+    // Desktop: wheeling inside sidebar scrolls page smoothly when sidebar reaches top/bottom
+    qj.addEventListener("wheel", (e) => {
+        if (window.innerWidth <= 900) return;
+        const canScrollDown = qj.scrollHeight > qj.clientHeight;
+        const atTop = qj.scrollTop <= 0 && e.deltaY < 0;
+        const atBottom = Math.ceil(qj.scrollTop + qj.clientHeight) >= qj.scrollHeight - 1 && e.deltaY > 0;
+        if (!canScrollDown || atTop || atBottom) {
+            window.scrollBy({ top: e.deltaY, behavior: "auto" });
+        }
+    }, { passive: true });
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const EC_MAP = {
+        "Shivani Joshi": "Chairperson (Executive Council)",
+        "Sarvesh Kushwaha": "Vice Chairperson (Executive Council)",
+        "Narendra Negi": "Director of Founding & Policy (Executive Council)",
+        "Ronish": "Director of Operations (Executive Council)",
+        "Sneha Rana": "Director of Outreach & Programs (Executive Council)",
+        "Priya Rawat": "Director of Legal & Rights Governance (Executive Council)",
+        "Devansh Bhatt": "Council Director of Standards (Executive Council)",
+        "Sarthak": "Council Director of Vision (Executive Council)",
+        "Arjun Bisht": "Council Director of Innovation (Executive Council)",
+        "Prashant": "Council Director of Programs (Executive Council)",
+        "Aryan": "Council Director of Quality (Executive Council)",
+        "Ritika Nautiyal": "Council Director of Heritage (Executive Council)",
+        "Sunita Dandriyal": "Council Director of Compliance (Executive Council)",
+        "Mallika Arora": "Council Director of Ethics (Executive Council)",
+        "Sumit": "Council Secretary (Executive Council)",
+        "Hemchand Pandey": "Council Director of Chapters (Executive Council)",
+        "Rohit Chauhan": "Council Director of Registry (Executive Council)",
+        "Vivek Singh": "Council Director of Events (Executive Council)",
+        "Neha Karki": "Council Director of PR (Executive Council)"
+    };
+
+    // Show dual post inside Profile Modal whenever it opens
+    const modalNameEl = document.getElementById("profile-modal-name");
+    const modalRoleEl = document.getElementById("profile-modal-role");
+    function syncDualPostInModal() {
+        if (!modalNameEl || !modalRoleEl) return;
+        const name = (modalNameEl.textContent || "").trim();
+        const ecPost = EC_MAP[name];
+        if (!ecPost) return;
+        const currentRole = (modalRoleEl.textContent || "").trim();
+        if (!currentRole.includes("(Executive Council)")) {
+            modalRoleEl.textContent = `${currentRole}  |  ${ecPost}`;
+        }
+    }
+
+    if (modalNameEl) {
+        const obs = new MutationObserver(() => setTimeout(syncDualPostInModal, 40));
+        obs.observe(modalNameEl, { childList: true, characterData: true, subtree: true });
+    }
+
+    // Replace existing HTML dossier download button with FULL PDF dossier download (via clean A4 print-to-PDF window)
+    const oldBtn = document.getElementById("fea-download-dossier-btn");
+    const targetParent = oldBtn ? oldBtn.parentElement : (document.getElementById("profile-modal-id")?.parentElement);
+    if (targetParent) {
+        if (oldBtn) oldBtn.remove();
+        const pdfBtn = document.createElement("button");
+        pdfBtn.type = "button";
+        pdfBtn.id = "fea-download-dossier-btn";
+        pdfBtn.textContent = "⬇ Download Dossier (PDF)";
+        pdfBtn.style.cssText = "background:#0f766e; border:1px solid #6ee7b7; color:#ffffff; border-radius:999px; padding:5px 12px; font-size:0.68rem; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; cursor:pointer; margin-left:6px;";
+        pdfBtn.addEventListener("click", () => {
+            const modalEl = document.getElementById("profile-modal");
+            const modalRoot = modalEl ? (modalEl.querySelector(".modal-content") || modalEl) : document.body;
+            const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const esc = (s) => String(s || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+
+            const byId = (id) => {
+                const el = document.getElementById(id);
+                return el ? clean(el.innerText) : "";
+            };
+
+            const name = byId("profile-modal-name") || "Member";
+            const id = byId("profile-modal-id") || "FEA";
+            const role = byId("profile-modal-role");
+            const wing = byId("profile-modal-wing");
+            const bio = byId("profile-modal-bio");
+            const expVal = byId("profile-modal-exp-val");
+            const statusVal = byId("profile-modal-status");
+            const verifiedBadge = byId("profile-modal-verified-badge") || "VERIFIED UPTO 2027";
+
+            // 1. Skills / Core Expertise from #profile-modal-skills
+            const skills = [];
+            const skillsEl = document.getElementById("profile-modal-skills");
+            if (skillsEl) {
+                skillsEl.querySelectorAll("span, div, li, button, a").forEach(el => {
+                    if (el.children.length > 0) return;
+                    const t = clean(el.innerText);
+                    if (t && !skills.includes(t)) skills.push(t);
+                });
+                if (!skills.length && clean(skillsEl.innerText)) {
+                    clean(skillsEl.innerText).split(/[,|•·]+/).forEach(s => {
+                        const t = clean(s);
+                        if (t && !skills.includes(t)) skills.push(t);
+                    });
+                }
+            }
+
+            // 2. Contributions from #profile-modal-contributions
+            const contributions = [];
+            const contribEl = document.getElementById("profile-modal-contributions");
+            if (contribEl) {
+                contribEl.querySelectorAll("li, p, div").forEach(el => {
+                    if (el.tagName === "DIV" && el.querySelector("li, p")) return;
+                    const t = clean(el.innerText);
+                    if (t && !contributions.includes(t)) contributions.push(t);
+                });
+                if (!contributions.length && clean(contribEl.innerText)) {
+                    contribEl.innerText.split(/\n+/).forEach(s => {
+                        const t = clean(s);
+                        if (t && !contributions.includes(t)) contributions.push(t);
+                    });
+                }
+            }
+
+            // 3. Awards / Titles / Honors from #profile-modal-awards
+            const awards = [];
+            const awardsEl = document.getElementById("profile-modal-awards");
+            if (awardsEl) {
+                awardsEl.querySelectorAll("li, span, div, p").forEach(el => {
+                    if (el.children.length > 0 && el.tagName === "DIV") return;
+                    const t = clean(el.innerText);
+                    if (t && !awards.includes(t)) awards.push(t);
+                });
+                if (!awards.length && clean(awardsEl.innerText)) {
+                    clean(awardsEl.innerText).split(/[,|•·\n]+/).forEach(s => {
+                        const t = clean(s);
+                        if (t && !awards.includes(t)) awards.push(t);
+                    });
+                }
+            }
+
+            // 4. Badges as-it-is (exact cloned HTML of any badge/medal/ribbon nodes outside the action buttons)
+            const badgeHtmlList = [];
+            const seenBadge = new Set();
+            modalRoot.querySelectorAll("[class*='badge'], [class*='apex'], [class*='medal'], [class*='ribbon']").forEach(el => {
+                if (el.id === "profile-modal-verified-badge" || el.id === "profile-modal-id") return;
+                if (el.closest("button") || el.id === "fea-download-dossier-btn") return;
+                if (el.parentElement && el.parentElement.closest("[class*='badge'], [class*='apex'], [class*='medal'], [class*='ribbon']")) return;
+                const t = clean(el.innerText);
+                if (!t || seenBadge.has(t.toLowerCase())) return;
+                seenBadge.add(t.toLowerCase());
+                badgeHtmlList.push(el.outerHTML);
+            });
+
+            // 5. Any extra text blocks inside modalRoot not already captured
+            const known = new Set([name, id, role, wing, bio, expVal, statusVal, verifiedBadge, ...skills, ...contributions, ...awards].map(x => x.toLowerCase()));
+            const extraLines = [];
+            modalRoot.querySelectorAll("p, li, div").forEach(el => {
+                if (el.closest("button") || el.classList.contains("close-modal") || el.id === "fea-download-dossier-btn") return;
+                if (el.id && el.id.startsWith("profile-modal-")) return;
+                if (el.querySelector("p, li, h1, h2, h3, h4")) return;
+                const t = clean(el.innerText);
+                if (!t || t.length < 2 || /^(download dossier|download dossier \(pdf\)|×|close)$/i.test(t)) return;
+                if (known.has(t.toLowerCase())) return;
+                if (!extraLines.includes(t)) extraLines.push(t);
+            });
+
+            const logoUrl = new URL("1000021500-modified.png", window.location.href).href;
+            const issuedDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+            const w = window.open("", "_blank", "width=880,height=980");
+            if (!w) {
+                alert("Please allow pop-ups to download the CV / Dossier PDF.");
+                return;
+            }
+
+            w.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${esc(name)} (${esc(id)}) — FEA Official CV</title>
+<style>
+    @page { size: A4 portrait; margin: 14mm 15mm; }
+    * { box-sizing: border-box; }
+    html, body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 9.8pt;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .cv-header {
+        display: flex;
+        align-items: center;
+        gap: 12pt;
+        padding-bottom: 10pt;
+        border-bottom: 2pt solid #0d3b4c;
+        margin-bottom: 12pt;
+    }
+    .cv-logo {
+        width: 48pt;
+        height: 48pt;
+        border-radius: 50%;
+        border: 1.5pt solid #c59b27;
+        object-fit: contain;
+        padding: 2pt;
+        background: #ffffff;
+        flex-shrink: 0;
+    }
+    .cv-org-name {
+        font-size: 11.5pt;
+        font-weight: 800;
+        color: #0d3b4c;
+        text-transform: uppercase;
+        letter-spacing: 0.4pt;
+    }
+    .cv-org-sub {
+        font-size: 8.2pt;
+        color: #475569;
+        margin-top: 2pt;
+    }
+    .cv-top-meta {
+        display: flex;
+        align-items: center;
+        gap: 8pt;
+        margin-bottom: 6pt;
+    }
+    .cv-id {
+        font-size: 8.2pt;
+        font-weight: 700;
+        color: #92400e;
+        background: #fef3c7;
+        border: 1pt solid #f59e0b;
+        padding: 2.5pt 8pt;
+        border-radius: 4pt;
+    }
+    .cv-verified {
+        font-size: 7.8pt;
+        font-weight: 700;
+        color: #065f46;
+        background: #ecfdf5;
+        border: 1pt solid #6ee7b7;
+        padding: 2.5pt 8pt;
+        border-radius: 999px;
+    }
+    .cv-name {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 20pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #0f172a;
+        margin: 0 0 3pt;
+    }
+    .cv-role {
+        font-size: 9pt;
+        font-weight: 700;
+        color: #92400e;
+        text-transform: uppercase;
+        letter-spacing: 0.5pt;
+        margin: 0 0 2pt;
+    }
+    .cv-wing {
+        font-size: 8.8pt;
+        color: #334155;
+        margin: 0;
+    }
+    .cv-sec {
+        margin-top: 12pt;
+        padding-top: 8pt;
+        border-top: 0.75pt solid #cbd5e1;
+        break-inside: avoid;
+    }
+    .cv-sec-title {
+        font-size: 8.4pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1pt;
+        color: #0d3b4c;
+        margin: 0 0 6pt;
+    }
+    .cv-bio {
+        font-size: 9.6pt;
+        color: #1e293b;
+        margin: 0;
+        line-height: 1.55;
+    }
+    .cv-badges-raw {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8pt;
+        align-items: center;
+    }
+    .cv-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6pt;
+    }
+    .cv-chip {
+        font-size: 8.5pt;
+        font-weight: 600;
+        color: #0f172a;
+        background: #f8fafc;
+        border: 0.75pt solid #cbd5e1;
+        border-radius: 999px;
+        padding: 3pt 10pt;
+    }
+    .cv-list {
+        margin: 0;
+        padding-left: 16pt;
+        font-size: 9.4pt;
+        color: #1e293b;
+    }
+    .cv-list li {
+        margin-bottom: 4.5pt;
+    }
+    .cv-awards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6pt;
+    }
+    .cv-award {
+        font-size: 8.6pt;
+        font-weight: 700;
+        color: #0f172a;
+        background: #fefce8;
+        border: 0.75pt solid #eab308;
+        border-radius: 5pt;
+        padding: 3.5pt 9pt;
+    }
+    .cv-stats {
+        display: flex;
+        gap: 24pt;
+    }
+    .cv-stat strong {
+        display: block;
+        font-size: 13pt;
+        color: #0f172a;
+    }
+    .cv-stat span {
+        font-size: 8pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #475569;
+    }
+    .cv-footer {
+        margin-top: 18pt;
+        padding-top: 7pt;
+        border-top: 1pt solid #94a3b8;
+        font-size: 7.8pt;
+        color: #475569;
+        display: flex;
+        justify-content: space-between;
+    }
+</style>
+</head>
+<body>
+    <div class="cv-header">
+        <img class="cv-logo" src="${logoUrl}" alt="FEA Logo">
+        <div>
+            <div class="cv-org-name">Film Editor's Association (FEA), Uttarakhand</div>
+            <div class="cv-org-sub">Official Verified Member CV &bull; Sahastradhara Road, Dehradun</div>
+        </div>
+    </div>
+
+    <div class="cv-top-meta">
+        <span class="cv-id">${esc(id)}</span>
+        <span class="cv-verified">&#10003; ${esc(verifiedBadge)}</span>
+    </div>
+    <h1 class="cv-name">${esc(name)}</h1>
+    ${role ? `<div class="cv-role">${esc(role)}</div>` : ""}
+    ${wing ? `<div class="cv-wing"><strong>Wing:</strong> ${esc(wing)}</div>` : ""}
+
+    ${bio ? `<div class="cv-sec"><div class="cv-sec-title">Profile Summary</div><p class="cv-bio">${esc(bio)}</p></div>` : ""}
+
+    ${badgeHtmlList.length ? `<div class="cv-sec"><div class="cv-sec-title">Badges</div><div class="cv-badges-raw">${badgeHtmlList.join("")}</div></div>` : ""}
+
+    ${skills.length ? `<div class="cv-sec"><div class="cv-sec-title">Core Expertise</div><div class="cv-chips">${skills.map(s => `<span class="cv-chip">${esc(s)}</span>`).join("")}</div></div>` : ""}
+
+    ${contributions.length ? `<div class="cv-sec"><div class="cv-sec-title">Key Contributions</div><ul class="cv-list">${contributions.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+
+    ${awards.length ? `<div class="cv-sec"><div class="cv-sec-title">Conferred Titles &amp; Honors</div><div class="cv-awards">${awards.map(a => `<span class="cv-award">${esc(a)}</span>`).join("")}</div></div>` : ""}
+
+    ${(expVal || statusVal) ? `<div class="cv-sec"><div class="cv-sec-title">Experience &amp; Status</div><div class="cv-stats">${expVal ? `<div class="cv-stat"><strong>${esc(expVal)}</strong><span>Years Exp.</span></div>` : ""}${statusVal ? `<div class="cv-stat"><strong>${esc(statusVal)}</strong><span>Member Status</span></div>` : ""}</div></div>` : ""}
+
+    ${extraLines.length ? `<div class="cv-sec"><div class="cv-sec-title">Additional Details</div><ul class="cv-list">${extraLines.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+
+    <div class="cv-footer">
+        <span>Verify online: verify.html?id=${encodeURIComponent(id)}</span>
+        <span>Generated: ${issuedDate}</span>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() { window.print(); }, 300);
+        };
+    <\\/script>
+</body>
+</html>`);
+            w.document.close();
+        });
+        targetParent.appendChild(pdfBtn);
+    }
+});
+</script>
+
+</body></html>`;
+            const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `FEA-Dossier-${id.replace(/[^a-zA-Z0-9_-]/g, "")}.html`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        });
+        modalIdEl.parentElement.appendChild(dlBtn);
+    }
+
+    // Desktop wheel forwarding: when user scrolls on the Quick Jump filter, scroll the main page if sidebar is at edge
+    const qj = document.getElementById("home-quick-jump");
+    if (qj) {
+        qj.addEventListener("wheel", (e) => {
+            if (window.innerWidth <= 900) return;
+            const atTop = qj.scrollTop === 0 && e.deltaY < 0;
+            const atBottom = Math.ceil(qj.scrollTop + qj.clientHeight) >= qj.scrollHeight && e.deltaY > 0;
+            if (atTop || atBottom || qj.scrollHeight <= qj.clientHeight) {
+                window.scrollBy({ top: e.deltaY, behavior: "auto" });
+            }
+        }, { passive: true });
+    }
+});
+</script>
+
 </body>
 </html>

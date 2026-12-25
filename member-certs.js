@@ -31,7 +31,7 @@ window.__FEA_DOSSIER_CONTRIBS__ = {
     "role": "Secretary",
     "contributions": [
       "Office & Records Governance: Manages official Core Committee minutes, correspondence, and formal association circulars.",
-      "All-Wing Alignment: Streamlined official circular issuance and administrative communication across all 7 wings and the Executive Council."
+      "All-Wing Alignment: Streamlined official circular issuance and administrative communication across all 11 wings and the Executive Council."
     ]
   },
   "Sarvesh Kushwaha": {

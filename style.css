@@ -4455,3 +4455,29 @@ body.theme-idgen {
         bottom: 18px;
     }
 }
+
+
+/* =========================================================
+   STRICT 3 MEMBER CARDS PER ROW (HOME PAGE v26)
+   ========================================================= */
+.dir-split-content .grid-container,
+.vault-main-stack .grid-container,
+section[id] .grid-container {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+}
+@media (max-width: 1120px) {
+    .dir-split-content .grid-container,
+    .vault-main-stack .grid-container,
+    section[id] .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+@media (max-width: 680px) {
+    .dir-split-content .grid-container,
+    .vault-main-stack .grid-container,
+    section[id] .grid-container {
+        grid-template-columns: 1fr !important;
+    }
+}
