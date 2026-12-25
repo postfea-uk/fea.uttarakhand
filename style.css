@@ -4481,3 +4481,16 @@ section[id] .grid-container {
         grid-template-columns: 1fr !important;
     }
 }
+
+
+/* =========================================================
+   HIDE ID ON MEMBER CARDS (v42): Show ID only inside Profile Modal
+   ========================================================= */
+.card .member-id-pill,
+.card-footer-cta .member-id-pill,
+.board-card .member-id-pill {
+    display: none !important;
+}
+.card-footer-cta {
+    justify-content: flex-end !important;
+}

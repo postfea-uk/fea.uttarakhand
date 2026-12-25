@@ -965,7 +965,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
                 <div class="card-footer-cta">
-                    <span class="member-id-pill">${memberId}</span>
+                    
                     <span>View Dossier ↗</span>
                 </div>
             `;
