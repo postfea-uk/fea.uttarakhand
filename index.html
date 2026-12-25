@@ -879,6 +879,207 @@ section[id] .grid-container {
     }
 }
 
+    
+/* =========================================================
+   MOBILE QUICK JUMP FIX (v31): Never cover page below
+   ========================================================= */
+@media (max-width: 900px) {
+    .dir-split-layout {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+    .dir-quick-jump,
+    aside#home-quick-jump.dir-quick-jump {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 12px 12px !important;
+        margin-bottom: 6px !important;
+        z-index: 1 !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+    }
+    .dir-qj-title {
+        display: block !important;
+        font-size: 0.68rem !important;
+        padding-bottom: 5px !important;
+    }
+    .dir-qj-list {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 6px !important;
+        padding-bottom: 4px !important;
+    }
+    .dir-qj-list .dir-filter-pill {
+        width: auto !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        padding: 6px 11px !important;
+        font-size: 0.7rem !important;
+    }
+}
+
+    
+/* =========================================================
+   PINNED HORIZONTAL FILTER BAR ON MOBILE (v33)
+   Same feel as the pinned top tab switch bar — user slides horizontally
+   ========================================================= */
+@media (max-width: 900px) {
+    .dir-split-layout {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    .dir-quick-jump,
+    aside#home-quick-jump.dir-quick-jump {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 56px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 7px 10px !important;
+        margin: 0 0 8px 0 !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(212, 175, 55, 0.35) !important;
+        border-top: 2px solid #c59b27 !important;
+        background: rgba(9, 11, 20, 0.96) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45) !important;
+        z-index: 45 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 6px !important;
+    }
+    .dir-qj-title {
+        display: none !important;
+    }
+    .dir-qj-search {
+        height: 28px !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+        padding: 3px 10px !important;
+        font-size: 0.7rem !important;
+        border-radius: 999px !important;
+        background: rgba(15, 23, 42, 0.95) !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(148, 163, 184, 0.35) !important;
+    }
+    .dir-qj-search::placeholder {
+        color: #94a3b8 !important;
+    }
+    .dir-qj-list {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 6px !important;
+        padding: 0 0 2px 0 !important;
+        scrollbar-width: none !important;
+    }
+    .dir-qj-list::-webkit-scrollbar {
+        display: none !important;
+    }
+    .dir-qj-list .dir-filter-pill {
+        width: auto !important;
+        flex-shrink: 0 !important;
+        white-space: nowrap !important;
+        padding: 6px 12px !important;
+        border-radius: 999px !important;
+        font-size: 0.68rem !important;
+        font-weight: 800 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.4px !important;
+        background: #1e2433 !important;
+        border: 1px solid rgba(148, 163, 184, 0.28) !important;
+        color: #e2e8f0 !important;
+    }
+    .dir-qj-list .dir-filter-pill.active {
+        background: linear-gradient(135deg, #d4af37 0%, #b89020 100%) !important;
+        border-color: #f6e27a !important;
+        color: #090b14 !important;
+    }
+}
+
+    
+/* =========================================================
+   MOBILE VIEWPORT OVERFLOW & STICKY FIX (v34)
+   Prevents horizontal zoom-out while keeping #home-quick-jump pinned
+   ========================================================= */
+@media (max-width: 900px) {
+    html,
+    body,
+    body.theme-home-vault,
+    .vault-workspace,
+    .vault-main-stack,
+    .dir-split-layout,
+    .dir-split-content,
+    section[id] {
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        box-sizing: border-box !important;
+    }
+    .about-grid,
+    .dir-split-content .grid-container,
+    .vault-main-stack .grid-container,
+    section[id] .grid-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-template-columns: 1fr !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .dir-split-layout {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .dir-quick-jump,
+    aside#home-quick-jump.dir-quick-jump {
+        position: -webkit-sticky !important;
+        position: sticky !important;
+        top: 56px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        padding: 8px 10px !important;
+        margin: 0 0 12px 0 !important;
+    }
+    .dir-qj-search {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .dir-qj-list {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        box-sizing: border-box !important;
+    }
+    .wing-intro-card,
+    .card,
+    .member-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        word-wrap: break-word !important;
+    }
+}
+
     </style>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0d3b4c">
@@ -1387,7 +1588,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let el = qj.parentElement;
     while (el && el !== document.documentElement) {
         const cs = getComputedStyle(el);
-        if (cs.overflowX === "hidden" || cs.overflowX === "clip") {
+        if (window.innerWidth > 900 && (cs.overflowX === "hidden" || cs.overflowX === "clip")) {
             el.style.overflowX = "visible";
         }
         el = el.parentElement;
@@ -1395,8 +1596,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Desktop: wheeling inside sidebar scrolls page smoothly when sidebar reaches top/bottom
     qj.addEventListener("wheel", (e) => {
-        if (window.innerWidth <= 900) return;
-        const canScrollDown = qj.scrollHeight > qj.clientHeight;
+        if (window.innerWidth <= 900) { qj.style.position = ""; qj.style.top = ""; return; }
+            const canScrollDown = qj.scrollHeight > qj.clientHeight;
         const atTop = qj.scrollTop <= 0 && e.deltaY < 0;
         const atBottom = Math.ceil(qj.scrollTop + qj.clientHeight) >= qj.scrollHeight - 1 && e.deltaY > 0;
         if (!canScrollDown || atTop || atBottom) {
@@ -1803,34 +2004,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-</body></html>`;
-            const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `FEA-Dossier-${id.replace(/[^a-zA-Z0-9_-]/g, "")}.html`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-        });
-        modalIdEl.parentElement.appendChild(dlBtn);
-    }
 
-    // Desktop wheel forwarding: when user scrolls on the Quick Jump filter, scroll the main page if sidebar is at edge
-    const qj = document.getElementById("home-quick-jump");
-    if (qj) {
-        qj.addEventListener("wheel", (e) => {
-            if (window.innerWidth <= 900) return;
-            const atTop = qj.scrollTop === 0 && e.deltaY < 0;
-            const atBottom = Math.ceil(qj.scrollTop + qj.clientHeight) >= qj.scrollHeight && e.deltaY > 0;
-            if (atTop || atBottom || qj.scrollHeight <= qj.clientHeight) {
-                window.scrollBy({ top: e.deltaY, behavior: "auto" });
-            }
-        }, { passive: true });
-    }
-});
-</script>
 
 </body>
 </html>

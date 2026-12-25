@@ -1096,34 +1096,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
-</body></html>`;
-            const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `FEA-Dossier-${id.replace(/[^a-zA-Z0-9_-]/g, "")}.html`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-        });
-        modalIdEl.parentElement.appendChild(dlBtn);
-    }
 
-    // Desktop wheel forwarding: when user scrolls on the Quick Jump filter, scroll the main page if sidebar is at edge
-    const qj = document.getElementById("home-quick-jump");
-    if (qj) {
-        qj.addEventListener("wheel", (e) => {
-            if (window.innerWidth <= 900) return;
-            const atTop = qj.scrollTop === 0 && e.deltaY < 0;
-            const atBottom = Math.ceil(qj.scrollTop + qj.clientHeight) >= qj.scrollHeight && e.deltaY > 0;
-            if (atTop || atBottom || qj.scrollHeight <= qj.clientHeight) {
-                window.scrollBy({ top: e.deltaY, behavior: "auto" });
-            }
-        }, { passive: true });
-    }
-});
-</script>
 
 </body>
 </html>

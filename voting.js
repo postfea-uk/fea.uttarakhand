@@ -849,6 +849,7 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
+        renderCurrentView();
         initDatabase();
 
         async function fetchVotesViaRESTFallback() {
