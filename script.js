@@ -555,7 +555,7 @@ document.addEventListener('DOMContentLoaded', () => {
         "Shivani Joshi": { contributions: ["Executive Council Chair & Creative Governance: Presides over the FEA Executive Council while setting unified design and visual identity standards across Uttarakhand.", "Visual Identity & Key Art: Designed FEA's official visual architecture, theatrical poster standards, and showcase branding."],
             role: "Creative Director",
             skills: ["Board Leadership", "Brand Identity", "Typography", "Creative Direction"],
-            awards: "🏆 Creative Design Excellence 2025, 🏆 Best Brand Identity 2024, 🏆 Master Designer 2023",
+            awards: "🏆 Master Designer 2026, 🏆 Best Brand Identity 2026, 🏆 Creative Design Excellence 2025, 🏆 Best Brand Identity 2024, 🏆 Master Designer 2023",
             experience: "5+ years",
             bio: "Shivani serves as the Chairperson of the Executive Council and Creative Director of FEA Uttarakhand, leading executive council governance alongside setting the ultimate standard for cinematic posters, digital campaigns, and brand identities."
         },
