@@ -1396,7 +1396,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (el) el.innerText = val;
         };
 
-        setTxt("print-letter-office", `From the Office of ${wingTitle} • fea.uttarakhand@gmail.com`);
+        setTxt("print-letter-office", `From the Office of ${wingTitle}`);
         setTxt("print-letter-ref", `Ref. No.: ${refCode.toUpperCase()} (${String(n.badge || "CIRCULAR").toUpperCase()})`);
         setTxt("print-letter-date", `Date: ${n.date || ""}`);
         setTxt("print-letter-wing", `${wingTitle.toUpperCase()} • FEA UTTARAKHAND`);

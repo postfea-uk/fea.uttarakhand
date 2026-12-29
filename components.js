@@ -156,9 +156,6 @@
             <span class="fea-footer-sep">•</span>
             <span class="fea-footer-addr">📍 Sahastradhara Road, Dehradun, UK 248013</span>
         </div>
-        <div class="fea-footer-links">
-            <a href="mailto:fea.uttarakhand@gmail.com" class="fea-footer-mail">✉ fea.uttarakhand@gmail.com</a>
-        </div>
         <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
     </div>
 </footer>`;

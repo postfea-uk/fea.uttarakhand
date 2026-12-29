@@ -223,7 +223,7 @@
 
     ctx.fillStyle = "#1e293b";
     ctx.font = `600 ${18 * S}px "Segoe UI", Arial, sans-serif`;
-    ctx.fillText("From the Office of Membership Director • fea.uttarakhand@gmail.com", 156 * S, 136 * S);
+    ctx.fillText("From the Office of Membership Director", 156 * S, 136 * S);
 
     // Top-right verified pill removed as requested
 

@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ctx.fillStyle = "#5a646e";
             ctx.font = "14px Arial, sans-serif";
-            ctx.fillText("Office of the President & Vice President  |  fea.uttarakhand@gmail.com", 206, 198);
+            ctx.fillText("Office of the President & Vice President", 206, 198);
 
             ctx.strokeStyle = "#0d3b4c";
             ctx.lineWidth = 2.5;
