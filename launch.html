@@ -1801,6 +1801,19 @@
                 adminDlBtn.style.display = isAdminLoggedIn() ? 'inline-flex' : 'none';
             }
 
+            async function loadHtml2CanvasIfNeeded() {
+                if (window.html2canvas) return window.html2canvas;
+                await new Promise((resolve, reject) => {
+                    const s = document.createElement('script');
+                    s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+                    s.async = true;
+                    s.onload = () => resolve();
+                    s.onerror = () => reject(new Error('html2canvas load failed'));
+                    document.head.appendChild(s);
+                });
+                return window.html2canvas;
+            }
+
             async function downloadActiveSlidePng() {
                 if (!isAdminLoggedIn()) return;
                 const activeSlide = slides[current] || document.querySelector('.gala-slide.is-active');
@@ -1816,14 +1829,30 @@
                 const rect = activeSlide.getBoundingClientRect();
                 const srcW = Math.max(1, Math.round(rect.width || 1220));
                 const srcH = Math.max(1, Math.round(rect.height || 686));
-                const scale = Math.min(targetW / srcW, targetH / srcH);
 
-                // Clone ONLY the slide element (no toolbar, pills, header, or footer)
+                const prevLabel = adminDlBtn ? adminDlBtn.textContent : '';
+                if (adminDlBtn) {
+                    adminDlBtn.disabled = true;
+                    adminDlBtn.textContent = '⏳ Exporting JPG...';
+                }
+
+                // Offscreen wrapper matching the exact screenshot look (film-strip frame + slide)
+                const stage = document.createElement('div');
+                stage.style.cssText = [
+                    'position:fixed',
+                    'left:-99999px',
+                    'top:0',
+                    `width:${srcW}px`,
+                    `height:${srcH}px`,
+                    'background:#050812',
+                    'overflow:hidden',
+                    'z-index:-1'
+                ].join(';');
+
                 const clone = activeSlide.cloneNode(true);
                 clone.classList.remove('gala-slide');
                 clone.classList.add('is-active');
                 clone.style.cssText = [
-                    'position:relative',
                     'display:flex',
                     'flex-direction:column',
                     'align-items:center',
@@ -1837,82 +1866,72 @@
                     'overflow:hidden'
                 ].join(';');
 
-                // Convert same-origin/embedded logo images inside clone to data URLs so SVG export stays self-contained
-                const imgs = Array.from(clone.querySelectorAll('img'));
-                for (const imgEl of imgs) {
-                    try {
-                        const src = imgEl.currentSrc || imgEl.getAttribute('src') || '';
-                        if (!src || src.startsWith('data:')) continue;
-                        const resp = await fetch(src);
-                        if (!resp.ok) continue;
-                        const blob = await resp.blob();
-                        const dataUrl = await new Promise((res) => {
-                            const fr = new FileReader();
-                            fr.onload = () => res(fr.result);
-                            fr.onerror = () => res('');
-                            fr.readAsDataURL(blob);
-                        });
-                        if (dataUrl) {
-                            imgEl.removeAttribute('onerror');
-                            imgEl.src = dataUrl;
-                        }
-                    } catch (e) {}
-                }
-
-                const styleSheetsText = Array.from(document.styleSheets)
-                    .map(s => {
-                        try {
-                            return Array.from(s.cssRules || []).map(r => r.cssText).join('\n');
-                        } catch (e) {
-                            return '';
-                        }
-                    })
-                    .join('\n');
-
-                const inlineStyleBlock = Array.from(document.querySelectorAll('head style'))
-                    .map(st => st.textContent || '')
-                    .join('\n');
-
-                const svgPayload = `
-                    <svg xmlns="http://www.w3.org/2000/svg" width="${targetW}" height="${targetH}">
-                        <foreignObject x="0" y="0" width="${targetW}" height="${targetH}">
-                            <div xmlns="http://www.w3.org/1999/xhtml" style="width:${targetW}px;height:${targetH}px;background:#050812;display:flex;align-items:center;justify-content:center;overflow:hidden;">
-                                <style>${styleSheetsText}\n${inlineStyleBlock}</style>
-                                <div style="transform:scale(${scale});transform-origin:center center;">
-                                    ${clone.outerHTML}
-                                </div>
-                            </div>
-                        </foreignObject>
-                    </svg>
-                `;
-
-                const prevLabel = adminDlBtn ? adminDlBtn.textContent : '';
-                if (adminDlBtn) {
-                    adminDlBtn.disabled = true;
-                    adminDlBtn.textContent = '⏳ Exporting JPG...';
-                }
+                stage.appendChild(clone);
+                document.body.appendChild(stage);
 
                 try {
-                    const svgBlob = new Blob([svgPayload], { type: 'image/svg+xml;charset=utf-8' });
-                    const svgUrl = URL.createObjectURL(svgBlob);
-                    const img = new Image();
-                    await new Promise((resolve, reject) => {
-                        img.onload = resolve;
-                        img.onerror = reject;
-                        img.src = svgUrl;
+                    const h2c = await loadHtml2CanvasIfNeeded();
+                    const captured = await h2c(clone, {
+                        backgroundColor: '#050812',
+                        scale: Math.max(1.5, Math.min(3, targetW / srcW)),
+                        useCORS: true,
+                        allowTaint: true,
+                        logging: false
                     });
 
-                    const canvas = document.createElement('canvas');
-                    canvas.width = targetW;
-                    canvas.height = targetH;
-                    const ctx = canvas.getContext('2d');
+                    const outCanvas = document.createElement('canvas');
+                    outCanvas.width = targetW;
+                    outCanvas.height = targetH;
+                    const ctx = outCanvas.getContext('2d');
                     ctx.imageSmoothingEnabled = true;
                     ctx.imageSmoothingQuality = 'high';
                     ctx.fillStyle = '#050812';
                     ctx.fillRect(0, 0, targetW, targetH);
+
+                    const ratio = Math.min(targetW / captured.width, targetH / captured.height);
+                    const drawW = Math.round(captured.width * ratio);
+                    const drawH = Math.round(captured.height * ratio);
+                    const dx = Math.round((targetW - drawW) / 2);
+                    const dy = Math.round((targetH - drawH) / 2);
+                    ctx.drawImage(captured, dx, dy, drawW, drawH);
+
+                    await new Promise((resolve) => {
+                        outCanvas.toBlob((blob) => {
+                            if (blob) {
+                                const url = URL.createObjectURL(blob);
+                                const a = document.createElement('a');
+                                a.href = url;
+                                a.download = filename;
+                                document.body.appendChild(a);
+                                a.click();
+                                setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+                            }
+                            resolve();
+                        }, 'image/jpeg', 0.98);
+                    });
+                } catch (err) {
+                    // Fallback to SVG foreignObject if CDN is offline
+                    const styleSheetsText = Array.from(document.styleSheets)
+                        .map(s => {
+                            try { return Array.from(s.cssRules || []).map(r => r.cssText).join('\n'); }
+                            catch (e) { return ''; }
+                        }).join('\n');
+                    const inlineStyleBlock = Array.from(document.querySelectorAll('head style'))
+                        .map(st => st.textContent || '').join('\n');
+                    const scale = Math.min(targetW / srcW, targetH / srcH);
+                    const svgPayload = `<svg xmlns="http://www.w3.org/2000/svg" width="${targetW}" height="${targetH}"><foreignObject x="0" y="0" width="${targetW}" height="${targetH}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:${targetW}px;height:${targetH}px;background:#050812;display:flex;align-items:center;justify-content:center;overflow:hidden;"><style>${styleSheetsText}\n${inlineStyleBlock}</style><div style="transform:scale(${scale});transform-origin:center center;">${clone.outerHTML}</div></div></foreignObject></svg>`;
+                    const svgBlob = new Blob([svgPayload], { type: 'image/svg+xml;charset=utf-8' });
+                    const svgUrl = URL.createObjectURL(svgBlob);
+                    const img = new Image();
+                    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = svgUrl; });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#050812';
+                    ctx.fillRect(0, 0, targetW, targetH);
                     ctx.drawImage(img, 0, 0, targetW, targetH);
                     URL.revokeObjectURL(svgUrl);
-
                     canvas.toBlob((blob) => {
                         if (!blob) return;
                         const dlUrl = URL.createObjectURL(blob);
@@ -1923,9 +1942,8 @@
                         a.click();
                         setTimeout(() => { a.remove(); URL.revokeObjectURL(dlUrl); }, 1500);
                     }, 'image/jpeg', 0.98);
-                } catch (err) {
-                    window.print();
                 } finally {
+                    stage.remove();
                     if (adminDlBtn) {
                         adminDlBtn.disabled = false;
                         adminDlBtn.textContent = prevLabel || '⬇ Download JPG';
