@@ -1473,8 +1473,8 @@ section[id] .grid-container {
     <div id="site-modals"></div>
     <div id="site-footer"></div>
 
-    <script src="components.js?v=91"></script>
-    <script src="script.js?v=113"></script>
+    <script src="components.js?v=92"></script>
+    <script src="script.js?v=114"></script>
 <script src="pwa.js?v=2"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1566,7 +1566,7 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput?.addEventListener("input", applyFilter);
 });
 </script>
-    <script src="fea-badges-idcard.js?v=1"></script>
+    <script src="fea-badges-idcard.js?v=6"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -1584,14 +1584,31 @@ document.addEventListener("DOMContentLoaded", () => {
             const role = (document.getElementById("profile-modal-role")?.textContent || "").trim();
             const wing = (document.getElementById("profile-modal-wing")?.textContent || "").trim();
             const bio = (document.getElementById("profile-modal-bio")?.textContent || "").trim();
-            const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${name} (${id}) — FEA Dossier</title>
+            const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(name)} (${esc(id)}) — FEA Dossier</title>
 <style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:24px;color:#0f172a;line-height:1.6;}
 h1{margin:0 0 6px;font-size:24pt;} .meta{color:#475569;font-size:11pt;margin-bottom:18px;border-bottom:2px solid #0d3b4c;padding-bottom:10px;}
 .label{font-weight:bold;color:#0d3b4c;} p{margin:8px 0;}</style></head><body>
-<h1>${name}</h1>
-<div class="meta"><strong>Member ID:</strong> ${id} &nbsp;|&nbsp; <strong>Post:</strong> ${role} ${wing ? "&nbsp;|&nbsp; <strong>Wing:</strong> " + wing : ""}</div>
-${bio ? `<p><span class="label">Profile Bio:</span> ${bio}</p>` : ""}
+<h1>${esc(name)}</h1>
+<div class="meta"><strong>Member ID:</strong> ${esc(id)} &nbsp;|&nbsp; <strong>Post:</strong> ${esc(role)} ${wing ? "&nbsp;|&nbsp; <strong>Wing:</strong> " + esc(wing) : ""}</div>
+${bio ? `<p><span class="label">Profile Bio:</span> ${esc(bio)}</p>` : ""}
 <p style="margin-top:28px;font-size:9pt;color:#64748b;">Issued from Film Editor's Association (FEA), Uttarakhand Official Portal — Verified Record.</p>
+</body></html>`;
+            const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const safeId = id.replace(/[^a-zA-Z0-9_-]+/g, "-");
+            const safeName = name.replace(/[^a-zA-Z0-9_-]+/g, "-");
+            a.href = url;
+            a.download = `${safeId}-${safeName}-Dossier.html`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+        });
+        modalIdEl.parentElement.appendChild(dlBtn);
+    }
+});
+</script>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {

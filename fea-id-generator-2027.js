@@ -505,7 +505,7 @@
         }
 
         const safeName = String(member.name || "Member").trim().replace(/\s+/g, " ");
-        const fname = `${member.id}-"${safeName}"-for-2027.jpg`;
+        const fname = `${member.id}-${safeName.replace(/\s+/g, "-")}-for-2027.jpg`;
         const a = document.createElement("a");
         a.href = dataUrl;
         a.download = fname;

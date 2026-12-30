@@ -1287,88 +1287,7 @@
     </div>
 </div>
 
-<div id="about-modal" class="modal-overlay">
-    <div class="modal-content" style="text-align: center;">
-        <span class="close-btn" id="close-about-modal">×</span>
-        <div class="modal-header">
-            <h2 id="about-modal-title">Title</h2>
-            <div class="divider" style="margin-bottom: 20px;"></div>
-        </div>
-        <div class="modal-body">
-            <p id="about-modal-desc" class="main-desc">Details will appear here...</p>
-        </div>
-    </div>
-</div>
-
-<div id="join-modal" class="modal-overlay">
-    <div class="modal-content glass-panel" style="text-align: center;">
-        <span class="close-btn" id="close-join-modal">×</span>
-        <div class="modal-header">
-            <h2>Join FEA Uttarakhand</h2>
-            <p style="color: var(--accent-gold); font-size: 0.9rem; margin-top: 5px;">Become a part of the state's largest post-production community.</p>
-            <div class="divider" style="margin-bottom: 20px;"></div>
-        </div>
-        <div class="modal-body">
-            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
-                <div class="join-form-row">
-                    <input type="text" name="name" placeholder="Full Name *" required class="glass-input">
-                    <input type="email" name="email" placeholder="Email Address *" required class="glass-input">
-                </div>
-                <div class="join-form-row">
-                    <select name="district" required class="glass-input">
-                        <option value="" disabled selected>Select District *</option>
-                        <option value="Almora">Almora</option>
-                        <option value="Bageshwar">Bageshwar</option>
-                        <option value="Chamoli">Chamoli</option>
-                        <option value="Champawat">Champawat</option>
-                        <option value="Dehradun">Dehradun</option>
-                        <option value="Haridwar">Haridwar</option>
-                        <option value="Nainital">Nainital</option>
-                        <option value="Pauri Garhwal">Pauri Garhwal</option>
-                        <option value="Pithoragarh">Pithoragarh</option>
-                        <option value="Rudraprayag">Rudraprayag</option>
-                        <option value="Tehri Garhwal">Tehri Garhwal</option>
-                        <option value="Udham Singh Nagar">Udham Singh Nagar</option>
-                        <option value="Uttarkashi">Uttarkashi</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <select name="experience" required class="glass-input">
-                        <option value="" disabled selected>Years of Experience *</option>
-                        <option value="Student / Fresher">Student / Fresher</option>
-                        <option value="1-2 Years">1–2 Years</option>
-                        <option value="3-5 Years">3–5 Years</option>
-                        <option value="5+ Years">5+ Years</option>
-                    </select>
-                </div>
-                <div>
-                    <select name="role" required class="glass-input">
-                        <option value="General Member" selected>General Member</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="join-field-label">Primary Software / Tools</label>
-                    <div class="join-tools-grid">
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Premiere Pro"><span>Premiere Pro</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="DaVinci Resolve"><span>DaVinci Resolve</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="After Effects"><span>After Effects</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Nuke"><span>Nuke</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Photoshop"><span>Photoshop</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Illustrator"><span>Illustrator</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Blender"><span>Blender</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Other"><span>Other</span></label>
-                    </div>
-                </div>
-                <input type="url" name="portfolio" placeholder="Portfolio / Reel Link (Optional)" class="glass-input">
-                <textarea name="bio" rows="2" required class="glass-input" placeholder="Short Bio / Reason for Joining — What do you specialize in or how would you like to contribute? *" style="resize: vertical;"></textarea>
-                <label class="join-declaration">
-                    <input type="checkbox" name="declaration" value="Agreed" required>
-                    <span>I confirm my details are accurate and agree to abide by the FEA Uttarakhand Code of Conduct.</span>
-                </label>
-                <button type="submit" class="glass-btn">Submit Application</button>
-            </form>
-        </div>
-    </div>
-</div>
+<div id="site-modals"></div>
 
 <div id="vote-toast" class="vote-toast"></div>
 
@@ -1384,10 +1303,9 @@
     </div>
 </footer>
 
-<script src="components.js?v=91"></script>
-<script src="script.js?v=113"></script>
+<script src="components.js?v=92"></script>
+<script src="script.js?v=114"></script>
 <script src="notices.js?v=36"></script>
-<script src="notices-ref.js?v=1"></script>
 
 
 <!-- Isolated Official Letterhead Print / Save as PDF Sheet (Single Notice Only) -->
@@ -1479,6 +1397,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(tick, 1000);
 });
 </script>
-    <script src="fea-badges-idcard.js?v=1"></script>
+    <script src="fea-badges-idcard.js?v=6"></script>
 </body>
 </html>

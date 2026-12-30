@@ -15,10 +15,10 @@
 
     const mobileTabs = [
         ['index.html', 'Home'],
+        ['launch.html', 'Launch'],
         ['board.html', 'Council'],
         ['notices.html', 'Notices'],
 ['voting.html', 'Voting'],
-        ['certifications.html', 'Certs'],
         ['verify.html', 'Verify'],
         ['charter.html', 'Charter'],
 ['admin.html', 'Admin']

@@ -829,7 +829,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (Array.isArray(data.contributions) && data.contributions.length > 0) {
                 contribBox.innerHTML = data.contributions.map(text => {
                     const [title, ...rest] = String(text).split(':');
-                    return `<p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">• <strong style="color: #fff;">${title}:</strong>${rest.join(':')}</li>`;
+                    return `<p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; margin: 0;">• <strong style="color: #fff;">${title}:</strong>${rest.join(':')}</p>`;
                 }).join('');
                 contribWrap.style.display = 'block';
             } else {
