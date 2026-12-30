@@ -1801,6 +1801,72 @@
                 adminDlBtn.style.display = isAdminLoggedIn() ? 'inline-flex' : 'none';
             }
 
+            function prepareExportClone(sourceSlide, srcW, srcH) {
+                const clone = sourceSlide.cloneNode(true);
+                clone.classList.remove('gala-slide');
+                clone.classList.add('is-active');
+                clone.style.cssText = [
+                    'position:relative',
+                    'display:flex',
+                    'flex-direction:column',
+                    'align-items:center',
+                    'justify-content:space-between',
+                    `width:${srcW}px`,
+                    `height:${srcH}px`,
+                    'aspect-ratio:auto',
+                    'margin:0',
+                    'border-radius:0',
+                    'box-shadow:none',
+                    'overflow:hidden',
+                    'background:#050812'
+                ].join(';');
+
+                // Fix gradient-clipped text (e.g. LAUNCHING 2027) so html2canvas renders gold text cleanly instead of a solid gold rectangle
+                const allEls = [clone, ...Array.from(clone.querySelectorAll('*'))];
+                for (const el of allEls) {
+                    const cs = window.getComputedStyle(el);
+                    const bgClip = cs.webkitBackgroundClip || cs.backgroundClip || '';
+                    const fill = cs.webkitTextFillColor || '';
+                    if (bgClip.includes('text') || fill === 'transparent' || fill === 'rgba(0, 0, 0, 0)') {
+                        el.style.setProperty('background', 'none', 'important');
+                        el.style.setProperty('-webkit-background-clip', 'border-box', 'important');
+                        el.style.setProperty('background-clip', 'border-box', 'important');
+                        el.style.setProperty('-webkit-text-fill-color', '#f5d36c', 'important');
+                        el.style.setProperty('color', '#f5d36c', 'important');
+                        el.style.setProperty('filter', 'none', 'important');
+                        el.style.setProperty('text-shadow', '0 4px 18px rgba(0, 0, 0, 0.75)', 'important');
+                    }
+                    // Also flatten heavy drop-shadows on inline badges/pills that cause rectangular boxes
+                    if (el.classList && (el.classList.contains('line-gold') || el.matches('[class*="gold"]'))) {
+                        el.style.setProperty('filter', 'none', 'important');
+                    }
+                }
+                return clone;
+            }
+
+            async function inlineCloneImages(clone) {
+                const imgs = Array.from(clone.querySelectorAll('img'));
+                for (const imgEl of imgs) {
+                    try {
+                        const src = imgEl.currentSrc || imgEl.getAttribute('src') || '';
+                        if (!src || src.startsWith('data:')) continue;
+                        const resp = await fetch(src);
+                        if (!resp.ok) continue;
+                        const blob = await resp.blob();
+                        const dataUrl = await new Promise((res) => {
+                            const fr = new FileReader();
+                            fr.onload = () => res(fr.result);
+                            fr.onerror = () => res('');
+                            fr.readAsDataURL(blob);
+                        });
+                        if (dataUrl) {
+                            imgEl.removeAttribute('onerror');
+                            imgEl.src = dataUrl;
+                        }
+                    } catch (e) {}
+                }
+            }
+
             async function loadHtml2CanvasIfNeeded() {
                 if (window.html2canvas) return window.html2canvas;
                 await new Promise((resolve, reject) => {
@@ -1824,8 +1890,9 @@
                     .replace(/[^a-z0-9_-]+/g, '-');
                 const filename = `fea-launch-2027-${String(current + 1).padStart(2, '0')}-${tabName}.jpg`;
 
-                const targetW = 1920;
-                const targetH = 1080;
+                // High-res 4K/Ultra-HD 16:9 canvas (3840x2160; browser canvas limits vary for 16K)
+                const targetW = 3840;
+                const targetH = 2160;
                 const rect = activeSlide.getBoundingClientRect();
                 const srcW = Math.max(1, Math.round(rect.width || 1220));
                 const srcH = Math.max(1, Math.round(rect.height || 686));
@@ -1833,10 +1900,9 @@
                 const prevLabel = adminDlBtn ? adminDlBtn.textContent : '';
                 if (adminDlBtn) {
                     adminDlBtn.disabled = true;
-                    adminDlBtn.textContent = '⏳ Exporting JPG...';
+                    adminDlBtn.textContent = '⏳ Exporting 4K JPG...';
                 }
 
-                // Offscreen wrapper matching the exact screenshot look (film-strip frame + slide)
                 const stage = document.createElement('div');
                 stage.style.cssText = [
                     'position:fixed',
@@ -1849,23 +1915,8 @@
                     'z-index:-1'
                 ].join(';');
 
-                const clone = activeSlide.cloneNode(true);
-                clone.classList.remove('gala-slide');
-                clone.classList.add('is-active');
-                clone.style.cssText = [
-                    'display:flex',
-                    'flex-direction:column',
-                    'align-items:center',
-                    'justify-content:space-between',
-                    `width:${srcW}px`,
-                    `height:${srcH}px`,
-                    'aspect-ratio:auto',
-                    'margin:0',
-                    'border-radius:0',
-                    'box-shadow:none',
-                    'overflow:hidden'
-                ].join(';');
-
+                const clone = prepareExportClone(activeSlide, srcW, srcH);
+                await inlineCloneImages(clone);
                 stage.appendChild(clone);
                 document.body.appendChild(stage);
 
@@ -1873,7 +1924,7 @@
                     const h2c = await loadHtml2CanvasIfNeeded();
                     const captured = await h2c(clone, {
                         backgroundColor: '#050812',
-                        scale: Math.max(1.5, Math.min(3, targetW / srcW)),
+                        scale: Math.max(2, Math.min(3.5, targetW / srcW)),
                         useCORS: true,
                         allowTaint: true,
                         logging: false
@@ -1907,10 +1958,9 @@
                                 setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
                             }
                             resolve();
-                        }, 'image/jpeg', 0.98);
+                        }, 'image/jpeg', 0.99);
                     });
                 } catch (err) {
-                    // Fallback to SVG foreignObject if CDN is offline
                     const styleSheetsText = Array.from(document.styleSheets)
                         .map(s => {
                             try { return Array.from(s.cssRules || []).map(r => r.cssText).join('\n'); }
@@ -1941,7 +1991,7 @@
                         document.body.appendChild(a);
                         a.click();
                         setTimeout(() => { a.remove(); URL.revokeObjectURL(dlUrl); }, 1500);
-                    }, 'image/jpeg', 0.98);
+                    }, 'image/jpeg', 0.99);
                 } finally {
                     stage.remove();
                     if (adminDlBtn) {
