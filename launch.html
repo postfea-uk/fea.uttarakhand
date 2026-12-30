@@ -82,6 +82,17 @@
             color: #fff6d6;
         }
 
+        #admin-download-slide-btn {
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(243, 210, 116, 0.72);
+            color: #f6e27a;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.16);
+        }
+        #admin-download-slide-btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #f3d274, #c99722);
+            color: #060912;
+            border-color: #fff2c2;
+        }
         .stage-ctrl-btn.active {
             background: linear-gradient(135deg, #f3d274, #c99722);
             color: #060912;
@@ -641,7 +652,7 @@
             <div class="stage-mode-group">
                 <button type="button" class="stage-ctrl-btn" id="deck-all-btn" title="Show All 13 Poster Pages Vertically">⊞ All 13 Pages</button>
                 <button type="button" class="stage-ctrl-btn" id="stage-fullscreen-btn" title="Open Fullscreen Projector Mode (Use Left/Right Arrow Keys)">⛶ Stage Fullscreen</button>
-                <button type="button" class="stage-ctrl-btn" id="admin-download-slide-btn" style="display:none;" title="Admin Only: Download Active Slide PNG">⬇ Download Slide</button>
+                <button type="button" class="stage-ctrl-btn" id="admin-download-slide-btn" style="display:none;" title="Admin Only: Download Active Slide JPG (Full Quality)">⬇ Download JPG</button>
             </div>
         </div>
 
@@ -1798,19 +1809,55 @@
                 const tabName = (activeSlide.dataset.slideTab || `slide-${current + 1}`)
                     .toLowerCase()
                     .replace(/[^a-z0-9_-]+/g, '-');
-                const filename = `fea-launch-2027-${String(current + 1).padStart(2, '0')}-${tabName}.png`;
+                const filename = `fea-launch-2027-${String(current + 1).padStart(2, '0')}-${tabName}.jpg`;
 
+                const targetW = 1920;
+                const targetH = 1080;
                 const rect = activeSlide.getBoundingClientRect();
-                const w = Math.max(1280, Math.round(rect.width || 1220));
-                const h = Math.max(720, Math.round(rect.height || 686));
+                const srcW = Math.max(1, Math.round(rect.width || 1220));
+                const srcH = Math.max(1, Math.round(rect.height || 686));
+                const scale = Math.min(targetW / srcW, targetH / srcH);
 
-                // Clone slide and inline computed styles for SVG foreignObject rasterization
+                // Clone ONLY the slide element (no toolbar, pills, header, or footer)
                 const clone = activeSlide.cloneNode(true);
-                clone.style.display = 'flex';
-                clone.style.width = w + 'px';
-                clone.style.height = h + 'px';
-                clone.style.aspectRatio = 'auto';
-                clone.style.margin = '0';
+                clone.classList.remove('gala-slide');
+                clone.classList.add('is-active');
+                clone.style.cssText = [
+                    'position:relative',
+                    'display:flex',
+                    'flex-direction:column',
+                    'align-items:center',
+                    'justify-content:space-between',
+                    `width:${srcW}px`,
+                    `height:${srcH}px`,
+                    'aspect-ratio:auto',
+                    'margin:0',
+                    'border-radius:0',
+                    'box-shadow:none',
+                    'overflow:hidden'
+                ].join(';');
+
+                // Convert same-origin/embedded logo images inside clone to data URLs so SVG export stays self-contained
+                const imgs = Array.from(clone.querySelectorAll('img'));
+                for (const imgEl of imgs) {
+                    try {
+                        const src = imgEl.currentSrc || imgEl.getAttribute('src') || '';
+                        if (!src || src.startsWith('data:')) continue;
+                        const resp = await fetch(src);
+                        if (!resp.ok) continue;
+                        const blob = await resp.blob();
+                        const dataUrl = await new Promise((res) => {
+                            const fr = new FileReader();
+                            fr.onload = () => res(fr.result);
+                            fr.onerror = () => res('');
+                            fr.readAsDataURL(blob);
+                        });
+                        if (dataUrl) {
+                            imgEl.removeAttribute('onerror');
+                            imgEl.src = dataUrl;
+                        }
+                    } catch (e) {}
+                }
 
                 const styleSheetsText = Array.from(document.styleSheets)
                     .map(s => {
@@ -1827,21 +1874,28 @@
                     .join('\n');
 
                 const svgPayload = `
-                    <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
-                        <foreignObject width="100%" height="100%">
-                            <div xmlns="http://www.w3.org/1999/xhtml" style="width:${w}px;height:${h}px;background:#03050a;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="${targetW}" height="${targetH}">
+                        <foreignObject x="0" y="0" width="${targetW}" height="${targetH}">
+                            <div xmlns="http://www.w3.org/1999/xhtml" style="width:${targetW}px;height:${targetH}px;background:#050812;display:flex;align-items:center;justify-content:center;overflow:hidden;">
                                 <style>${styleSheetsText}\n${inlineStyleBlock}</style>
-                                ${clone.outerHTML}
+                                <div style="transform:scale(${scale});transform-origin:center center;">
+                                    ${clone.outerHTML}
+                                </div>
                             </div>
                         </foreignObject>
                     </svg>
                 `;
 
+                const prevLabel = adminDlBtn ? adminDlBtn.textContent : '';
+                if (adminDlBtn) {
+                    adminDlBtn.disabled = true;
+                    adminDlBtn.textContent = '⏳ Exporting JPG...';
+                }
+
                 try {
                     const svgBlob = new Blob([svgPayload], { type: 'image/svg+xml;charset=utf-8' });
                     const svgUrl = URL.createObjectURL(svgBlob);
                     const img = new Image();
-                    img.crossOrigin = 'anonymous';
                     await new Promise((resolve, reject) => {
                         img.onload = resolve;
                         img.onerror = reject;
@@ -1849,11 +1903,14 @@
                     });
 
                     const canvas = document.createElement('canvas');
-                    canvas.width = w * 2;
-                    canvas.height = h * 2;
+                    canvas.width = targetW;
+                    canvas.height = targetH;
                     const ctx = canvas.getContext('2d');
-                    ctx.scale(2, 2);
-                    ctx.drawImage(img, 0, 0, w, h);
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.fillStyle = '#050812';
+                    ctx.fillRect(0, 0, targetW, targetH);
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
                     URL.revokeObjectURL(svgUrl);
 
                     canvas.toBlob((blob) => {
@@ -1864,11 +1921,15 @@
                         a.download = filename;
                         document.body.appendChild(a);
                         a.click();
-                        setTimeout(() => { a.remove(); URL.revokeObjectURL(dlUrl); }, 1200);
-                    }, 'image/png');
+                        setTimeout(() => { a.remove(); URL.revokeObjectURL(dlUrl); }, 1500);
+                    }, 'image/jpeg', 0.98);
                 } catch (err) {
-                    // Fallback: open print dialog if browser blocks foreignObject images
                     window.print();
+                } finally {
+                    if (adminDlBtn) {
+                        adminDlBtn.disabled = false;
+                        adminDlBtn.textContent = prevLabel || '⬇ Download JPG';
+                    }
                 }
             }
 
