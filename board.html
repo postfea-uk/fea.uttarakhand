@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Council | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Executive Council | FEA Uttarakhand">
+    <meta property="og:description" content="Executive Council of Film Editor's Association (FEA), Uttarakhand — Executive leadership across governance, editorial, creative, sound, VFX, and operations.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=119">
+    <style>
+        body.theme-board {
+            --bg-color: #05060b;
+            --obsidian: #090b14;
+            --obsidian-elevated: #101424;
+            --accent-gold: #d4af37;
+            --gold-light: #f6e27a;
+            --gold-mid: #c59b27;
+            --gold-deep: #8a6510;
+            --theme-rgb: 212, 175, 55;
+            background-color: #05060b !important;
+            background-image:
+                radial-gradient(circle at 14% 6%, rgba(212, 175, 55, 0.2), transparent 46%),
+                radial-gradient(circle at 86% 14%, rgba(245, 158, 11, 0.12), transparent 45%),
+                linear-gradient(180deg, #090c16 0%, #040509 100%) !important;
+            color: #f8fafc;
+        }
+
+        .archive-hero {
+            max-width: 1520px;
+            margin: 115px auto 30px;
+            padding: 0 2.5% 26px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+        }
+
+        .archive-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            color: #f6e27a;
+            margin-bottom: 10px;
+        }
+
+        .archive-hero h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(2rem, 3.6vw, 2.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .archive-hero h1 span {
+            background: linear-gradient(135deg, #fef3c7 0%, #e5b869 55%, #b45309 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .archive-hero-sub {
+            color: #9ca3af;
+            max-width: 620px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .archive-kpi-strip {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .archive-kpi {
+            background: rgba(16, 20, 36, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            border-radius: 12px;
+            padding: 12px 18px;
+            min-width: 126px;
+            text-align: center;
+        }
+
+        .archive-kpi strong {
+            display: block;
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.32rem;
+            color: #f6e27a;
+        }
+
+        .archive-kpi span {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #9ca3af;
+        }
+
+        .apex-ribbon-wrap {
+            max-width: 1520px;
+            margin: 0 auto 32px;
+            padding: 0 2.5%;
+        }
+
+        .apex-ribbon {
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
+            border: 1.5px solid #c59b27;
+            border-left: 5px solid #c59b27;
+            border-radius: 16px;
+            padding: 20px 26px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .apex-ribbon-tag {
+            display: inline-block;
+            background: #fef9e7;
+            border: 1px solid #e6c667;
+            color: #78550a;
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .apex-ribbon h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 4px;
+        }
+
+        .apex-ribbon p {
+            font-size: 0.83rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        .apex-ribbon-btn {
+            background: #0d3b4c;
+            border: 1px solid #0d3b4c;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .apex-ribbon-btn:hover { background: #092631; }
+
+        .vault-workspace {
+            max-width: 1520px;
+            margin: 0 auto 80px;
+            padding: 0 2.5%;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .vault-sidebar {
+            position: sticky;
+            top: 96px;
+            background: #ffffff;
+            border: 1.5px solid #e6c667;
+            border-top: 4px solid #c59b27;
+            border-radius: 16px;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            color: #0f172a;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .vault-side-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #78550a;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .vault-field-group { display: flex; flex-direction: column; gap: 7px; }
+        .vault-field-group label {
+            font-size: 0.67rem; font-weight: 700; letter-spacing: 1.2px;
+            text-transform: uppercase; color: #475569;
+        }
+
+        .vault-search-input {
+            width: 100%; padding: 10px 12px; border-radius: 8px;
+            background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a;
+            font-size: 0.8rem; font-weight: 600; outline: none;
+        }
+        .vault-search-input:focus { border-color: #c59b27; background: #ffffff; }
+
+        .wing-pills { display: flex; flex-direction: column; gap: 7px; }
+        .wing-pill {
+            width: 100%; text-align: left; background: #f8fafc; border: 1px solid #e2e8f0;
+            color: #334155; padding: 9px 12px; border-radius: 9px; font-size: 0.73rem;
+            font-weight: 700; letter-spacing: 0.4px; cursor: pointer; transition: all 0.2s ease;
+        }
+        .wing-pill:hover { border-color: #e6c667; background: #fefcf5; color: #78550a; }
+        .wing-pill.active { background: #0d3b4c; border-color: #0d3b4c; color: #ffffff; }
+
+        .vault-note-box {
+            padding: 12px; border-radius: 10px; background: #fefcf5;
+            border: 1px solid #e6c667; font-size: 0.74rem; color: #475569; line-height: 1.55;
+        }
+        .vault-note-box strong { color: #78550a; display: block; margin-bottom: 3px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; }
+
+        .board-list { display: flex; flex-direction: column; gap: 16px; }
+
+        .board-card {
+            background: linear-gradient(135deg, #ffffff 0%, #fefcf5 100%);
+            border: 1.5px solid #e6c667;
+            border-left: 5px solid #c59b27;
+            border-radius: 16px;
+            padding: 22px 26px;
+            color: #0f172a;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .board-card:hover {
+            transform: translateX(5px);
+            border-color: #d4af37;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.22);
+        }
+
+        .board-card.chair-card {
+            border: 2px solid #c59b27;
+            border-left: 7px solid #b45309;
+            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+        }
+
+        .board-card-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .board-tag {
+            display: inline-block;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        .board-id-chip {
+            font-family: monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #0d3b4c;
+            background: #eef6f8;
+            border: 1px solid #99c2ce;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .board-role {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: #8a6510;
+            margin: 0;
+        }
+
+        .board-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+            line-height: 1.15;
+        }
+
+        .board-desc {
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .board-footer {
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #0d3b4c;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 980px) {
+            .vault-workspace { grid-template-columns: 1fr; padding: 0 4%; }
+            .vault-sidebar { position: static; }
+        }
+</style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d3b4c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FEA UK">
+    <link rel="apple-touch-icon" href="1000021500-modified.png">
+</head>
+<body class="theme-board">
+<div id="site-header"></div>
+
+<div class="archive-hero">
+    <div>
+        <div class="archive-kicker">✦ Executive Governance • Film Editor's Association, Uttarakhand</div>
+        <h1>Executive <span>Council</span></h1>
+        <p class="archive-hero-sub">The Executive Council of FEA Uttarakhand led by Chairperson Shivani Joshi and Vice Chairperson Sarvesh Kushwaha across governance, editorial, creative, sound, VFX, and operations.</p>
+    </div>
+    <div class="archive-kpi-strip">
+        <div class="archive-kpi">
+            <strong>12</strong>
+            <span>Council Members</span>
+        </div>
+        <div class="archive-kpi">
+            <strong>11 + 1</strong>
+            <span>11 Wings + 1 Council</span>
+        </div>
+        <div class="archive-kpi">
+            <strong>2027</strong>
+            <span>Verified Term</span>
+        </div>
+    </div>
+</div>
+
+<div class="apex-ribbon-wrap">
+    <div class="apex-ribbon">
+        <div>
+            <span class="apex-ribbon-tag">Executive Council • FEA Uttarakhand</span>
+            <h2>Executive Leadership Across Governance, Craft &amp; Operations</h2>
+            <p>Click any council member card below to view their full dossier, key contributions, conferred titles, and verified 2027 FEA Member ID.</p>
+        </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+            <a href="index.html#committee" class="apex-ribbon-btn" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1;">Core Committee ↗</a>
+            <a href="index.html#video-editing" class="apex-ribbon-btn" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1;">Editorial ↗</a>
+            <a href="index.html#graphic-design" class="apex-ribbon-btn" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1;">Creative ↗</a>
+            <a href="index.html#audio-sound" class="apex-ribbon-btn" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1;">Sound ↗</a>
+            <a href="index.html#vfx-motion" class="apex-ribbon-btn" style="background: #f8fafc; color: #0f172a; border-color: #cbd5e1;">VFX &amp; CGI ↗</a>
+            <a href="index.html" class="apex-ribbon-btn">← Full Directory</a>
+        </div>
+    </div>
+</div>
+
+<div class="vault-workspace">
+    <aside class="vault-sidebar">
+        <div class="vault-side-title">Council Filter Vault</div>
+
+        <div class="vault-field-group">
+            <label for="board-search">Search Council Members</label>
+            <input type="text" id="board-search" class="vault-search-input" placeholder="Name, role, or FEA ID...">
+        </div>
+
+        <div class="vault-field-group">
+            <label>Council Tier</label>
+            <div class="wing-pills" id="board-filters">
+                <button type="button" class="wing-pill active" data-tier="all">All Council Members (12)</button>
+                <button type="button" class="wing-pill" data-tier="chair">Chair &amp; Vice Chair</button>
+                <button type="button" class="wing-pill" data-tier="directorate">Directorate Leads</button>
+                <button type="button" class="wing-pill" data-tier="governance">Governance &amp; Operations</button>
+            </div>
+        </div>
+
+        <div class="vault-note-box">
+            <strong>Council Leadership Note</strong>
+            Shivani Joshi serves as Chairperson of the Executive Council and Sarvesh Kushwaha serves as Vice Chairperson alongside the council directors.
+        </div>
+    </aside>
+
+    <main>
+        <p id="board-empty" class="empty-search-msg" style="display: none;">No matching council member found.</p>
+        <div class="board-list" id="board-list">
+            <div class="board-card chair-card profile-trigger" data-member="Shivani Joshi" data-board-role="Chairperson (Executive Council)" data-tier="chair">
+                <div class="board-card-top">
+                    <span class="board-tag">✦ Chairperson • Executive Council</span>
+                    <span class="board-id-chip">FEA-GD5786</span>
+                </div>
+                <p class="board-role">Chairperson (Executive Council)</p>
+                <h3 class="board-name">Shivani Joshi</h3>
+                <p class="board-desc">Leading Executive Council sessions, strategic alignment, and overarching council decisions for FEA Uttarakhand.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card chair-card profile-trigger" data-member="Sarvesh Kushwaha" data-board-role="Vice Chairperson (Executive Council)" data-tier="chair">
+                <div class="board-card-top">
+                    <span class="board-tag">✦ Vice Chairperson • Executive Council</span>
+                    <span class="board-id-chip">FEA-ED2322</span>
+                </div>
+                <p class="board-role">Vice Chairperson (Executive Council)</p>
+                <h3 class="board-name">Sarvesh Kushwaha</h3>
+                <p class="board-desc">Supporting Executive Council leadership, council initiatives, and cross-wing coordination across FEA Uttarakhand.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Narendra Negi" data-board-role="Director of Founding & Policy (Executive Council)" data-tier="governance">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Founding & Policy</span>
+                    <span class="board-id-chip">FEA-CC2951</span>
+                </div>
+                <p class="board-role">Director of Founding &amp; Policy (Executive Council)</p>
+                <h3 class="board-name">Narendra Negi</h3>
+                <p class="board-desc">Advising on foundational association principles, long-term policy direction, and institutional representation.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Ronish" data-board-role="Director of Operations (Executive Council)" data-tier="governance">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Operations</span>
+                    <span class="board-id-chip">FEA-CC6234</span>
+                </div>
+                <p class="board-role">Director of Operations (Executive Council)</p>
+                <h3 class="board-name">Ronish</h3>
+                <p class="board-desc">Overseeing day-to-day operational execution, workflows, and council coordination across FEA Uttarakhand.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Sneha Rana" data-board-role="Director of Outreach & Programs (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Outreach & Programs</span>
+                    <span class="board-id-chip">FEA-GD3190</span>
+                </div>
+                <p class="board-role">Director of Outreach &amp; Programs (Executive Council)</p>
+                <h3 class="board-name">Sneha Rana</h3>
+                <p class="board-desc">Leading outreach programs, community initiatives, and council-backed engagements across FEA Uttarakhand.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Priya Rawat" data-board-role="Director of Legal & Rights Governance (Executive Council)" data-tier="governance">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Legal & Rights</span>
+                    <span class="board-id-chip">FEA-CC9042</span>
+                </div>
+                <p class="board-role">Director of Legal &amp; Rights Governance (Executive Council)</p>
+                <h3 class="board-name">Priya Rawat</h3>
+                <p class="board-desc">Overseeing legal compliance, member rights, agreements, and governance policies for FEA Uttarakhand.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Devansh Bhatt" data-board-role="Council Director of Standards (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Editing Craft</span>
+                    <span class="board-id-chip">FEA-EC5993</span>
+                </div>
+                <p class="board-role">Council Director of Standards (Executive Council)</p>
+                <h3 class="board-name">Devansh Bhatt</h3>
+                <p class="board-desc">Representing the Editing Craft Directorate across narrative cut, pacing, and DI finishing standards.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Sarthak" data-board-role="Council Director of Vision (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Cinematics</span>
+                    <span class="board-id-chip">FEA-CN1480</span>
+                </div>
+                <p class="board-role">Council Director of Vision (Executive Council)</p>
+                <h3 class="board-name">Sarthak</h3>
+                <p class="board-desc">Representing the Cinematics Directorate across visual framing, pre-viz animatics, and shot planning.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Arjun Bisht" data-board-role="Council Director of Innovation (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • CGI</span>
+                    <span class="board-id-chip">FEA-CG1066</span>
+                </div>
+                <p class="board-role">Council Director of Innovation (Executive Council)</p>
+                <h3 class="board-name">Arjun Bisht</h3>
+                <p class="board-desc">Representing the CGI Directorate across 3D asset production, environment building, and LookDev.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Prashant" data-board-role="Council Director of Programs (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Motion</span>
+                    <span class="board-id-chip">FEA-MT5078</span>
+                </div>
+                <p class="board-role">Council Director of Programs (Executive Council)</p>
+                <h3 class="board-name">Prashant</h3>
+                <p class="board-desc">Representing the Motion Directorate across opening titles, kinetic typography, and choreography.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Aryan" data-board-role="Council Director of Quality (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • GFX</span>
+                    <span class="board-id-chip">FEA-FX6026</span>
+                </div>
+                <p class="board-role">Council Director of Quality (Executive Council)</p>
+                <h3 class="board-name">Aryan</h3>
+                <p class="board-desc">Representing the GFX Directorate across broadcast packages, HUDs, and on-screen interfaces.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+
+            <div class="board-card profile-trigger" data-member="Ritika Nautiyal" data-board-role="Council Director of Heritage (Executive Council)" data-tier="directorate">
+                <div class="board-card-top">
+                    <span class="board-tag">Executive Council • Graphic Craft</span>
+                    <span class="board-id-chip">FEA-GC3782</span>
+                </div>
+                <p class="board-role">Council Director of Heritage (Executive Council)</p>
+                <h3 class="board-name">Ritika Nautiyal</h3>
+                <p class="board-desc">Representing the Graphic Craft Directorate across key art, typography systems, and editorial grids.</p>
+                <div class="board-footer">
+                    <span>Executive Council • FEA Uttarakhand</span>
+                    <span>View Full Dossier ↗</span>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div id="profile-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 950px; padding: 40px; text-align: left;">
+        <span class="close-btn" id="close-profile-modal" style="top: 15px; right: 25px;">×</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+            <div style="flex: 1 1 350px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+                    <span id="profile-modal-id" class="member-id-pill">FEA-ID</span>
+                    <span id="profile-modal-verified-badge" style="display: inline-block; background: rgba(22, 163, 74, 0.16); border: 1px solid rgba(74, 222, 128, 0.45); color: #4ade80; padding: 4px 10px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;">✓ Verified Upto 2027</span>
+                </div>
+                <h2 id="profile-modal-role" style="color: var(--accent-gold); font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px; font-family: 'Inter', sans-serif;">Role</h2>
+                <h3 id="profile-modal-name" style="font-size: 2.5rem; color: #fff; margin-bottom: 20px; line-height: 1.1;">Name</h3>
+                <p id="profile-modal-bio" class="main-desc" style="margin-top: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.7;">Bio will appear here...</p>
+            </div>
+            <div style="flex: 1 1 350px; display: flex; flex-direction: column; justify-content: center; gap: 20px; background: rgba(0,0,0,0.3); padding: 30px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                <div>
+                    <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">CORE EXPERTISE</h4>
+                    <div id="profile-modal-skills" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                </div>
+                <div id="profile-modal-contrib-wrap" style="display: none;">
+                    <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">KEY CONTRIBUTIONS</h4>
+                    <div id="profile-modal-contributions" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.8rem; color: #fff; margin-bottom: 12px; letter-spacing: 1.5px;">CONFERRED TITLES &amp; HONORS</h4>
+                    <div id="profile-modal-awards" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+                </div>
+                <div style="display: flex; gap: 40px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+                    <div>
+                        <p id="profile-modal-exp-val" style="font-size: 1.8rem; color: #fff; font-weight: 700; margin: 0; line-height: 1;">0+</p>
+                        <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Years Exp.</p>
+                    </div>
+                    <div>
+                        <p id="profile-modal-status" style="font-size: 1.45rem; color: #fff; font-weight: 700; margin: 0; line-height: 1;">Council</p>
+                        <p style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Status</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="site-modals"></div>
+<div id="site-footer"></div>
+
+<script src="components.js?v=91"></script>
+<script src="script.js?v=113"></script>
+<script src="fea-badges-idcard.js?v=4"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("board-search");
+    const filterBtns = document.querySelectorAll("#board-filters .wing-pill[data-tier]");
+    const cards = document.querySelectorAll("#board-list .board-card");
+    const emptyEl = document.getElementById("board-empty");
+
+    let activeTier = "all";
+    let query = "";
+
+    function filterBoard() {
+        let shown = 0;
+        cards.forEach(card => {
+            const matchTier = activeTier === "all" || card.getAttribute("data-tier") === activeTier;
+            const matchText = !query || card.innerText.toLowerCase().includes(query);
+            const ok = matchTier && matchText;
+            card.style.display = ok ? "" : "none";
+            if (ok) shown++;
+        });
+        if (emptyEl) emptyEl.style.display = shown === 0 ? "block" : "none";
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            filterBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeTier = btn.getAttribute("data-tier") || "all";
+            filterBoard();
+        });
+    });
+
+    searchInput?.addEventListener("input", (e) => {
+        query = e.target.value.trim().toLowerCase();
+        filterBoard();
+    });
+});
+</script>
+<script src="pwa.js?v=2"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("profile-modal");
+    const modalIdEl = document.getElementById("profile-modal-id");
+    if (modal && modalIdEl && modalIdEl.parentElement && !document.getElementById("fea-download-dossier-btn")) {
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.id = "fea-download-dossier-btn";
+        dlBtn.textContent = "⬇ Download Dossier";
+        dlBtn.style.cssText = "background:#0f766e; border:1px solid #6ee7b7; color:#ffffff; border-radius:999px; padding:5px 12px; font-size:0.68rem; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; cursor:pointer; margin-left:6px;";
+        dlBtn.addEventListener("click", () => {
+            const name = (document.getElementById("profile-modal-name")?.textContent || "Member").trim();
+            const id = (document.getElementById("profile-modal-id")?.textContent || "FEA").trim();
+            const role = (document.getElementById("profile-modal-role")?.textContent || "").trim();
+            const wing = (document.getElementById("profile-modal-wing")?.textContent || "").trim();
+            const bio = (document.getElementById("profile-modal-bio")?.textContent || "").trim();
+            const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${name} (${id}) — FEA Dossier</title>
+<style>body{font-family:Georgia,serif;max-width:720px;margin:40px auto;padding:24px;color:#0f172a;line-height:1.6;}
+h1{margin:0 0 6px;font-size:24pt;} .meta{color:#475569;font-size:11pt;margin-bottom:18px;border-bottom:2px solid #0d3b4c;padding-bottom:10px;}
+.label{font-weight:bold;color:#0d3b4c;} p{margin:8px 0;}</style></head><body>
+<h1>${name}</h1>
+<div class="meta"><strong>Member ID:</strong> ${id} &nbsp;|&nbsp; <strong>Post:</strong> ${role} ${wing ? "&nbsp;|&nbsp; <strong>Wing:</strong> " + wing : ""}</div>
+${bio ? `<p><span class="label">Profile Bio:</span> ${bio}</p>` : ""}
+<p style="margin-top:28px;font-size:9pt;color:#64748b;">Issued from Film Editor's Association (FEA), Uttarakhand Official Portal — Verified Record.</p>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const EC_MAP = {
+        "Shivani Joshi": "Chairperson (Executive Council)",
+        "Sarvesh Kushwaha": "Vice Chairperson (Executive Council)",
+        "Narendra Negi": "Director of Founding & Policy (Executive Council)",
+        "Ronish": "Director of Operations (Executive Council)",
+        "Sneha Rana": "Director of Outreach & Programs (Executive Council)",
+        "Priya Rawat": "Director of Legal & Rights Governance (Executive Council)",
+        "Devansh Bhatt": "Council Director of Standards (Executive Council)",
+        "Sarthak": "Council Director of Vision (Executive Council)",
+        "Arjun Bisht": "Council Director of Innovation (Executive Council)",
+        "Prashant": "Council Director of Programs (Executive Council)",
+        "Aryan": "Council Director of Quality (Executive Council)",
+        "Ritika Nautiyal": "Council Director of Heritage (Executive Council)",
+        "Sunita Dandriyal": "Council Director of Compliance (Executive Council)",
+        "Mallika Arora": "Council Director of Ethics (Executive Council)",
+        "Sumit": "Council Secretary (Executive Council)",
+        "Hemchand Pandey": "Council Director of Chapters (Executive Council)",
+        "Rohit Chauhan": "Council Director of Registry (Executive Council)",
+        "Vivek Singh": "Council Director of Events (Executive Council)",
+        "Neha Karki": "Council Director of PR (Executive Council)"
+    };
+
+    // Show dual post inside Profile Modal whenever it opens
+    const modalNameEl = document.getElementById("profile-modal-name");
+    const modalRoleEl = document.getElementById("profile-modal-role");
+    function syncDualPostInModal() {
+        if (!modalNameEl || !modalRoleEl) return;
+        const name = (modalNameEl.textContent || "").trim();
+        const ecPost = EC_MAP[name];
+        if (!ecPost) return;
+        const currentRole = (modalRoleEl.textContent || "").trim();
+        if (!currentRole.includes("(Executive Council)")) {
+            modalRoleEl.textContent = `${currentRole}  |  ${ecPost}`;
+        }
+    }
+
+    if (modalNameEl) {
+        const obs = new MutationObserver(() => setTimeout(syncDualPostInModal, 40));
+        obs.observe(modalNameEl, { childList: true, characterData: true, subtree: true });
+    }
+});
+</script>
+
+
+
+</body>
+</html>

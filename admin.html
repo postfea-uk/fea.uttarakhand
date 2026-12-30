@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | FEA Uttarakhand</title>
+    <link rel="icon" type="image/png" href="1000021500-modified.png">
+    <meta property="og:title" content="Admin Portal | FEA Uttarakhand">
+    <meta property="og:description" content="Official FEA Uttarakhand Admin Portal for managing notices, member ID verifications, and live voting controls.">
+    <meta property="og:image" content="1000021500-modified.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css?v=119">
+    <style>
+        /* =========================================================
+           WARM AMBER-GOLD & OBSIDIAN ADMIN COMMAND VAULT THEME
+           ========================================================= */
+        body.theme-admin {
+            --bg-color: #090603;
+            --obsidian: #140c05;
+            --obsidian-elevated: #211308;
+            --accent-gold: #f59e0b;
+            --gold-light: #fde68a;
+            --gold-mid: #d97706;
+            --gold-deep: #92400e;
+            --theme-rgb: 245, 158, 11;
+            background-color: #090603 !important;
+            background-image:
+                radial-gradient(circle at 14% 6%, rgba(245, 158, 11, 0.22), transparent 46%),
+                radial-gradient(circle at 86% 14%, rgba(217, 119, 6, 0.14), transparent 45%),
+                linear-gradient(180deg, #140b05 0%, #050302 100%) !important;
+            color: #f8fafc;
+        }
+
+        /* Editorial Hero Header (1520px Aligned) */
+        .archive-hero {
+            max-width: 1520px;
+            margin: 115px auto 34px;
+            padding: 0 2.5% 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 24px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+        }
+
+        .archive-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            color: #fcd34d;
+            margin-bottom: 10px;
+        }
+
+        .archive-hero h1 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: clamp(2rem, 3.6vw, 2.85rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+            margin: 0;
+        }
+
+        .archive-hero h1 span {
+            background: linear-gradient(135deg, #fef3c7 0%, #f59e0b 55%, #b45309 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .archive-hero-sub {
+            color: #b8aa99;
+            max-width: 580px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .archive-kpi-strip {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .archive-kpi {
+            background: rgba(26, 15, 7, 0.88);
+            border: 1px solid rgba(245, 158, 11, 0.34);
+            border-radius: 12px;
+            padding: 12px 18px;
+            min-width: 126px;
+            text-align: center;
+        }
+
+        .archive-kpi strong {
+            display: block;
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.32rem;
+            color: #fde68a;
+        }
+
+        .archive-kpi span {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #b8aa99;
+        }
+
+        /* =========================================================
+           WHITE TOP FEA Office COMMAND RIBBON
+           ========================================================= */
+        .apex-ribbon-wrap {
+            max-width: 1520px;
+            margin: 0 auto 32px;
+            padding: 0 2.5%;
+        }
+
+        .apex-ribbon {
+            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+            border: 1.5px solid #f59e0b;
+            border-left: 5px solid #d97706;
+            border-radius: 16px;
+            padding: 22px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .apex-ribbon-tag {
+            display: inline-block;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            font-size: 0.64rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .apex-ribbon h2 {
+            font-family: 'Cinzel', Georgia, serif;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 4px;
+        }
+
+        .apex-ribbon p {
+            font-size: 0.83rem;
+            color: #475569;
+            margin: 0;
+        }
+
+        .ribbon-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ribbon-logout-btn {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ribbon-logout-btn:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           SPLIT-SCREEN ADMIN VAULT WORKSPACE
+           ========================================================= */
+        .vault-workspace {
+            max-width: 1520px;
+            margin: 0 auto 80px;
+            padding: 0 2.5%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* White Left Sticky Admin Vault */
+        .vault-sidebar {
+            position: sticky;
+            top: 96px;
+            background: #ffffff;
+            border: 1.5px solid #fde68a;
+            border-top: 4px solid #d97706;
+            border-radius: 16px;
+            padding: 22px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            color: #0f172a;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .vault-side-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #92400e;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .vault-nav-pills {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .vault-nav-link {
+            display: block;
+            text-decoration: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            padding: 10px 13px;
+            border-radius: 9px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            transition: all 0.2s ease;
+        }
+
+        .vault-nav-link:hover {
+            background: #fffbeb;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+
+        .vault-note-box {
+            padding: 12px 13px;
+            border-radius: 10px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            font-size: 0.74rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        .vault-note-box strong {
+            color: #92400e;
+            display: block;
+            margin-bottom: 3px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        /* White Login Box Styling */
+        .admin-white-login-card {
+            background: #ffffff;
+            border: 1.5px solid #fde68a;
+            border-top: 4px solid #d97706;
+            border-radius: 16px;
+            padding: 34px 32px;
+            color: #0f172a;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+            max-width: 560px;
+        }
+
+        .admin-white-login-card h2 {
+            color: #0f172a;
+            font-size: 1.45rem;
+            margin-bottom: 6px;
+        }
+
+        .admin-white-login-card .admin-field-label {
+            color: #92400e;
+        }
+
+        .admin-white-login-card .glass-input {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            color: #0f172a;
+        }
+
+        .admin-white-login-card .glass-input option {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .admin-white-login-card .toggle-pass-btn {
+            background: #fef3c7;
+            border-color: #fcd34d;
+            color: #92400e;
+        }
+
+        /* Dashboard Stacked White Dossier Cards */
+        body.theme-admin .admin-dashboard-grid {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 20px !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+        }
+
+        body.theme-admin .notice-card {
+            background: #ffffff !important;
+            border: 1.5px solid #fde68a !important;
+            border-left: 5px solid #d97706 !important;
+            border-radius: 16px !important;
+            padding: 26px 28px !important;
+            color: #0f172a !important;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        body.theme-admin .notice-card:hover {
+            transform: none !important;
+        }
+
+        body.theme-admin .notice-card .corner-mark {
+            display: none !important;
+        }
+
+        body.theme-admin #admin-vote-status {
+            color: #92400e !important;
+            font-weight: 700 !important;
+        }
+
+
+        .admin-tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .admin-mini-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #0f172a;
+        }
+        .admin-mini-card h4 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #92400e;
+            margin: 0 0 6px;
+        }
+        .admin-mini-card p {
+            font-size: 0.78rem;
+            color: #475569;
+            margin: 0;
+        }
+        .admin-log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 260px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+        .admin-log-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #d97706;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .admin-log-meta {
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .admin-shift-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .admin-shift-btn {
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .admin-shift-btn:hover {
+            background: #f59e0b;
+            color: #090603;
+        }
+
+        @media (max-width: 980px) {
+            .vault-workspace { grid-template-columns: 1fr; }
+            .vault-sidebar { position: static; }
+        }
+    
+/* Direct mobile quick-tab strip inside header (no hamburger tap needed, drawer still opens on 3-line click) */
+@media (max-width: 980px) {
+    header .fea-mobile-nav-strip {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        max-width: calc(100vw - 175px) !important;
+        padding: 2px 0 !important;
+    }
+    header .fea-mobile-nav-strip::-webkit-scrollbar {
+        display: none !important;
+    }
+    header .fea-mobile-nav-strip a {
+        flex-shrink: 0 !important;
+        text-decoration: none !important;
+        font-size: 0.65rem !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.6px !important;
+        text-transform: uppercase !important;
+        padding: 6px 10px !important;
+        border-radius: 999px !important;
+        color: #f8fafc !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        white-space: nowrap !important;
+    }
+    header .fea-mobile-nav-strip a.active {
+        background: #d4af37 !important;
+        color: #090d16 !important;
+        border-color: #f6e27a !important;
+    }
+}
+@media (min-width: 981px) {
+    header .fea-mobile-nav-strip {
+        display: none !important;
+    }
+}
+
+    
+        
+
+    
+        /* =========================================================
+           ADMIN PORTAL: 1520px MATCH + VISIBILITY FIX + CARD TABS
+           ========================================================= */
+        body.theme-admin .archive-hero,
+        body.theme-admin .apex-ribbon-wrap,
+        body.theme-admin .vault-workspace {
+            max-width: 1520px !important;
+            grid-template-columns: 1fr !important;
+            padding-left: 2.5% !important;
+            padding-right: 2.5% !important;
+        }
+
+        /* Fix low-contrast / invisible text on white cards */
+        body.theme-admin .notice-card h3,
+        body.theme-admin .admin-mini-card h4,
+        body.theme-admin .admin-white-login-card h2 {
+            color: #0f172a !important;
+        }
+        body.theme-admin .notice-card p,
+        body.theme-admin .admin-mini-card p,
+        body.theme-admin .admin-log-item,
+        body.theme-admin .admin-log-item span:not(.admin-log-meta) {
+            color: #1e293b !important;
+        }
+        body.theme-admin .notice-card label,
+        body.theme-admin .admin-field-label {
+            color: #78350f !important;
+            font-weight: 800 !important;
+        }
+        body.theme-admin .notice-card .glass-input,
+        body.theme-admin .admin-mini-card .glass-input {
+            background: #f8fafc !important;
+            border: 1.5px solid #94a3b8 !important;
+            color: #0f172a !important;
+        }
+        body.theme-admin .notice-card .glass-input::placeholder,
+        body.theme-admin .admin-mini-card .glass-input::placeholder {
+            color: #64748b !important;
+            opacity: 1 !important;
+        }
+        body.theme-admin .notice-card .glass-input option {
+            background: #ffffff !important;
+            color: #0f172a !important;
+        }
+        body.theme-admin .notice-card .glass-btn {
+            background: #0f172a !important;
+            border: 1.5px solid #0f172a !important;
+            color: #fde68a !important;
+            font-weight: 800 !important;
+        }
+        body.theme-admin .notice-card .glass-btn:hover {
+            background: #b45309 !important;
+            border-color: #b45309 !important;
+            color: #ffffff !important;
+        }
+        body.theme-admin .notice-meta .notice-date {
+            color: #334155 !important;
+            font-weight: 800 !important;
+        }
+        body.theme-admin .admin-log-meta {
+            color: #475569 !important;
+        }
+
+        /* Interactive Management Cards Grid */
+        .admin-hub-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .admin-hub-card {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-left: 5px solid #d97706;
+            border-radius: 12px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+            text-align: left;
+        }
+        .admin-hub-card:hover {
+            transform: translateY(-2px);
+            background: #fffbeb;
+            border-color: #d97706;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+        }
+        .admin-hub-card.active {
+            background: #0f172a !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+        .admin-hub-card h4 {
+            margin: 0 0 6px !important;
+            font-size: 0.86rem !important;
+            font-weight: 800 !important;
+            color: #0f172a !important;
+        }
+        .admin-hub-card p {
+            margin: 0 !important;
+            font-size: 0.76rem !important;
+            color: #475569 !important;
+            line-height: 1.45 !important;
+        }
+        .admin-hub-card.active h4 {
+            color: #fde68a !important;
+        }
+        .admin-hub-card.active p {
+            color: #f8fafc !important;
+            opacity: 0.92;
+        }
+        .admin-hub-card .hub-cta {
+            margin-top: 10px;
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #b45309;
+        }
+        .admin-hub-card.active .hub-cta {
+            color: #fde68a;
+        }
+
+        /* Show only the selected panel when card-tab mode is active */
+        .admin-panel-hidden {
+            display: none !important;
+        }
+        .admin-back-to-cards-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .admin-back-btn {
+            background: #f1f5f9;
+            border: 1.5px solid #94a3b8;
+            color: #0f172a;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .admin-back-btn:hover {
+            background: #0f172a;
+            color: #fde68a;
+            border-color: #0f172a;
+        }
+
+    
+        /* Full-Width Clean Admin Hub Cards (No Sidebar) */
+        .admin-hub-cards {
+            display: grid !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+            margin-top: 18px !important;
+        }
+        @media (max-width: 1120px) {
+            .admin-hub-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 680px) {
+            .admin-hub-cards {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        .admin-hub-card {
+            position: relative;
+            background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%) !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-top: 4px solid #d97706 !important;
+            border-left: 1.5px solid #e2e8f0 !important;
+            border-radius: 14px !important;
+            padding: 20px 22px !important;
+            cursor: pointer;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+        }
+        .admin-hub-card:hover {
+            transform: translateY(-3px) !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14) !important;
+        }
+        .admin-hub-card.active {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1508 100%) !important;
+            border-color: #f59e0b !important;
+            border-top-color: #fde68a !important;
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35) !important;
+        }
+        .admin-hub-card-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 0.74rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+        .admin-hub-card.active .admin-hub-card-num {
+            background: #f59e0b;
+            color: #090603;
+        }
+        .admin-hub-card .hub-cta {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px dashed #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #b45309;
+        }
+        .admin-hub-card.active .hub-cta {
+            border-top-color: rgba(253, 230, 138, 0.25);
+            color: #fde68a;
+        }
+
+    </style>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d3b4c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FEA UK">
+    <link rel="apple-touch-icon" href="1000021500-modified.png">
+</head>
+<body class="theme-admin">
+<header>
+<a href="index.html" class="logo-link">
+        <img src="1000021500-modified.png" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='1000021500-modified.jpg';}" alt="FEA Logo" class="header-logo-img">
+        <div class="logo">FEA <span>Uttarakhand</span></div>
+    </a>
+    <div class="menu-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </div>
+    
+    <nav class="nav-container">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="about-trigger" data-type="about">About Us</a></li>
+            <li><a href="launch.html">Launch 2027</a></li>
+            <li><a href="board.html">Executive Council</a></li>
+            <li><a href="notices.html">Notices</a></li>
+            <li><a href="voting.html">2027 Elections</a></li>
+            <li><a href="verify.html">Verify</a></li>
+            <li style="display:none;"></li>
+            <li><a href="charter.html">Rules &amp; Charter</a></li>
+            <li><a href="admin.html" class="active">Admin Portal</a></li>
+            <li><a href="#join" class="fea-nav-join-btn js-open-join-modal">✦ Join FEA</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Editorial Archive Header -->
+<div class="archive-hero">
+    <div>
+        <div class="archive-kicker">✦ Command Center • Firebase Live Sync</div>
+        <h1>FEA <span>Admin Portal</span></h1>
+        <p class="archive-hero-sub">Authorized FEA Uttarakhand officials — publish, edit, and manage official circulars on the Notice Board.</p>
+    </div>
+    <div class="archive-kpi-strip">
+        <div class="archive-kpi">
+            <strong>11 + 1</strong>
+            <span>11 Wings + 1 Council</span>
+        </div>
+        <div class="archive-kpi">
+            <strong>35</strong>
+            <span>Ballot Posts</span>
+        </div>
+        <div class="archive-kpi">
+            <strong>LIVE</strong>
+            <span>Firebase RTDB</span>
+        </div>
+    </div>
+</div>
+
+<!-- White Top FEA Office Command Ribbon -->
+<div class="apex-ribbon-wrap">
+    <div class="apex-ribbon">
+        <div>
+            <span class="apex-ribbon-tag">Role-Based Wing Access • 11 Wings + 1 Council (Executive Council, Core Committee & 6 Directorates)</span>
+            <h2>Governance, Ballot Audit & Registry Controls</h2>
+            <p id="admin-ribbon-subtitle">Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, vx, ec, or gc) to unlock controls.</p>
+        </div>
+        <div class="ribbon-controls-row" id="admin-top-session-bar" style="display: none;">
+            <div class="admin-session-pill">
+                <span class="live-dot"></span>
+                <span id="admin-dash-label">Logged in</span>
+            </div>
+            <button type="button" id="admin-dash-logout" class="ribbon-logout-btn">Logout</button>
+        </div>
+    </div>
+</div>
+
+<!-- Split-Screen Admin Vault Workspace -->
+<div class="vault-workspace">
+    <!-- Left Sticky White Command Vault -->
+    <!-- Right Side Login / Dashboard Stage -->
+    <main>
+        <!-- LOGIN VIEW -->
+        <section id="admin-login-section">
+            <div class="admin-white-login-card">
+                <h2>Official Admin Login</h2>
+                <p style="color: #92400e; font-size: 0.82rem; font-weight: 600; margin-bottom: 22px;">Enter your authorized Login ID and Passcode</p>
+
+                <form id="admin-login-form" style="display: flex; flex-direction: column; gap: 15px;">
+
+                    <div>
+                        <label class="admin-field-label">Admin Login ID</label>
+                        <input type="text" id="admin-id-input" class="glass-input" placeholder="e.g. bod / cc / ed / gd / sd / vx / ec / gc" required autocomplete="off">
+                    </div>
+
+                    <div>
+                        <label class="admin-field-label">Passcode</label>
+                        <div class="password-input-wrap">
+                            <input type="password" id="admin-pass-input" class="glass-input" placeholder="Enter Admin Passcode" required style="padding-right: 76px;">
+                            <button type="button" id="toggle-admin-pass" class="toggle-pass-btn" aria-label="Show password">Show</button>
+                        </div>
+                    </div>
+
+                    <p id="admin-login-error" class="admin-error-msg" style="display: none;"></p>
+                    <button type="submit" class="glass-btn" style="width: 100%; margin-top: 6px;">Verify & Login</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD VIEW (SHOWN AFTER LOGIN) -->
+        <section id="admin-dashboard-section" style="display: none;">
+            <div class="admin-dashboard-grid">
+
+                <!-- CLICKABLE ADMIN MANAGEMENT HUB CARDS -->
+                <div class="notice-card" id="admin-hub-selector-card" style="border-left: 5px solid #0d3b4c; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Admin Hub</span>
+                        <span class="notice-date">CLICK ANY CARD TO OPEN &amp; MANAGE</span>
+                    </div>
+                    <h3>What Would You Like to Manage?</h3>
+                    <p>Click any card below—only that section's working controls will open below so the portal stays clean and easy to use.</p>
+
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
+                        <a href="notices.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">📋 Official Notice Board ↗</a>
+                        <a href="voting.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🗳️ Voting 2026 Standings ↗</a>
+                        <a href="gala.html" class="vault-nav-link" style="padding: 7px 12px; font-size: 0.72rem;">🎟️ Gala VIP Pass Portal ↗</a>
+                    </div>
+
+                    <div class="admin-hub-cards" id="admin-hub-cards-grid">
+                        <div class="admin-hub-card" data-open-panel="admin-notice-sched-editor" style="border-left-color: #0284c7;">
+                            <span class="admin-hub-card-num">01</span>
+                            <h4>📋 Notices &amp; Date Scheduling</h4>
+                            <p>Schedule publish dates, shift circulars earlier/later, bulk shift wings, and pin top-ribbon notices.</p>
+                            <span class="hub-cta">Open Notices Panel →</span>
+                        </div>
+
+<div class="admin-hub-card" data-open-panel="admin-ind-cert-editor" style="border-left-color: #0d3b4c;; display:none !important;">
+                            <span class="admin-hub-card-num">03</span>
+                            <h4>🪪 Edit Individual Certificates</h4>
+                            <p>Search and edit any member's <code>FEA-CERT-2026/...</code> title, date, post, citation, or signatories.</p>
+                            <span class="hub-cta">Open Individual Editor →</span>
+                        </div>
+
+                        <div class="admin-hub-card" data-open-panel="admin-issue-mcert-card" style="border-left-color: #7c3aed;; display:none !important;">
+                            <span class="admin-hub-card-num">04</span>
+                            <h4>➕ Issue New Member Certificate</h4>
+                            <p>Create and publish a brand-new custom individual member certificate live via Firebase.</p>
+                            <span class="hub-cta">Open Issue Form →</span>
+                        </div>
+
+                        <div class="admin-hub-card" data-open-panel="admin-authority-matrix-card" style="border-left-color: #b45309;">
+                            <span class="admin-hub-card-num">05</span>
+                            <h4>🛡️ Authority Tiers &amp; Permissions</h4>
+                            <p>View Executive Council, Core Committee, Directorate Admin, and Member access permissions.</p>
+                            <span class="hub-cta">Open Access Matrix →</span>
+                        </div>
+
+
+                        <div class="admin-hub-card" data-open-panel="admin-idgen-tab-card" style="border-left-color: #0b3b4c;">
+                            <span class="admin-hub-card-num">07</span>
+                            <h4>🪪 2027 Member ID Pass Generator</h4>
+                            <p>Generate &amp; download official 2027 Member ID cards (logo, designation, rosette badges &amp; 3 signatories) using single ID pass lookup.</p>
+                            <span class="hub-cta">Open 2027 ID Generator →</span>
+                        </div>
+
+                        <div class="admin-hub-card" data-open-panel="admin-audit-log-card" style="border-left-color: #dc2626;">
+                            <span class="admin-hub-card-num">06</span>
+                            <h4>🕒 Activity &amp; Audit Log</h4>
+                            <p>Track recent notice publishes, date shifts, certificate edits, and wing admin actions.</p>
+                            <span class="hub-cta">Open Audit Log →</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ID GENERATOR TAB CARD (SHOWN AFTER ADMIN LOGIN) -->
+                <div class="notice-card" id="admin-idgen-tab-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Admin Only</span>
+                        <span class="notice-date">2027 CREDENTIALS</span>
+                    </div>
+                    <h3>ID Generator Tab</h3>
+                    <p>Open the official 2027 Member ID Card Generator &amp; verifier available exclusively to logged-in admins.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                        </div>
+                </div>
+
+                                <!-- EVENTS PORTAL MANAGEMENT CARD -->
+                <!-- 1. NOTICE BOARD & SCHEDULE / SHIFT CONTROLS -->
+                <div class="notice-card" id="admin-notice-sched-editor">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Active</span>
+                        <span class="notice-date" id="admin-perm-tag">WING ACCESS</span>
+                    </div>
+                    <h3>Manage Official Notices &amp; Schedule Dates</h3>
+                    <p id="admin-perm-desc">Publish, edit, schedule dates, shift notices forward/backward, and delete official notices.</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;">
+                        <a href="notices.html" class="glass-btn" style="text-align: center; text-decoration: none;">Open Notice Board ↗</a>
+                    </div>
+
+                    <div class="admin-mini-card" style="margin-top: 16px;">
+                        <h4>Quick Schedule &amp; Shift Notice Date (Aage / Peeche)</h4>
+                        <p>Set an exact publish date or shift any notice forward or backward by days with live Firebase and Notice Board sync.</p>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px;">
+                            <select id="sched-notice-select" class="glass-input"></select>
+                            <input type="date" id="sched-notice-date-input" class="glass-input">
+                            <button type="button" id="btn-apply-exact-date" class="glass-btn" style="min-width: auto;">Set Date</button>
+                        </div>
+                        <div class="admin-shift-row">
+                            <input type="number" id="sched-shift-days-input" class="glass-input" value="2" min="1" max="365" style="max-width: 110px;">
+                            <button type="button" id="btn-shift-backward" class="admin-shift-btn">← Shift Earlier</button>
+                            <button type="button" id="btn-shift-forward" class="admin-shift-btn">Shift Later →</button>
+                            <button type="button" id="btn-pin-toggle" class="admin-shift-btn">📌 Pin / Unpin List</button>
+                        </div>
+                        <div class="admin-shift-row" style="padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+                            <button type="button" id="btn-pin-top-ribbon-card" class="admin-shift-btn" style="background: #dbeafe; border-color: #38bdf8; color: #0369a1;">📌 Pin Selected to Top Card (Notices)</button>
+                            <button type="button" id="btn-unpin-top-ribbon-card" class="admin-shift-btn">↺ Auto Latest Top Card</button>
+                            <span id="top-ribbon-pin-indicator" style="font-size: 0.74rem; font-weight: 700; color: #0369a1;">Top Card Mode: Auto Latest</span>
+                        </div>
+                        <div class="admin-shift-row" style="padding-top: 10px; border-top: 1px dashed #cbd5e1;">
+                            <select id="bulk-shift-wing-select" class="glass-input" style="max-width: 240px;">
+                                <option value="all">Bulk Scope: All Manageable Notices</option>
+                                <option value="Board of Directors">Executive Council Notices</option>
+                                <option value="Core Committee">Core Committee Notices</option>
+                                <option value="Editorial Directorate">Editorial Directorate Notices</option>
+                                <option value="Graphic Designer">Creative Directorate (GD) Notices</option>
+                                <option value="Audio & Sound Directorate">Audio &amp; Sound (SD) Notices</option>
+                                <option value="VFX, CGI & Motion Directorate">VFX, CGI &amp; Motion (VX) Notices</option>
+                                <option value="Editing Craft & Finishing Directorate">Editing Craft &amp; Finishing (EC) Notices</option>
+                                <option value="Graphic Craft & Visual Identity Directorate">Graphic Craft &amp; Visual Identity (GC) Notices</option>
+                            </select>
+                            <button type="button" id="btn-bulk-shift-backward" class="admin-shift-btn">⇐ Bulk Shift Earlier</button>
+                            <button type="button" id="btn-bulk-shift-forward" class="admin-shift-btn">Bulk Shift Later ⇒</button>
+                        </div>
+                        <p id="sched-notice-status" style="margin-top: 10px; font-size: 0.8rem; color: #92400e; font-weight: 700;"></p>
+                    </div>
+                </div>
+
+
+
+
+                
+                
+                <!-- 2B. INDIVIDUAL CONTRIBUTION CERTIFICATES EDITOR (EDIT ANY FEA-CERT-2026/XXXXX DETAILS LIVE) -->
+                <div class="notice-card" id="admin-ind-cert-editor" style="border-left: 5px solid #0d3b4c;">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Individual Certificates</span>
+                        <span class="notice-date">EDIT ANY CERTIFICATE DETAILS</span>
+                    </div>
+                    <h3>Edit Any Individual Contribution Certificate</h3>
+                    <p>Search and select any individual certificate (<code>FEA-CERT-2026/...</code>) to edit its recipient name, highest post, contribution title, citation detail, issue date, or senior signatories live.</p>
+
+                    <div class="admin-mini-card" style="margin-top: 14px; display: flex; flex-direction: column; gap: 11px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Filter Individual Certificates</label>
+                                <input type="text" id="ind-cert-admin-search" class="glass-input" placeholder="Search member name or FEA-CERT-2026/...">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Select Individual Certificate to Edit *</label>
+                                <select id="ind-cert-admin-select" class="glass-input"></select>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Recipient Name *</label>
+                                <input type="text" id="ind-edit-name" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Highest Post / Designation *</label>
+                                <input type="text" id="ind-edit-post" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Issue Date (e.g. 12 DEC 2026) *</label>
+                                <input type="text" id="ind-edit-date" class="glass-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="admin-field-label">Contribution Title *</label>
+                            <input type="text" id="ind-edit-title" class="glass-input">
+                        </div>
+
+                        <div>
+                            <label class="admin-field-label">Contribution Citation Detail *</label>
+                            <textarea id="ind-edit-detail" class="glass-input" rows="2" style="resize: vertical;"></textarea>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Left Senior Signatory Name</label>
+                                <input type="text" id="ind-edit-sig1-name" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Left Signatory Post</label>
+                                <input type="text" id="ind-edit-sig1-role" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Right Senior Signatory Name</label>
+                                <input type="text" id="ind-edit-sig2-name" class="glass-input">
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Right Signatory Post</label>
+                                <input type="text" id="ind-edit-sig2-role" class="glass-input">
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                            <button type="button" id="btn-save-ind-cert-edit" class="glass-btn" style="min-width: auto;">✓ Save Individual Certificate Changes</button>
+                            <button type="button" id="btn-preview-ind-cert-dl" class="admin-shift-btn">⬇ Download Updated .JPG</button>
+                            <span id="ind-cert-edit-status" style="font-size: 0.8rem; color: #0d3b4c; font-weight: 700;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INDIVIDUAL MEMBER CERTIFICATE ISSUER -->
+                <div class="notice-card" id="admin-issue-mcert-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Individual Credentials</span>
+                        <span class="notice-date">MEMBER CERTIFICATES</span>
+                    </div>
+                    <h3>Issue Individual Member Certificate</h3>
+                    <p>All registered members automatically have a verifiable certificate (<code>FEA-CERT-[ID]-26</code>). Use this form to issue additional custom individual member certificates live via Firebase.</p>
+
+                    <form id="admin-issue-member-cert-form" class="admin-mini-card" style="margin-top: 14px; display: flex; flex-direction: column; gap: 11px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Recipient Full Name *</label>
+                                <input type="text" id="mcert-name" class="glass-input" placeholder="e.g. Aarav Uniyal" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Unified Member ID *</label>
+                                <input type="text" id="mcert-member-id" class="glass-input" placeholder="e.g. FEA-SD7425" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Certificate ID *</label>
+                                <input type="text" id="mcert-cert-id" class="glass-input" placeholder="e.g. FEA-CERT-SD7425-26" required>
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                            <div>
+                                <label class="admin-field-label">Role(s) / Post(s) *</label>
+                                <input type="text" id="mcert-roles" class="glass-input" placeholder="e.g. Background Score (BGM) Composer" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Directorate(s) / Wing(s) *</label>
+                                <input type="text" id="mcert-dirs" class="glass-input" placeholder="e.g. Audio & Sound Directorate" required>
+                            </div>
+                            <div>
+                                <label class="admin-field-label">Experience *</label>
+                                <input type="text" id="mcert-exp" class="glass-input" value="4 Years" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="admin-field-label">Key Contributions (One Per Line) *</label>
+                            <textarea id="mcert-contribs" class="glass-input" rows="2" placeholder="Composed original theatrical background score..." required></textarea>
+                        </div>
+                        <div>
+                            <label class="admin-field-label">Core Skills (Comma Separated) *</label>
+                            <input type="text" id="mcert-skills" class="glass-input" placeholder="e.g. Orchestral Scoring, Logic Pro, Mastering" required>
+                        </div>
+                        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                            <button type="submit" class="glass-btn" style="min-width: auto;">✦ Issue Member Certificate Live</button>
+                            <span id="mcert-admin-status" style="font-size: 0.8rem; color: #92400e; font-weight: 700;"></span>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 4. AUTHORITY TIERS & CONTROL MATRIX (NON-FLOWCHART STRUCTURED CARDS + TABLE) -->
+                <div class="notice-card" id="admin-authority-matrix-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Governance Scope</span>
+                        <span class="notice-date">ROLE &amp; ACCESS TIERS</span>
+                    </div>
+                    <h3>Authority Tiers &amp; Control Matrix</h3>
+                    <p>Official administrative precedence and module-wise control permissions across Executive Council, Core Committee, Directorate Admins, and Verified Members.</p>
+
+                    <div class="admin-tools-grid" style="margin-top: 14px;">
+                        <div class="admin-mini-card" style="border-left: 4px solid #b45309; background: #fffbeb;">
+                            <h4>Tier 1 • Executive Council (BOD)</h4>
+                            <p style="margin-bottom: 6px;"><strong>Leadership:</strong> Chairperson (Shivani Joshi) &amp; Vice Chairperson (Sarvesh Kushwaha)</p>
+                            <p><strong>Controls:</strong> Full all-access authority across Executive Council, Core Committee, and all 6 Technical Directorates — Certificates (Create, Edit, Delete, Restore), Notices, Events, and ID Generator.</p>
+                        </div>
+
+                        <div class="admin-mini-card" style="border-left: 4px solid #0d3b4c;">
+                            <h4>Tier 2 • Core Committee (CC)</h4>
+                            <p style="margin-bottom: 6px;"><strong>Key Posts:</strong> President, Vice President, General Secretary, Secretary, Joint Secretary, Legal, Membership, PR &amp; Events</p>
+                            <p><strong>Controls:</strong> Cross-wing operational control over Notices (publish, edit, schedule/shift dates, bulk shift, top-card pin), Events, and all non-Council Certificates (Core + Wings). <em>Restricted from editing Executive Council certificates.</em></p>
+                        </div>
+
+                        <div class="admin-mini-card" style="border-left: 4px solid #16a34a;">
+                            <h4>Tier 3 • Directorate Admins (ED, GD, SD, VX, EC, GC)</h4>
+                            <p style="margin-bottom: 6px;"><strong>Wings:</strong> Editorial, Creative, Audio &amp; Sound, VFX &amp; Motion, Editing Craft, Graphic Craft</p>
+                            <p><strong>Controls:</strong> Strictly wing-scoped control — create, edit, schedule, and delete Certificates, Notices, and Events belonging exclusively to their own wing.</p>
+                        </div>
+
+                        <div class="admin-mini-card" style="border-left: 4px solid #64748b;">
+                            <h4>Tier 4 • Verified Members &amp; Public</h4>
+                            <p style="margin-bottom: 6px;"><strong>Access Type:</strong> Read-Only &amp; Self-Service Verification</p>
+                            <p><strong>Controls:</strong> Inspect notices, events, charter, and citations; verify Member IDs and download eligible Gala passes or invitation letters.</p>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x: auto; margin-top: 16px; border: 1px solid #e2e8f0; border-radius: 10px;">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; background: #ffffff; color: #0f172a;">
+                            <thead>
+                                <tr style="background: #f8fafc; border-bottom: 1.5px solid #cbd5e1; color: #92400e; text-transform: uppercase; letter-spacing: 0.6px; font-size: 0.68rem;">
+                                    <th style="padding: 10px 12px;">Authority Tier</th>
+                                    <th style="padding: 10px 12px;">Certificates</th>
+                                    <th style="padding: 10px 12px;">Notices &amp; Scheduling</th>
+                                    <th style="padding: 10px 12px;">Events</th>
+                                    <th style="padding: 10px 12px;">ID Generator</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 800;">1. Executive Council (BOD)</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All (Council + Core + Wings)</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Wings + Top Pin</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Events</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">Authorized</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 800;">2. Core Committee (CC)</td>
+                                    <td style="padding: 10px 12px; color: #0369a1; font-weight: 700;">Core + Wings (Excl. Council)</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Wings + Bulk Shift</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">All Events</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">Authorized</td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid #e2e8f0;">
+                                    <td style="padding: 10px 12px; font-weight: 800;">3. Directorate Admins</td>
+                                    <td style="padding: 10px 12px; color: #92400e; font-weight: 700;">Own Wing Only</td>
+                                    <td style="padding: 10px 12px; color: #92400e; font-weight: 700;">Own Wing Only</td>
+                                    <td style="padding: 10px 12px; color: #92400e; font-weight: 700;">Own Wing Only</td>
+                                    <td style="padding: 10px 12px; color: #15803d; font-weight: 700;">Authorized</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px 12px; font-weight: 800;">4. Members &amp; Public</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">View Citations</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">Read Circulars</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">View Schedule</td>
+                                    <td style="padding: 10px 12px; color: #64748b;">Verify Only</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. NOTICE ACTIVITY & AUDIT LOG -->
+                <div class="notice-card" id="admin-audit-log-card">
+                    <div class="notice-meta">
+                        <span class="notice-badge live">Audit Log</span>
+                        <span class="notice-date">ACTIVITY TRAIL</span>
+                    </div>
+                    <h3>Notice Publish, Edit &amp; Schedule Log</h3>
+                    <p>Track recent notice updates, date schedules/shifts, and wing actions across FEA Uttarakhand.</p>
+                    <div id="admin-activity-log-list" class="admin-log-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- About Us Modal -->
+<div id="about-modal" class="modal-overlay">
+    <div class="modal-content" style="text-align: center;">
+        <span class="close-btn" id="close-about-modal">×</span>
+        <div class="modal-header">
+            <h2 id="about-modal-title">Title</h2>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+        </div>
+        <div class="modal-body">
+            <p id="about-modal-desc" class="main-desc">Details will appear here...</p>
+        </div>
+    </div>
+</div>
+
+<!-- Join FEA Modal -->
+<div id="join-modal" class="modal-overlay">
+    <div class="modal-content glass-panel" style="text-align: center;">
+        <span class="close-btn" id="close-join-modal">×</span>
+        <div class="modal-header">
+            <h2>Join FEA Uttarakhand</h2>
+            <p style="color: var(--accent-gold); font-size: 0.9rem; margin-top: 5px;">Become a part of the state's largest post-production community.</p>
+            <div class="divider" style="margin-bottom: 20px;"></div>
+        </div>
+        <div class="modal-body">
+            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
+                <div class="join-form-row">
+                    <input type="text" name="name" placeholder="Full Name *" required class="glass-input">
+                    <input type="email" name="email" placeholder="Email Address *" required class="glass-input">
+                </div>
+
+                <div class="join-form-row">
+                    <select name="district" required class="glass-input">
+                        <option value="" disabled selected>Select District *</option>
+                        <option value="Almora">Almora</option>
+                        <option value="Bageshwar">Bageshwar</option>
+                        <option value="Chamoli">Chamoli</option>
+                        <option value="Champawat">Champawat</option>
+                        <option value="Dehradun">Dehradun</option>
+                        <option value="Haridwar">Haridwar</option>
+                        <option value="Nainital">Nainital</option>
+                        <option value="Pauri Garhwal">Pauri Garhwal</option>
+                        <option value="Pithoragarh">Pithoragarh</option>
+                        <option value="Rudraprayag">Rudraprayag</option>
+                        <option value="Tehri Garhwal">Tehri Garhwal</option>
+                        <option value="Udham Singh Nagar">Udham Singh Nagar</option>
+                        <option value="Uttarkashi">Uttarkashi</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <select name="experience" required class="glass-input">
+                        <option value="" disabled selected>Years of Experience *</option>
+                        <option value="Student / Fresher">Student / Fresher</option>
+                        <option value="1-2 Years">1–2 Years</option>
+                        <option value="3-5 Years">3–5 Years</option>
+                        <option value="5+ Years">5+ Years</option>
+                    </select>
+                </div>
+
+                <div>
+                    <select name="role" required class="glass-input">
+                        <option value="General Member" selected>General Member</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="join-field-label">Primary Software / Tools</label>
+                    <div class="join-tools-grid">
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Premiere Pro"><span>Premiere Pro</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="DaVinci Resolve"><span>DaVinci Resolve</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="After Effects"><span>After Effects</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Nuke"><span>Nuke</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Photoshop"><span>Photoshop</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Illustrator"><span>Illustrator</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Blender"><span>Blender</span></label>
+                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Other"><span>Other</span></label>
+                    </div>
+                </div>
+
+                <input type="url" name="portfolio" placeholder="Portfolio / Reel Link (Optional)" class="glass-input">
+
+                <textarea name="bio" rows="2" required class="glass-input" placeholder="Short Bio / Reason for Joining — What do you specialize in or how would you like to contribute? *" style="resize: vertical;"></textarea>
+
+                <label class="join-declaration">
+                    <input type="checkbox" name="declaration" value="Agreed" required>
+                    <span>I confirm my details are accurate and agree to abide by the FEA Uttarakhand Code of Conduct.</span>
+                </label>
+
+                <button type="submit" class="glass-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="vote-toast" class="vote-toast"></div>
+
+<footer>
+    <div class="fea-pinned-footer-inner">
+        <div class="fea-footer-brand">
+            <span class="fea-footer-badge">ESTD. 2021</span>
+            <div class="footer-logo"><span class="highlight">FEA</span> UTTARAKHAND</div>
+            <span class="fea-footer-sep">•</span>
+            <span class="fea-footer-addr">📍 Sahastradhara Road, Dehradun, UK 248013</span>
+        </div>
+        <div class="fea-footer-copy">© 2021–2027 Film Editor's Association, Uttarakhand</div>
+    </div>
+</footer>
+<script src="components.js?v=91"></script>
+<script src="script.js?v=113"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const ADMIN_SESSION_KEY = "fea_2026_admin_session";
+    const AUDIT_LOG_KEY = "fea_2026_admin_audit_log_v1";
+    const JOIN_APPS_KEY = "fea_2026_join_applications_v1";
+
+    const WING_EMAILS = {
+        "Board of Directors": "bod@fea.in",
+        "Core Committee": "cc@fea.in",
+        "Editorial Directorate": "ed@fea.in",
+        "Graphic Designer": "gd@fea.in",
+        "Audio & Sound Directorate": "sd@fea.in",
+        "VFX, CGI & Motion Directorate": "vx@fea.in",
+        "Editing Craft & Finishing Directorate": "ec@fea.in",
+        "Graphic Craft & Visual Identity Directorate": "gc@fea.in",
+    };
+    const EMAIL_TO_WING = {
+        "bod@fea.in": "Board of Directors",
+        "cc@fea.in": "Core Committee",
+        "ed@fea.in": "Editorial Directorate",
+        "gd@fea.in": "Graphic Designer",
+        "sd@fea.in": "Audio & Sound Directorate",
+        "vx@fea.in": "VFX, CGI & Motion Directorate",
+        "ec@fea.in": "Editing Craft & Finishing Directorate",
+        "gc@fea.in": "Graphic Craft & Visual Identity Directorate",
+    };
+
+    const loginSection = document.getElementById("admin-login-section");
+    const dashSection = document.getElementById("admin-dashboard-section");
+    const topSessionBar = document.getElementById("admin-top-session-bar");
+    const ribbonSubtitle = document.getElementById("admin-ribbon-subtitle");
+    const loginForm = document.getElementById("admin-login-form");
+    const loginError = document.getElementById("admin-login-error");
+    const passInput = document.getElementById("admin-pass-input");
+    const togglePassBtn = document.getElementById("toggle-admin-pass");
+    const dashLabel = document.getElementById("admin-dash-label");
+    const permTag = document.getElementById("admin-perm-tag");
+    const permDesc = document.getElementById("admin-perm-desc");
+    const logoutBtn = document.getElementById("admin-dash-logout");
+    const toastEl = document.getElementById("vote-toast");
+
+    const schedSelect = document.getElementById("sched-notice-select");
+    const schedDateInput = document.getElementById("sched-notice-date-input");
+    const schedShiftDaysInput = document.getElementById("sched-shift-days-input");
+    const schedStatusEl = document.getElementById("sched-notice-status");
+    const auditLogListEl = document.getElementById("admin-activity-log-list");
+
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    let syncedNoticesCache = [];
+    let fbAppInstance = null, fbDbInstance = null, fbAuthInstance = null;
+    let fbMods = {};
+    let noticesSubscribed = false;
+
+    function getWingDisplayName(wing) {
+        return wing === "Board of Directors" ? "Executive Council" : wing;
+    }
+
+    function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.innerText = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 3200);
+    }
+
+    async function initFirebaseSDK() {
+        if (fbAuthInstance && fbDbInstance) return true;
+        const appMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+        const dbMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+        const authMod = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js");
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+            authDomain: "fea-voting2026.firebaseapp.com",
+            databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "fea-voting2026",
+            storageBucket: "fea-voting2026.firebasestorage.app",
+            messagingSenderId: "509840519426",
+            appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+        };
+
+        fbAppInstance = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(firebaseConfig);
+        fbDbInstance = dbMod.getDatabase(fbAppInstance);
+        fbAuthInstance = authMod.getAuth(fbAppInstance);
+        fbMods = { ...appMod, ...dbMod, ...authMod };
+        return true;
+    }
+
+    function formatDisplayDate(ts) {
+        const dt = new Date(Number(ts || Date.now()));
+        return `${String(dt.getDate()).padStart(2, "0")} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
+    }
+
+    function toISOInputDate(ts) {
+        const dt = new Date(Number(ts || Date.now()));
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
+    function appendAuditLog(actionText, wingName) {
+        try {
+            const logs = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || "[]");
+            logs.unshift({
+                action: actionText,
+                wing: wingName || "Admin",
+                at: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+            });
+            localStorage.setItem(AUDIT_LOG_KEY, JSON.stringify(logs.slice(0, 40)));
+        } catch (e) {}
+        renderAuditLog();
+    }
+
+    function renderAuditLog() {
+        if (!auditLogListEl) return;
+        let logs = [];
+        try {
+            logs = JSON.parse(localStorage.getItem(AUDIT_LOG_KEY) || "[]");
+        } catch (e) {}
+        if (!logs.length) {
+            auditLogListEl.innerHTML = `<div class="admin-log-item"><span>No recent notice schedule/audit actions recorded yet.</span><span class="admin-log-meta">Ready</span></div>`;
+            return;
+        }
+        auditLogListEl.innerHTML = logs.map(item => `
+            <div class="admin-log-item">
+                <div><strong>${item.wing}:</strong> ${item.action}</div>
+                <div class="admin-log-meta">${item.at}</div>
+            </div>
+        `).join("");
+    }
+
+    function canManageNoticeItem(notice, session) {
+        if (!session || !session.wing) return false;
+        if (session.wing === "Core Committee" || session.wing === "Board of Directors") return true;
+        return notice.adminType === session.wing;
+    }
+
+    function populateScheduleSelect() {
+        if (!schedSelect) return;
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        const manageable = syncedNoticesCache.filter(n => canManageNoticeItem(n, session));
+        const prevVal = schedSelect.value;
+
+        if (!manageable.length) {
+            schedSelect.innerHTML = `<option value="">No manageable notices found</option>`;
+            return;
+        }
+
+        schedSelect.innerHTML = manageable.map(n => {
+            const pinMark = n.pinned ? "📌 " : "";
+            return `<option value="${n.key}">${pinMark}${n.title} (${n.date})</option>`;
+        }).join("");
+
+        if (prevVal && manageable.some(n => n.key === prevVal)) {
+            schedSelect.value = prevVal;
+        }
+
+        const selected = manageable.find(n => n.key === schedSelect.value) || manageable[0];
+        if (selected && schedDateInput) {
+            schedDateInput.value = toISOInputDate(selected.timestamp || Date.now());
+        }
+    }
+
+    async function subscribeNoticesFeed() {
+        await initFirebaseSDK();
+        if (noticesSubscribed) {
+            populateScheduleSelect();
+            return;
+        }
+        noticesSubscribed = true;
+        const noticesRef = fbMods.ref(fbDbInstance, "fea_2026_notices");
+        fbMods.onValue(noticesRef, (snap) => {
+            const raw = snap.val() || {};
+            syncedNoticesCache = Object.entries(raw)
+                .filter(([, v]) => v && !v.deleted && v.title)
+                .map(([key, v]) => ({ ...v, key }))
+                .sort((a, b) => (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) || ((b.timestamp || 0) - (a.timestamp || 0)));
+            populateScheduleSelect();
+        });
+    }
+
+    async function commitNoticeSchedule(targetTs, pinToggle = false) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const key = schedSelect?.value;
+        const notice = syncedNoticesCache.find(n => n.key === key);
+        if (!notice || !canManageNoticeItem(notice, session)) {
+            if (schedStatusEl) schedStatusEl.innerText = "Permission denied or notice not selected.";
+            return;
+        }
+
+        const nextTs = Number(targetTs || notice.timestamp || Date.now());
+        const nextDateStr = formatDisplayDate(nextTs);
+        const nextPinned = pinToggle ? !Boolean(notice.pinned) : Boolean(notice.pinned);
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.update(fbMods.ref(fbDbInstance, `fea_2026_notices/${notice.key}`), {
+                timestamp: nextTs,
+                date: nextDateStr,
+                pinned: nextPinned
+            });
+            const msg = pinToggle
+                ? `Notice "${notice.title}" ${nextPinned ? "pinned to top" : "unpinned"}.`
+                : `Notice "${notice.title}" scheduled for ${nextDateStr}.`;
+            if (schedStatusEl) schedStatusEl.innerText = "✓ " + msg;
+            appendAuditLog(msg, getWingDisplayName(session.wing));
+            showToast(msg);
+        } catch (err) {
+            if (schedStatusEl) schedStatusEl.innerText = "Error: " + err.message;
+        }
+    }
+
+    schedSelect?.addEventListener("change", () => {
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect.value);
+        if (notice && schedDateInput) {
+            schedDateInput.value = toISOInputDate(notice.timestamp || Date.now());
+        }
+    });
+
+    document.getElementById("btn-apply-exact-date")?.addEventListener("click", () => {
+        const iso = (schedDateInput?.value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            if (schedStatusEl) schedStatusEl.innerText = "Please pick a valid date first.";
+            return;
+        }
+        const [y, m, d] = iso.split("-").map(Number);
+        const pickedTs = new Date(y, m - 1, d, 12, 0, 0).getTime();
+        commitNoticeSchedule(pickedTs, false);
+    });
+
+    document.getElementById("btn-shift-backward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        const baseTs = Number(notice?.timestamp || Date.now());
+        commitNoticeSchedule(baseTs - days * 86400000, false);
+    });
+
+    document.getElementById("btn-shift-forward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        const baseTs = Number(notice?.timestamp || Date.now());
+        commitNoticeSchedule(baseTs + days * 86400000, false);
+    });
+
+    async function commitBulkNoticeShift(deltaDays) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const scopeWing = document.getElementById("bulk-shift-wing-select")?.value || "all";
+        const targets = syncedNoticesCache.filter(n =>
+            canManageNoticeItem(n, session) &&
+            (scopeWing === "all" || n.adminType === scopeWing)
+        );
+        if (!targets.length) {
+            if (schedStatusEl) schedStatusEl.innerText = "No matching notices found for bulk shift.";
+            return;
+        }
+        try {
+            await initFirebaseSDK();
+            const updatesObj = {};
+            targets.forEach(n => {
+                const nextTs = Number(n.timestamp || Date.now()) + deltaDays * 86400000;
+                updatesObj[`fea_2026_notices/${n.key}/timestamp`] = nextTs;
+                updatesObj[`fea_2026_notices/${n.key}/date`] = formatDisplayDate(nextTs);
+            });
+            await fbMods.update(fbMods.ref(fbDbInstance), updatesObj);
+            const dirLabel = deltaDays > 0 ? `+${deltaDays}` : `${deltaDays}`;
+            const scopeLabel = scopeWing === "all" ? "All Manageable Wings" : getWingDisplayName(scopeWing);
+            const msg = `Bulk shifted ${targets.length} notice(s) (${scopeLabel}) by ${dirLabel} day(s).`;
+            if (schedStatusEl) schedStatusEl.innerText = "✓ " + msg;
+            appendAuditLog(msg, getWingDisplayName(session.wing));
+            showToast(msg);
+        } catch (err) {
+            if (schedStatusEl) schedStatusEl.innerText = "Bulk shift error: " + err.message;
+        }
+    }
+
+    document.getElementById("btn-bulk-shift-backward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        commitBulkNoticeShift(-days);
+    });
+
+    document.getElementById("btn-bulk-shift-forward")?.addEventListener("click", () => {
+        const days = Math.max(1, parseInt(schedShiftDaysInput?.value, 10) || 1);
+        commitBulkNoticeShift(days);
+    });
+
+    const TOP_RIBBON_PIN_KEY = "fea_2026_top_ribbon_pinned_notice_v1";
+    const topRibbonIndicatorEl = document.getElementById("top-ribbon-pin-indicator");
+
+    function refreshTopRibbonPinIndicator(pinnedId) {
+        const activeId = pinnedId !== undefined ? pinnedId : (localStorage.getItem(TOP_RIBBON_PIN_KEY) || "");
+        if (!topRibbonIndicatorEl) return;
+        if (!activeId) {
+            topRibbonIndicatorEl.innerText = "Top Card Mode: Auto Latest Notice";
+            return;
+        }
+        const found = syncedNoticesCache.find(n => n.key === activeId || n.id === activeId);
+        topRibbonIndicatorEl.innerText = found
+            ? `Top Card Pinned: "${found.title}"`
+            : `Top Card Pinned ID: ${activeId}`;
+    }
+
+    async function setTopRibbonPinnedNotice(noticeObjOrNull) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const pinnedId = noticeObjOrNull ? String(noticeObjOrNull.key || noticeObjOrNull.id || "") : "";
+        localStorage.setItem(TOP_RIBBON_PIN_KEY, pinnedId);
+        refreshTopRibbonPinIndicator(pinnedId);
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.set(fbMods.ref(fbDbInstance, "fea_2026_top_ribbon_pin"), {
+                noticeId: pinnedId,
+                title: noticeObjOrNull ? (noticeObjOrNull.title || "") : "",
+                updatedBy: getWingDisplayName(session.wing),
+                updatedAt: Date.now()
+            });
+        } catch (err) {
+            console.warn("Top ribbon pin Firebase sync fallback:", err);
+        }
+
+        const msg = pinnedId
+            ? `Pinned "${noticeObjOrNull?.title || pinnedId}" to the Top Notice Card.`
+            : "Top Notice Card reset to Auto Latest Notice.";
+        if (schedStatusEl) schedStatusEl.innerText = "✓ " + msg;
+        appendAuditLog(msg, getWingDisplayName(session.wing));
+        showToast(msg);
+    }
+
+    document.getElementById("btn-pin-top-ribbon-card")?.addEventListener("click", () => {
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        if (!notice) {
+            if (schedStatusEl) schedStatusEl.innerText = "Please select a notice first.";
+            return;
+        }
+        setTopRibbonPinnedNotice(notice);
+    });
+
+    document.getElementById("btn-unpin-top-ribbon-card")?.addEventListener("click", () => {
+        setTopRibbonPinnedNotice(null);
+    });
+
+    refreshTopRibbonPinIndicator();
+
+    document.getElementById("btn-pin-toggle")?.addEventListener("click", () => {
+        const notice = syncedNoticesCache.find(n => n.key === schedSelect?.value);
+        commitNoticeSchedule(notice?.timestamp || Date.now(), true);
+    });
+
+    document.getElementById("join-form")?.addEventListener("submit", (e) => {
+        const fd = new FormData(e.target);
+        try {
+            const apps = JSON.parse(localStorage.getItem(JOIN_APPS_KEY) || "[]");
+            apps.unshift({
+                name: fd.get("name") || "",
+                district: fd.get("district") || "",
+                experience: fd.get("experience") || "",
+                submittedAt: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+            });
+            localStorage.setItem(JOIN_APPS_KEY, JSON.stringify(apps.slice(0, 30)));
+        } catch (err) {}
+    });
+
+    function renderAdminState() {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (typeof window.feaSyncIdGenTab === "function") {
+            window.feaSyncIdGenTab();
+        }
+        if (session && session.wing) {
+            const wingLabel = getWingDisplayName(session.wing);
+            loginSection.style.display = "none";
+            dashSection.style.display = "block";
+            if (topSessionBar) topSessionBar.style.display = "flex";
+            dashLabel.innerText = `Logged in: ${wingLabel}`;
+            subscribeNoticesFeed();
+            subscribeCustomCertsFeed();
+            renderAuditLog();
+            
+            const isMemberOnly = session.wing === "Member ID Pass";
+            const hubCards = document.querySelectorAll("#admin-hub-cards-grid .admin-hub-card");
+            hubCards.forEach(hc => {
+                const target = hc.getAttribute("data-open-panel");
+                if (isMemberOnly) {
+                    const allowed = target === "admin-idgen-tab-card" || target === "admin-authority-matrix-card";
+                    hc.style.display = allowed ? "" : "none";
+                } else {
+                    hc.style.display = "";
+                }
+            });
+            const quickBar = document.querySelector("#admin-hub-selector-card > div[style*='border-bottom']");
+            if (quickBar) quickBar.style.display = isMemberOnly ? "none" : "flex";
+            if (ribbonSubtitle && isMemberOnly) {
+                ribbonSubtitle.innerText = "Member ID Pass Access — Only 05 Authority Tiers & Permissions and 07 2027 Member ID Pass Generator are accessible.";
+            }
+            if (isMemberOnly) {
+                document.getElementById("admin-notice-sched-editor")?.classList.add("admin-panel-hidden");
+                document.getElementById()?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-ind-cert-editor")?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-issue-mcert-card")?.classList.add("admin-panel-hidden");
+                document.getElementById("admin-audit-log-card")?.classList.add("admin-panel-hidden");
+            }
+
+            if (session.wing === "Member ID Pass") {
+                permTag.innerText = "ID PASS ONLY";
+                permDesc.innerText = "Member ID Pass access: Generate 2027 Member ID Cards and view Authority Tiers & Permissions.";
+                if (ribbonSubtitle) ribbonSubtitle.innerText = "Member ID Pass Access — Only 05 Authority Tiers & Permissions and 07 2027 Member ID Pass Generator are accessible.";
+            } else if (session.wing === "Core Committee" || session.wing === "Board of Directors") {
+                permTag.innerText = "FULL ACCESS";
+                permDesc.innerText = `${wingLabel} access: Publish new notices, schedule/shift dates, and edit or delete notices from ANY wing.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Full Access Active — Notice Board, Date Scheduling/Shifting, Member Lookup & Audit Trail.`;
+            } else {
+                permTag.innerText = `${wingLabel.toUpperCase()} ONLY`;
+                permDesc.innerText = `${wingLabel} access: Publish new notices, schedule/shift dates, and edit or delete notices posted under ${wingLabel}.`;
+                if (ribbonSubtitle) ribbonSubtitle.innerText = `${wingLabel} Directorate Access Active — Manage wing notices, schedule dates, and inspect records.`;
+            }
+        } else {
+            loginSection.style.display = "block";
+            dashSection.style.display = "none";
+            if (topSessionBar) topSessionBar.style.display = "none";
+            if (ribbonSubtitle) ribbonSubtitle.innerText = "Sign in using your authorized wing credentials (bod, cc, ed, gd, sd, vx, ec, or gc) to unlock controls.";
+        }
+    }
+
+    
+    // =========================================================
+    // CERTIFICATES MANAGER IN ADMIN PORTAL (ADD + EDIT + WING ACL)
+    // =========================================================
+    const LOCAL_CUSTOM_CERTS_KEY = "fea_2026_custom_certs_v1";
+    const certForm = document.getElementById("admin-add-cert-form");
+    const certFormHeading = document.getElementById("cert-form-heading");
+    const certFormSubmitBtn = document.getElementById("cert-form-submit-btn");
+    const certCancelEditBtn = document.getElementById("cert-cancel-edit-btn");
+    const certDateInput = document.getElementById("cert-admin-date");
+    const certWingSelect = document.getElementById("cert-admin-wing");
+    const certRefInput = document.getElementById("cert-admin-ref");
+    const certSearchInput = document.getElementById("cert-admin-search");
+    const certScopeSummaryEl = document.getElementById("cert-scope-summary");
+    const certStatusEl = document.getElementById("cert-admin-status");
+    const customCertsListEl = document.getElementById("admin-custom-certs-list");
+
+    const WING_TO_CERT_KEY = {
+        "Editorial Directorate": "editorial",
+        "Graphic Designer": "creative",
+        "Audio & Sound Directorate": "audio",
+        "VFX, CGI & Motion Directorate": "vfx",
+        "Editing Craft & Finishing Directorate": "editing-craft",
+        "Graphic Craft & Visual Identity Directorate": "graphic-craft"
+    };
+
+    const nowInit = new Date();
+    const todayIso = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, "0")}-${String(nowInit.getDate()).padStart(2, "0")}`;
+    if (certDateInput) {
+        certDateInput.max = todayIso;
+        certDateInput.value = todayIso;
+    }
+
+    let editingCertRecord = null;
+    let syncedCustomCerts = [];
+    let certsSubscribed = false;
+
+    function autoSuggestCertRef() {
+        if (!certWingSelect || !certRefInput || editingCertRecord) return;
+        const opt = certWingSelect.options[certWingSelect.selectedIndex];
+        const code = opt?.getAttribute("data-code") || "CC";
+        const rand = Math.floor(2000 + Math.random() * 7999);
+        const yr = String(new Date().getFullYear()).slice(-2);
+        certRefInput.placeholder = `e.g. UK-${code}-${rand}-${yr}`;
+    }
+    autoSuggestCertRef();
+    certWingSelect?.addEventListener("change", autoSuggestCertRef);
+
+    // Exact rule:
+    // - Executive Council ("Board of Directors"): all certificates
+    // - Core Committee ("Core Committee"): all EXCEPT Executive Council ("Board of Directors")
+    // - Wing IDs: ONLY their own wing
+    function canEditOrManageCertificate(cert, session) {
+        if (!session || !session.wing || !cert) return false;
+        const adminWing = session.wing;
+        const certOwnerWing = String(cert.createdByWing || "").trim();
+        const isCouncilCert = certOwnerWing === "Board of Directors" || cert.isExecutiveCouncil === true;
+
+        if (adminWing === "Board of Directors") {
+            return true;
+        }
+        if (adminWing === "Core Committee") {
+            return !isCouncilCert;
+        }
+        const allowedCertKey = WING_TO_CERT_KEY[adminWing];
+        const matchesOwnWing = (allowedCertKey && cert.wing === allowedCertKey) || (certOwnerWing === adminWing);
+        return Boolean(matchesOwnWing) && !isCouncilCert;
+    }
+
+    function resetCertFormToCreate() {
+        editingCertRecord = null;
+        certForm?.reset();
+        if (certFormHeading) certFormHeading.innerText = "+ Add New Certificate / Accreditation";
+        if (certFormSubmitBtn) certFormSubmitBtn.innerText = "✦ Publish Certificate Live";
+        if (certCancelEditBtn) certCancelEditBtn.style.display = "none";
+        if (certDateInput) {
+            certDateInput.max = todayIso;
+            certDateInput.value = todayIso;
+        }
+        const recInput = document.getElementById("cert-admin-recipient");
+        if (recInput) recInput.value = "Film Editor's Association (FEA), Uttarakhand";
+        const priInput = document.getElementById("cert-admin-priority");
+        if (priInput) priInput.value = "2";
+        autoSuggestCertRef();
+    }
+
+    certCancelEditBtn?.addEventListener("click", () => {
+        resetCertFormToCreate();
+        if (certStatusEl) certStatusEl.innerText = "Edit cancelled.";
+    });
+
+    function startEditingCertificate(cert) {
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!canEditOrManageCertificate(cert, session)) {
+            showToast("You are not authorized to edit this certificate");
+            return;
+        }
+        editingCertRecord = cert;
+        if (certFormHeading) certFormHeading.innerText = `✎ Edit Certificate (${cert.refNo})`;
+        if (certFormSubmitBtn) certFormSubmitBtn.innerText = "Save Certificate Changes";
+        if (certCancelEditBtn) certCancelEditBtn.style.display = "inline-block";
+
+        if (certWingSelect && cert.wing) {
+            certWingSelect.value = cert.wing;
+        }
+        const divInp = document.getElementById("cert-admin-division");
+        if (divInp) divInp.value = cert.division || "";
+        const priInp = document.getElementById("cert-admin-priority");
+        if (priInp) priInp.value = String(cert.priority || 2);
+        const titleInp = document.getElementById("cert-admin-title");
+        if (titleInp) titleInp.value = cert.title || "";
+        if (certDateInput) {
+            certDateInput.max = todayIso;
+            certDateInput.value = cert.ts ? toISOInputDate(cert.ts) : todayIso;
+        }
+        if (certRefInput) certRefInput.value = cert.refNo || "";
+        const leadInp = document.getElementById("cert-admin-lead");
+        if (leadInp) leadInp.value = cert.lead || "";
+        const recInp = document.getElementById("cert-admin-recipient");
+        if (recInp) recInp.value = cert.conferredTo || "Film Editor's Association (FEA), Uttarakhand";
+        const whyInp = document.getElementById("cert-admin-why");
+        if (whyInp) whyInp.value = cert.why || "";
+        const purpInp = document.getElementById("cert-admin-purpose");
+        if (purpInp) purpInp.value = cert.purpose || "";
+
+        if (certStatusEl) certStatusEl.innerText = `Editing ${cert.refNo} — update fields and click Save Certificate Changes.`;
+        certForm?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderCustomCertsAdminList() {
+        if (!customCertsListEl) return;
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        const q = (certSearchInput?.value || "").trim().toLowerCase();
+
+        const editableList = syncedCustomCerts.filter(c => {
+            if (!canEditOrManageCertificate(c, session)) return false;
+            if (!q) return true;
+            return `${c.refNo || ""} ${c.title || ""} ${c.wingName || ""} ${c.division || ""} ${c.lead || ""}`.toLowerCase().includes(q);
+        });
+
+        if (certScopeSummaryEl) {
+            if (session?.wing === "Board of Directors") {
+                certScopeSummaryEl.innerText = `Executive Council Access • All Certificates (${editableList.length} shown)`;
+            } else if (session?.wing === "Core Committee") {
+                certScopeSummaryEl.innerText = `Core Committee Access • All Except Executive Council (${editableList.length} shown)`;
+            } else {
+                certScopeSummaryEl.innerText = `${getWingDisplayName(session?.wing || "Wing")} Only • Own Wing Certificates (${editableList.length} shown)`;
+            }
+        }
+
+        if (!editableList.length) {
+            customCertsListEl.innerHTML = `<div class="admin-log-item"><span>No editable certificates in your wing scope yet. Create a certificate above to edit or manage it here.</span><span class="admin-log-meta">Wing Scoped</span></div>`;
+            return;
+        }
+
+        customCertsListEl.innerHTML = editableList.map(c => {
+            const itemKey = c.key || c.refNo;
+            return `
+            <div class="admin-log-item">
+                <div>
+                    <strong>${c.refNo}</strong> — ${c.title}<br>
+                    <span class="admin-log-meta">${c.wingName} • ${c.division} • ${c.dateStr} • Lead: ${c.lead}</span>
+                </div>
+                <div class="notice-admin-btns">
+                    <button type="button" class="notice-edit-btn admin-edit-cert-btn" data-key="${itemKey}">Edit</button>
+                    <button type="button" class="notice-delete-btn admin-del-cert-btn" data-key="${itemKey}">Delete</button>
+                </div>
+            </div>
+        `;
+        }).join("");
+    }
+
+    certSearchInput?.addEventListener("input", renderCustomCertsAdminList);
+
+    async function subscribeCustomCertsFeed() {
+        try {
+            const cached = JSON.parse(localStorage.getItem(LOCAL_CUSTOM_CERTS_KEY) || "[]");
+            if (Array.isArray(cached)) syncedCustomCerts = cached;
+        } catch (e) {}
+        renderCustomCertsAdminList();
+
+        await initFirebaseSDK();
+        if (certsSubscribed) return;
+        certsSubscribed = true;
+        fbMods.onValue(fbMods.ref(fbDbInstance, "fea_2026_certifications"), (snap) => {
+            const raw = snap.val() || {};
+            syncedCustomCerts = Object.entries(raw)
+                .filter(([, v]) => v && !v.deleted && v.title)
+                .map(([key, v]) => ({ ...v, key }))
+                .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
+            localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+            renderCustomCertsAdminList();
+        });
+    }
+
+    customCertsListEl?.addEventListener("click", async (e) => {
+        const editBtn = e.target.closest(".admin-edit-cert-btn");
+        if (editBtn) {
+            const key = editBtn.getAttribute("data-key");
+            const target = syncedCustomCerts.find(c => (c.key || c.refNo) === key);
+            if (target) startEditingCertificate(target);
+            return;
+        }
+
+        const delBtn = e.target.closest(".admin-del-cert-btn");
+        if (!delBtn) return;
+        const key = delBtn.getAttribute("data-key");
+        const target = syncedCustomCerts.find(c => (c.key || c.refNo) === key);
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!target || !canEditOrManageCertificate(target, session)) {
+            showToast("Permission denied for this certificate");
+            return;
+        }
+        if (!confirm(`Delete certificate "${target.title}"?`)) return;
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.remove(fbMods.ref(fbDbInstance, `fea_2026_certifications/${target.key || key}`));
+            if (editingCertRecord && (editingCertRecord.key || editingCertRecord.refNo) === key) {
+                resetCertFormToCreate();
+            }
+            appendAuditLog(`Deleted certificate (${target.refNo})`, getWingDisplayName(session?.wing || "Admin"));
+            showToast("Certificate deleted");
+        } catch (err) {
+            syncedCustomCerts = syncedCustomCerts.filter(c => (c.key || c.refNo) !== key);
+            localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+            renderCustomCertsAdminList();
+        }
+    });
+
+    certForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+
+        if (editingCertRecord && !canEditOrManageCertificate(editingCertRecord, session)) {
+            showToast("Permission denied: You cannot edit this certificate");
+            return;
+        }
+
+        const iso = (certDateInput?.value || "").trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+            if (certStatusEl) certStatusEl.innerText = "Please select a valid date.";
+            return;
+        }
+        const [yy, mm, dd] = iso.split("-").map(Number);
+        const pickedTs = new Date(yy, mm - 1, dd, 12, 0, 0).getTime();
+        const nowCheck = new Date();
+        const todayMaxTs = new Date(nowCheck.getFullYear(), nowCheck.getMonth(), nowCheck.getDate(), 23, 59, 59, 999).getTime();
+        if (pickedTs > todayMaxTs) {
+            if (certStatusEl) certStatusEl.innerText = "Future dates are not allowed. Choose today's date or earlier.";
+            return;
+        }
+
+        const opt = certWingSelect.options[certWingSelect.selectedIndex];
+        const wingKey = certWingSelect.value;
+        const wingCode = opt?.getAttribute("data-code") || "CC";
+        const wingName = opt?.getAttribute("data-name") || "Governance & Guild (Core Committee)";
+        const division = document.getElementById("cert-admin-division").value.trim();
+        const priority = parseInt(document.getElementById("cert-admin-priority").value, 10) || 2;
+        const title = document.getElementById("cert-admin-title").value.trim();
+        const lead = document.getElementById("cert-admin-lead").value.trim();
+        const conferredTo = document.getElementById("cert-admin-recipient").value.trim() || "Film Editor's Association (FEA), Uttarakhand";
+        const why = document.getElementById("cert-admin-why").value.trim();
+        const purpose = document.getElementById("cert-admin-purpose").value.trim();
+        const rawRef = (certRefInput?.value || "").trim().toUpperCase();
+        const refNo = rawRef || (editingCertRecord?.refNo) || `UK-${wingCode}-${Math.floor(2000 + Math.random() * 7999)}-${String(yy).slice(-2)}`;
+        const dateStr = `${String(dd).padStart(2, "0")} ${MONTHS_SHORT[mm - 1]} ${yy}`;
+
+        const certObj = {
+            refNo,
+            wing: wingKey,
+            wingName,
+            division,
+            title,
+            lead,
+            conferredTo,
+            year: yy,
+            dateStr,
+            ts: pickedTs,
+            priority,
+            why,
+            purpose,
+            createdByWing: editingCertRecord ? editingCertRecord.createdByWing : session.wing,
+            isExecutiveCouncil: editingCertRecord ? Boolean(editingCertRecord.isExecutiveCouncil) : (session.wing === "Board of Directors"),
+            updatedByWing: session.wing,
+            updatedAt: Date.now()
+        };
+
+        if (editingCertRecord) {
+            const targetKey = editingCertRecord.key || editingCertRecord.refNo;
+            try {
+                await initFirebaseSDK();
+                await fbMods.update(fbMods.ref(fbDbInstance, `fea_2026_certifications/${targetKey}`), certObj);
+                const msg = `Updated certificate "${title}" (${refNo}).`;
+                resetCertFormToCreate();
+                if (certStatusEl) certStatusEl.innerText = "✓ " + msg;
+                appendAuditLog(msg, getWingDisplayName(session.wing));
+                showToast(msg);
+            } catch (err) {
+                syncedCustomCerts = syncedCustomCerts.map(c => (c.key || c.refNo) === targetKey ? { ...certObj, key: targetKey } : c);
+                localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+                renderCustomCertsAdminList();
+                resetCertFormToCreate();
+                if (certStatusEl) certStatusEl.innerText = "Updated locally: " + refNo;
+            }
+            return;
+        }
+
+        certObj.createdAt = Date.now();
+        try {
+            await initFirebaseSDK();
+            await fbMods.push(fbMods.ref(fbDbInstance, "fea_2026_certifications"), certObj);
+            const msg = `Published certificate "${title}" (${refNo}) dated ${dateStr}.`;
+            resetCertFormToCreate();
+            if (certStatusEl) certStatusEl.innerText = "✓ " + msg;
+            appendAuditLog(msg, getWingDisplayName(session.wing));
+            showToast(msg);
+        } catch (err) {
+            syncedCustomCerts.unshift(certObj);
+            localStorage.setItem(LOCAL_CUSTOM_CERTS_KEY, JSON.stringify(syncedCustomCerts));
+            renderCustomCertsAdminList();
+            resetCertFormToCreate();
+            if (certStatusEl) certStatusEl.innerText = "Saved locally: " + refNo;
+        }
+    });
+
+
+    document.getElementById("admin-issue-member-cert-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const session = JSON.parse(localStorage.getItem(ADMIN_SESSION_KEY) || "null");
+        if (!session || !session.wing) {
+            showToast("Please login first");
+            return;
+        }
+        const name = document.getElementById("mcert-name").value.trim();
+        const memberId = document.getElementById("mcert-member-id").value.trim().toUpperCase();
+        const certId = document.getElementById("mcert-cert-id").value.trim().toUpperCase();
+        const roles = document.getElementById("mcert-roles").value.split(/[,•]+/).map(s => s.trim()).filter(Boolean);
+        const directorates = document.getElementById("mcert-dirs").value.split(/[,•]+/).map(s => s.trim()).filter(Boolean);
+        const exp = document.getElementById("mcert-exp").value.trim() || "3+ Years";
+        const contributions = document.getElementById("mcert-contribs").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        const skills = document.getElementById("mcert-skills").value.split(",").map(s => s.trim()).filter(Boolean);
+        const statusEl = document.getElementById("mcert-admin-status");
+
+        const payload = {
+            name,
+            memberId,
+            certId,
+            roles,
+            directorates,
+            exp,
+            contributions,
+            skills,
+            issueDate: formatDisplayDate(Date.now()),
+            validity: "Verified Upto 31 DEC 2027",
+            issuedByWing: session.wing,
+            ts: Date.now()
+        };
+
+        try {
+            await initFirebaseSDK();
+            await fbMods.set(fbMods.ref(fbDbInstance, `fea_2026_member_certs/${certId}`), payload);
+            e.target.reset();
+            if (statusEl) statusEl.innerText = `✓ Issued ${certId} for ${name}`;
+            appendAuditLog(`Issued individual member certificate ${certId} (${name})`, getWingDisplayName(session.wing));
+            showToast(`Issued ${certId}`);
+        } catch (err) {
+            if (statusEl) statusEl.innerText = "Error: " + err.message;
+        }
+    });
+
+    togglePassBtn?.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        togglePassBtn.innerText = isHidden ? "Hide" : "Show";
+    });
+
+    loginForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        loginError.style.display = "none";
+        let enteredId = document.getElementById("admin-id-input").value.trim().toLowerCase();
+        const enteredPass = passInput.value.trim();
+
+        if (!enteredId.includes("@")) enteredId += "@fea.in";
+
+        if (!EMAIL_TO_WING[enteredId]) {
+            loginError.innerText = `Unrecognized Admin Login ID (${enteredId}).`;
+            loginError.style.display = "block";
+            return;
+        }
+
+        try {
+            await initFirebaseSDK();
+            const cred = await fbMods.signInWithEmailAndPassword(fbAuthInstance, enteredId, enteredPass);
+            const email = (cred?.user?.email || enteredId).toLowerCase();
+            const resolvedWing = EMAIL_TO_WING[email];
+            localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ wing: resolvedWing, id: email }));
+            loginForm.reset();
+            passInput.type = "password";
+            if (togglePassBtn) togglePassBtn.innerText = "Show";
+            renderAdminState();
+            showToast(`Logged in as ${getWingDisplayName(resolvedWing)} Admin`);
+        } catch (err) {
+            const code = err?.code || "auth-error";
+            const msg = err?.message || "Invalid Admin ID or Passcode.";
+            loginError.innerText = `${msg} [${code}]`;
+            loginError.style.display = "block";
+        }
+    });
+
+    logoutBtn?.addEventListener("click", async () => {
+        try {
+            await initFirebaseSDK();
+            await fbMods.signOut(fbAuthInstance);
+        } catch (e) {}
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+        renderAdminState();
+        showToast("Admin logged out");
+    });
+
+    (async function initAdminAuth() {
+        renderAdminState();
+        try {
+            await initFirebaseSDK();
+            fbMods.onAuthStateChanged(fbAuthInstance, (user) => {
+                if (user && user.email && EMAIL_TO_WING[user.email.toLowerCase()]) {
+                    const w = EMAIL_TO_WING[user.email.toLowerCase()];
+                    localStorage.setItem(ADMIN_SESSION_KEY, JSON.stringify({ wing: w, id: user.email }));
+                    renderAdminState();
+                }
+            });
+        } catch (err) {}
+    })();
+});
+</script>
+<script src="certifications.js?v=42"></script>
+<script src="member-certs.js?v=21"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Clickable Quick-Edit Cards handler
+  document.querySelectorAll(".admin-click-edit-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const targetId = card.getAttribute("data-target");
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      targetEl.style.boxShadow = "0 0 0 3px #f59e0b, 0 18px 42px rgba(0,0,0,0.45)";
+      setTimeout(() => { targetEl.style.boxShadow = ""; }, 1800);
+    });
+  });
+
+  // 2. Wire All Catalog Certificates (750+ including Network Unification) into Admin Certificate Editor
+  const certListEl = document.getElementById("admin-custom-certs-list");
+  const certSearchInp = document.getElementById("cert-admin-search");
+  const certForm = document.getElementById("admin-add-cert-form");
+  const certFormHeading = document.getElementById("cert-form-heading");
+  const certFormSubmitBtn = document.getElementById("cert-form-submit-btn");
+  const certCancelBtn = document.getElementById("cert-cancel-edit-btn");
+  const certStatusEl = document.getElementById("cert-admin-status");
+
+  let activeCatalogEditRef = null;
+
+  function renderAllEditableCatalogCerts() {
+    if (!certListEl || !window.FEA_CERT_CATALOG_API) return;
+    const all = window.FEA_CERT_CATALOG_API.getAll().filter(c => !c.isDeleted);
+    const q = (certSearchInp?.value || "").trim().toLowerCase();
+    const filtered = all.filter(c => {
+      if (!q) return true;
+      return `${c.refNo || ""} ${c.title || ""} ${c.wingName || ""} ${c.division || ""} ${c.lead || ""} ${c.dateStr || ""}`.toLowerCase().includes(q);
+    });
+    const slice = filtered.slice(0, 40);
+    certListEl.innerHTML = slice.map(c => `
+      <div class="admin-log-item">
+        <div>
+          <strong>${c.refNo}</strong> — ${c.title}<br>
+          <span class="admin-log-meta">${c.wingName} • ${c.division} • <strong>${c.dateStr}</strong> • Lead: ${c.lead}</span>
+        </div>
+        <div class="notice-admin-btns">
+          <button type="button" class="notice-edit-btn catalog-edit-btn" data-ref="${c.refNo}">Edit</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  setTimeout(renderAllEditableCatalogCerts, 350);
+  certSearchInp?.addEventListener("input", renderAllEditableCatalogCerts);
+
+  certListEl?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".catalog-edit-btn");
+    if (!btn || !window.FEA_CERT_CATALOG_API) return;
+    const refNo = btn.getAttribute("data-ref");
+    const rec = window.FEA_CERT_CATALOG_API.getAll().find(c => c.refNo === refNo);
+    if (!rec) return;
+    activeCatalogEditRef = rec;
+    if (certFormHeading) certFormHeading.innerText = `✎ Edit Certificate (${rec.refNo})`;
+    if (certFormSubmitBtn) certFormSubmitBtn.innerText = "Save Certificate Changes";
+    if (certCancelBtn) certCancelBtn.style.display = "inline-block";
+
+    const wingSel = document.getElementById("cert-admin-wing");
+    if (wingSel && rec.wing) wingSel.value = rec.wing;
+    document.getElementById("cert-admin-division").value = rec.division || "";
+    document.getElementById("cert-admin-priority").value = String(rec.priority || 2);
+    document.getElementById("cert-admin-title").value = rec.title || "";
+    const dt = new Date(Number(rec.ts || Date.now()));
+    document.getElementById("cert-admin-date").value = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
+    document.getElementById("cert-admin-ref").value = rec.refNo || "";
+    document.getElementById("cert-admin-lead").value = rec.lead || "";
+    document.getElementById("cert-admin-recipient").value = rec.conferredTo || "Film Editor's Association (FEA), Uttarakhand";
+    document.getElementById("cert-admin-why").value = rec.why || "";
+    document.getElementById("cert-admin-purpose").value = rec.purpose || "";
+    if (certStatusEl) certStatusEl.innerText = `Editing ${rec.refNo} — modify fields and click Save Certificate Changes.`;
+    certForm?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  certCancelBtn?.addEventListener("click", () => {
+    activeCatalogEditRef = null;
+  });
+
+  certForm?.addEventListener("submit", async (e) => {
+    if (!activeCatalogEditRef) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const iso = document.getElementById("cert-admin-date").value.trim();
+    const [yy, mm, dd] = iso.split("-").map(Number);
+    const pickedTs = new Date(yy, mm - 1, dd, 12, 0, 0).getTime();
+    const dateStr = `${String(dd).padStart(2, "0")} ${MONTHS_SHORT[mm - 1]} ${yy}`;
+    const wingSel = document.getElementById("cert-admin-wing");
+    const opt = wingSel.options[wingSel.selectedIndex];
+
+    const overridePayload = {
+      refNo: activeCatalogEditRef.refNo,
+      wing: wingSel.value,
+      wingName: opt?.getAttribute("data-name") || activeCatalogEditRef.wingName,
+      division: document.getElementById("cert-admin-division").value.trim(),
+      priority: parseInt(document.getElementById("cert-admin-priority").value, 10) || 2,
+      title: document.getElementById("cert-admin-title").value.trim(),
+      lead: document.getElementById("cert-admin-lead").value.trim(),
+      conferredTo: document.getElementById("cert-admin-recipient").value.trim(),
+      why: document.getElementById("cert-admin-why").value.trim(),
+      purpose: document.getElementById("cert-admin-purpose").value.trim(),
+      year: yy,
+      dateStr,
+      ts: pickedTs
+    };
+
+    try {
+      const localOv = JSON.parse(localStorage.getItem("fea_2026_cert_overrides_v1") || "{}");
+      localOv[activeCatalogEditRef.refNo] = overridePayload;
+      localStorage.setItem("fea_2026_cert_overrides_v1", JSON.stringify(localOv));
+    } catch (err) {}
+
+    try {
+      const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+      const { getDatabase, ref, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+      const firebaseConfig = {
+        apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+        authDomain: "fea-voting2026.firebaseapp.com",
+        databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "fea-voting2026",
+        storageBucket: "fea-voting2026.firebasestorage.app",
+        messagingSenderId: "509840519426",
+        appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+      };
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      await set(ref(db, `fea_2026_cert_overrides/${activeCatalogEditRef.refNo}`), overridePayload);
+    } catch (err) {}
+
+    if (window.FEA_CERT_CATALOG_API) window.FEA_CERT_CATALOG_API.refresh();
+    renderAllEditableCatalogCerts();
+    if (certStatusEl) certStatusEl.innerText = `✓ Saved updates to ${overridePayload.refNo} (${dateStr}).`;
+    activeCatalogEditRef = null;
+    if (certFormHeading) certFormHeading.innerText = "+ Add New Certificate / Accreditation";
+    if (certFormSubmitBtn) certFormSubmitBtn.innerText = "✦ Publish Certificate Live";
+    if (certCancelBtn) certCancelBtn.style.display = "none";
+  }, true);
+
+  // 3. Individual Contribution Certificate Editor Wiring
+  const indSearch = document.getElementById("ind-cert-admin-search");
+  const indSelect = document.getElementById("ind-cert-admin-select");
+  const indStatus = document.getElementById("ind-cert-edit-status");
+
+  function populateIndCertSelect() {
+    if (!indSelect || !window.FEA_MEMBER_CERTS) return;
+    const all = window.FEA_MEMBER_CERTS.getAll();
+    const q = (indSearch?.value || "").trim().toLowerCase();
+    const filtered = all.filter(c => !q || `${c.certId} ${c.name} ${c.memberId} ${c.contributionTitle}`.toLowerCase().includes(q));
+    const prev = indSelect.value;
+    indSelect.innerHTML = filtered.map(c => `<option value="${c.certId}">${c.certId} — ${c.name} (${c.contributionTitle})</option>`).join("");
+    if (prev && filtered.some(c => c.certId === prev)) indSelect.value = prev;
+    loadSelectedIndCertIntoForm();
+  }
+
+  function loadSelectedIndCertIntoForm() {
+    if (!indSelect || !window.FEA_MEMBER_CERTS) return;
+    const all = window.FEA_MEMBER_CERTS.getAll();
+    const cert = all.find(c => c.certId === indSelect.value) || all[0];
+    if (!cert) return;
+    document.getElementById("ind-edit-name").value = cert.name || "";
+    document.getElementById("ind-edit-post").value = cert.highestPost || "";
+    document.getElementById("ind-edit-date").value = cert.issueDate || "";
+    document.getElementById("ind-edit-title").value = cert.contributionTitle || "";
+    document.getElementById("ind-edit-detail").value = cert.contributionDetail || "";
+    const s0 = (cert.signatories && cert.signatories[0]) || { name: "", role: "" };
+    const s1 = (cert.signatories && cert.signatories[1]) || { name: "", role: "" };
+    document.getElementById("ind-edit-sig1-name").value = s0.name || "";
+    document.getElementById("ind-edit-sig1-role").value = s0.role || "";
+    document.getElementById("ind-edit-sig2-name").value = s1.name || "";
+    document.getElementById("ind-edit-sig2-role").value = s1.role || "";
+  }
+
+  setTimeout(populateIndCertSelect, 400);
+  indSearch?.addEventListener("input", populateIndCertSelect);
+  indSelect?.addEventListener("change", loadSelectedIndCertIntoForm);
+
+  document.getElementById("btn-save-ind-cert-edit")?.addEventListener("click", async () => {
+    const certId = indSelect?.value;
+    if (!certId) return;
+    const safeKey = certId.replace(/\//g, "_");
+    const payload = {
+      certId,
+      name: document.getElementById("ind-edit-name").value.trim(),
+      highestPost: document.getElementById("ind-edit-post").value.trim(),
+      issueDate: document.getElementById("ind-edit-date").value.trim(),
+      contributionTitle: document.getElementById("ind-edit-title").value.trim(),
+      contributionDetail: document.getElementById("ind-edit-detail").value.trim(),
+      signatories: [
+        { name: document.getElementById("ind-edit-sig1-name").value.trim(), role: document.getElementById("ind-edit-sig1-role").value.trim() },
+        { name: document.getElementById("ind-edit-sig2-name").value.trim(), role: document.getElementById("ind-edit-sig2-role").value.trim() }
+      ].filter(s => s.name)
+    };
+
+    try {
+      const ov = JSON.parse(localStorage.getItem("fea_2026_member_cert_overrides_v1") || "{}");
+      ov[certId] = payload;
+      ov[safeKey] = payload;
+      localStorage.setItem("fea_2026_member_cert_overrides_v1", JSON.stringify(ov));
+    } catch (e) {}
+
+    try {
+      const { initializeApp, getApps, getApp } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js");
+      const { getDatabase, ref, set } = await import("https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js");
+      const firebaseConfig = {
+        apiKey: "AIzaSyC7iCcElQL-XNuaGh6DRWVhc3phR-BYpV4",
+        authDomain: "fea-voting2026.firebaseapp.com",
+        databaseURL: "https://fea-voting2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "fea-voting2026",
+        storageBucket: "fea-voting2026.firebasestorage.app",
+        messagingSenderId: "509840519426",
+        appId: "1:509840519426:web:1295c7f5f61f7afa61121b"
+      };
+      const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      await set(ref(db, `fea_2026_member_cert_overrides/${safeKey}`), payload);
+    } catch (e) {}
+
+    if (indStatus) indStatus.innerText = `✓ Updated ${certId} live!`;
+  });
+
+  document.getElementById("btn-preview-ind-cert-dl")?.addEventListener("click", () => {
+    const certId = indSelect?.value;
+    const cert = window.FEA_MEMBER_CERTS?.getAll().find(c => c.certId === certId);
+    if (cert) window.FEA_MEMBER_CERTS.downloadJpg(cert);
+  });
+});
+</script>
+<script src="pwa.js?v=2"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const panelIds = [
+    "admin-idgen-tab-card",
+    "admin-notice-sched-editor",
+    "admin-ind-cert-editor",
+    "admin-issue-mcert-card",
+    "admin-authority-matrix-card",
+    "admin-audit-log-card"
+  ];
+  const panels = panelIds.map(id => document.getElementById(id)).filter(Boolean);
+  const hubCards = document.querySelectorAll(".admin-hub-card[data-open-panel]");
+
+  function hideAllPanels() {
+    panels.forEach(p => p.classList.add("admin-panel-hidden"));
+    hubCards.forEach(c => c.classList.remove("active"));
+  }
+
+  function openPanel(panelId, scroll = true) {
+    try {
+      const sess = JSON.parse(localStorage.getItem("fea_2026_admin_session") || "null");
+      if (sess && sess.wing === "Member ID Pass") {
+        const allowedPanels = ["admin-idgen-tab-card", "admin-authority-matrix-card"];
+        if (!allowedPanels.includes(panelId)) return;
+      }
+    } catch (e) {}
+    const target = document.getElementById(panelId);
+    if (!target) return;
+    hideAllPanels();
+    target.classList.remove("admin-panel-hidden");
+    hubCards.forEach(c => {
+      c.classList.toggle("active", c.getAttribute("data-open-panel") === panelId);
+    });
+    if (scroll) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  // Inject a clean "← Back to Cards" button at the top of each management panel
+  panels.forEach(panel => {
+    if (panel.querySelector(".admin-back-to-cards-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "admin-back-to-cards-bar";
+    bar.innerHTML = `<span style="font-size:0.72rem;font-weight:800;letter-spacing:0.8px;text-transform:uppercase;color:#92400e;">Active Management Panel</span>
+      <button type="button" class="admin-back-btn">← All Cards</button>`;
+    bar.querySelector(".admin-back-btn").addEventListener("click", () => {
+      hideAllPanels();
+      document.getElementById("admin-hub-selector-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    panel.prepend(bar);
+  });
+
+  hubCards.forEach(card => {
+    card.addEventListener("click", () => {
+      const pid = card.getAttribute("data-open-panel");
+      if (pid) openPanel(pid, true);
+    });
+  });
+
+  // Start clean: show only the cards on dashboard load
+  hideAllPanels();
+});
+</script>
+
+<script src="fea-badges-idcard.js?v=5"></script>
+<script src="fea-id-generator-2027.js?v=3"></script>
+</body>
+</html>
