@@ -50,7 +50,6 @@
             <li><a href="verify.html"${navActiveClass('verify.html')}>Verify</a></li>
 <li><a href="charter.html"${navActiveClass('charter.html')}>Rules &amp; Charter</a></li>
             <li><a href="admin.html"${navActiveClass('admin.html')}>Admin Portal</a></li>
-            <li><a href="#join" class="fea-nav-join-btn js-open-join-modal">✦ Join FEA</a></li>
         </ul>
     </nav>
 </header>`;
@@ -70,98 +69,7 @@
     </div>
 </div>
 
-<!-- Join FEA Modal -->
-<div id="join-modal" class="modal-overlay">
-    <div class="modal-content glass-panel" style="text-align: center;">
-        <span class="close-btn" id="close-join-modal">×</span>
-        <div class="modal-header">
-            <h2>Join FEA Uttarakhand</h2>
-            <p style="color: var(--accent-gold); font-size: 0.9rem; margin-top: 5px;">Become a part of the state's largest post-production community.</p>
-            <div class="divider" style="margin-bottom: 20px;"></div>
-        </div>
-        <div class="modal-body">
-            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 13px; text-align: left;">
-                <div class="join-form-row">
-                    <input type="text" name="name" id="join-name" placeholder="1. Full Name *" required class="glass-input">
-                    <input type="email" name="email" id="join-email" placeholder="2. Gmail / Email Address *" required class="glass-input">
-                </div>
-
-                <div class="join-form-row">
-                    <select name="wing_type" id="join-wing-type" required class="glass-input">
-                        <option value="" disabled selected>3. Applying For (Wing) *</option>
-                        <option value="General Member">General Member</option>
-                        <option value="Directorate">Directorate</option>
-                    </select>
-
-                    <select name="sub_wing" id="join-sub-wing" required class="glass-input">
-                        <option value="" disabled selected>4. Select Sub-Wing / Directorate *</option>
-                        <option value="Editorial Directorate">Editorial Directorate</option>
-                        <option value="Editing Craft & Finishing Directorate">Editing Craft &amp; Finishing Directorate</option>
-                        <option value="Creative Directorate">Creative Directorate</option>
-                        <option value="Graphic Design Directorate">Graphic Design Directorate</option>
-                        <option value="Graphic Craft & Visual Identity Directorate">Graphic Craft &amp; Visual Identity Directorate</option>
-                        <option value="Audio & Sound Directorate">Audio &amp; Sound Directorate</option>
-                        <option value="Cinematics Directorate">Cinematics Directorate</option>
-                        <option value="VFX Directorate">VFX Directorate</option>
-                        <option value="CGI Directorate">CGI Directorate</option>
-                        <option value="Motion Directorate">Motion Directorate</option>
-                        <option value="GFX Directorate">GFX Directorate</option>
-                    </select>
-                </div>
-
-                <div class="join-form-row">
-                    <select name="experience" id="join-experience" class="glass-input">
-                        <option value="" selected>5. Years of Experience (Optional for Member)</option>
-                        <option value="Student / Fresher">Student / Fresher</option>
-                        <option value="1-2 Years">1–2 Years</option>
-                        <option value="3-5 Years">3–5 Years</option>
-                        <option value="5+ Years">5+ Years</option>
-                    </select>
-
-                    <select name="state" id="join-state" required class="glass-input">
-                        <option value="" disabled selected>6. State *</option>
-                        <option value="Uttarakhand">Uttarakhand</option>
-                        <option value="Outside Uttarakhand">Outside Uttarakhand</option>
-                    </select>
-                </div>
-
-                <div id="join-district-uk-wrap">
-                    <select name="district" id="join-district-uk" required class="glass-input">
-                        <option value="" disabled selected>7. Select District (Uttarakhand) *</option>
-                        <option value="Almora">Almora</option>
-                        <option value="Bageshwar">Bageshwar</option>
-                        <option value="Chamoli">Chamoli</option>
-                        <option value="Champawat">Champawat</option>
-                        <option value="Dehradun">Dehradun</option>
-                        <option value="Haridwar">Haridwar</option>
-                        <option value="Nainital">Nainital</option>
-                        <option value="Pauri Garhwal">Pauri Garhwal</option>
-                        <option value="Pithoragarh">Pithoragarh</option>
-                        <option value="Rudraprayag">Rudraprayag</option>
-                        <option value="Tehri Garhwal">Tehri Garhwal</option>
-                        <option value="Udham Singh Nagar">Udham Singh Nagar</option>
-                        <option value="Uttarkashi">Uttarkashi</option>
-                    </select>
-                </div>
-
-                <div id="join-district-other-wrap" style="display: none;">
-                    <input type="text" name="district_outside" id="join-district-other" placeholder="7. Write Your District & State *" class="glass-input">
-                </div>
-
-                <div>
-                    <textarea name="projects" id="join-projects" rows="3" class="glass-input" placeholder="8. Projects you have worked on (Optional for Member / Required for Directorate)" style="resize: vertical;"></textarea>
-                </div>
-
-                <label class="join-declaration">
-                    <input type="checkbox" name="declaration" value="Agreed" required>
-                    <span>I confirm my details are accurate and agree to abide by the FEA Uttarakhand Code of Conduct.</span>
-                </label>
-
-                <button type="submit" class="glass-btn">Submit Application</button>
-            </form>
-        </div>
-    </div>
-</div>`;
+`;
 
     const footerHTML = `
 <footer>
@@ -539,11 +447,7 @@ list.push(["admin.html", "Admin Portal"]);
       bar.appendChild(a);
     });
 
-    var joinTab = document.createElement("a");
-    joinTab.href = "#join";
-    joinTab.textContent = "✦ Join FEA";
-    joinTab.className = "fea-mobile-join-pill js-open-join-modal";
-    bar.appendChild(joinTab);
+
 
     hdr.insertAdjacentElement("afterend", bar);
 
