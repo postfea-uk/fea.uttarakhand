@@ -303,7 +303,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ctx.fillStyle = "#283038";
             ctx.font = "bold 16px Arial, sans-serif";
-            ctx.fillText(`Ref. No.: FEA-UK/TITLES-2026/${cat.id.toUpperCase()}`, 80, 274);
+            ctx.fillText(`Ref. No.: FEA-UK/DIR-ELEC-2027/${cat.id.toUpperCase()}`, 80, 274);
             ctx.fillText("Date: 03 December 2026", 80, 302);
 
             ctx.fillStyle = "#5a646e";
@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ctx.fillStyle = "#0d3b4c";
             ctx.font = "bold 19px Arial, sans-serif";
-            const statusNote = winner.isLead ? "Defending Title Retained" : "Newly Elected Mandate";
+            const statusNote = winner.isLead ? "Incumbent Mandate Retained" : "Newly Elected Directorate Member";
             ctx.fillText(`Elected Post: ${cat.title}`, 80, 452);
 
             ctx.fillStyle = "#475569";
@@ -333,10 +333,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ctx.fillStyle = "#0d3b4c";
             ctx.font = "bold 17px Arial, sans-serif";
-            ctx.fillText("SUBJECT: OFFICIAL DECLARATION OF ELECTION — FEA TITLES 2026", 102, 548);
+            ctx.fillText("SUBJECT: OFFICIAL DECLARATION OF ELECTION — 2027 DIRECTORATES", 102, 548);
             ctx.fillStyle = "#9a761c";
             ctx.font = "bold 16px Arial, sans-serif";
-            ctx.fillText(`POST CONFERRED: ${cat.title.toUpperCase()}`, 102, 576);
+            ctx.fillText(`DIRECTORATE POST ELECTED: ${cat.title.toUpperCase()}`, 102, 576);
 
             ctx.fillStyle = "#192028";
             ctx.font = "22px Georgia, serif";
@@ -361,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             ctx.font = "21px Georgia, serif";
-            const para1 = `With immense pride, the Core Committee and Election Secretariat of the Film Editor's Association, Uttarakhand hereby certify that you have been officially elected to the post of ${cat.title} (${cat.directorate}) for the 2026–27 tenure.`;
+            const para1 = `With immense pride, the Core Committee and Election Secretariat of the Film Editor's Association, Uttarakhand hereby certify that you have been officially elected to the post of ${cat.title} (${cat.directorate}) for the 2027 Directorate term.`;
             let nextY = wrapText(para1, 80, 692, 920, 34);
 
             const para2 = `Following the sealing of live ballots on 03 December 2026 (11:59 PM IST), you secured ${winner.votes.toLocaleString("en-IN")} votes (${winner.pct}% share) out of ${totalVotes.toLocaleString("en-IN")} total category ballots, winning by a decisive margin of +${leadMargin.toLocaleString("en-IN")} votes ahead of your closest competitor, ${runnerUp.name}.`;
@@ -431,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const footerStartY = boxY + boxH + 46;
             ctx.fillStyle = "#192028";
             ctx.font = "20px Georgia, serif";
-            const para3 = "Your formal title conferment will take place at the 5th Annual FEA Creative Awards Gala on Thursday, 10 December 2026 in Dehradun.";
+            const para3 = "Your formal induction into the 2027 Directorate will take place at the Official Directorate Launching Ceremony on Tuesday, 05 January 2027 in Dehradun.";
             const afterPara3Y = wrapText(para3, 80, footerStartY, 920, 32);
 
             ctx.font = "21px Georgia, serif";
@@ -476,7 +476,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const safeName = winner.name.replace(/[^a-zA-Z0-9]+/g, "-");
             const safePost = cat.title.replace(/[^a-zA-Z0-9]+/g, "-");
-            const filename = `FEA-2026-Winner-Letter-${safeName}-${safePost}-9x16.jpg`;
+            const filename = `FEA-2027-Directorate-Election-Letter-${safeName}-${safePost}-9x16.jpg`;
 
             canvas.toBlob((blob) => {
                 if (!blob) return;
@@ -647,11 +647,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="banner-body">
                         <h3 class="banner-title">${cat.title}</h3>
                         <p class="banner-nominee-line" style="font-size:0.95rem;">
-                            Winner: <strong style="color:#0f172a;">${topWinner.name}</strong>
+                            Elected: <strong style="color:#0f172a;">${topWinner.name}</strong>
                         </p>
                         <div class="vote-meter-wrap" style="margin-top:8px;">
                             <div class="vote-meter-labels" style="margin-bottom:4px;">
-                                <span>Winner Votes: <strong>${topWinner.votes.toLocaleString("en-IN")}</strong> / ${catVotes.toLocaleString("en-IN")} Total</span>
+                                <span>Elected Votes: <strong>${topWinner.votes.toLocaleString("en-IN")}</strong> / ${catVotes.toLocaleString("en-IN")} Total</span>
                                 <span class="pct-pill">${topWinner.pct}%</span>
                             </div>
                             <div class="vote-bar-bg">
@@ -699,14 +699,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="nominee-top">
                     <div class="nominee-avatar">${getInitials(winner.name)}</div>
                     <div>
-                        <span class="status-badge incumbent">👑 Winner — ${cat.title} (2027)</span>
+                        <span class="status-badge incumbent">👑 Elected — ${cat.title} (2027)</span>
                         <h3 class="nominee-name">${winner.name}</h3>
                     </div>
                 </div>
 
                 <div class="vote-meter-wrap">
                     <div class="vote-meter-labels">
-                        <span>Winner Votes: <strong>${winner.votes.toLocaleString("en-IN")}</strong> / ${catTotal.toLocaleString("en-IN")} Category Total</span>
+                        <span>Elected Votes: <strong>${winner.votes.toLocaleString("en-IN")}</strong> / ${catTotal.toLocaleString("en-IN")} Seat Total</span>
                         <span class="pct-pill">${winner.pct}%</span>
                     </div>
                     <div class="vote-bar-bg">
@@ -753,7 +753,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (!cat || !nominee) return;
 
                 if (isVotingClosed()) {
-                    showToast("Voting 2026 is officially closed & results are sealed");
+                    showToast("2027 Directorate Voting is officially closed & results are sealed");
                     return;
                 }
                 if (userVotedMap[catId]) {
@@ -826,7 +826,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (closed) {
                 countdownBar.classList.add("sealed");
-                if (countdownTitle) countdownTitle.innerText = "🔒 BALLOTS SEALED — OFFICIAL 2026 RESULTS";
+                if (countdownTitle) countdownTitle.innerText = "🔒 BALLOTS SEALED — 2027 DIRECTORATE RESULTS";
                 if (cdTimerWrap) cdTimerWrap.style.display = "none";
                 if (!wasClosed) {
                     wasClosed = true;

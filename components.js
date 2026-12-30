@@ -43,12 +43,14 @@
         <ul class="nav-links">
             <li><a href="index.html"${navActiveClass('index.html')}>Home</a></li>
             <li><a href="#" class="about-trigger" data-type="about">About Us</a></li>
+            <li><a href="launch.html"${navActiveClass('launch.html')}>Launch 2027</a></li>
             <li><a href="board.html"${navActiveClass('board.html')}>Executive Council</a></li>
             <li><a href="notices.html"${navActiveClass('notices.html')}>Notices</a></li>
-<li><a href="voting.html"${navActiveClass('voting.html')}>Voting 2026</a></li>
+<li><a href="voting.html"${navActiveClass('voting.html')}>2027 Elections</a></li>
             <li><a href="verify.html"${navActiveClass('verify.html')}>Verify</a></li>
 <li><a href="charter.html"${navActiveClass('charter.html')}>Rules &amp; Charter</a></li>
             <li><a href="admin.html"${navActiveClass('admin.html')}>Admin Portal</a></li>
+            <li><a href="#join" class="fea-nav-join-btn js-open-join-modal">✦ Join FEA</a></li>
         </ul>
     </nav>
 </header>`;
@@ -78,15 +80,54 @@
             <div class="divider" style="margin-bottom: 20px;"></div>
         </div>
         <div class="modal-body">
-            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 14px; text-align: left;">
+            <form id="join-form" action="https://formspree.io/f/mdeeelgj" method="POST" style="display: flex; flex-direction: column; gap: 13px; text-align: left;">
                 <div class="join-form-row">
-                    <input type="text" name="name" placeholder="Full Name *" required class="glass-input">
-                    <input type="email" name="email" placeholder="Email Address *" required class="glass-input">
+                    <input type="text" name="name" id="join-name" placeholder="1. Full Name *" required class="glass-input">
+                    <input type="email" name="email" id="join-email" placeholder="2. Gmail / Email Address *" required class="glass-input">
                 </div>
 
                 <div class="join-form-row">
-                    <select name="district" required class="glass-input">
-                        <option value="" disabled selected>Select District *</option>
+                    <select name="wing_type" id="join-wing-type" required class="glass-input">
+                        <option value="" disabled selected>3. Applying For (Wing) *</option>
+                        <option value="General Member">General Member</option>
+                        <option value="Directorate">Directorate</option>
+                    </select>
+
+                    <select name="sub_wing" id="join-sub-wing" required class="glass-input">
+                        <option value="" disabled selected>4. Select Sub-Wing / Directorate *</option>
+                        <option value="Editorial Directorate">Editorial Directorate</option>
+                        <option value="Editing Craft & Finishing Directorate">Editing Craft &amp; Finishing Directorate</option>
+                        <option value="Creative Directorate">Creative Directorate</option>
+                        <option value="Graphic Design Directorate">Graphic Design Directorate</option>
+                        <option value="Graphic Craft & Visual Identity Directorate">Graphic Craft &amp; Visual Identity Directorate</option>
+                        <option value="Audio & Sound Directorate">Audio &amp; Sound Directorate</option>
+                        <option value="Cinematics Directorate">Cinematics Directorate</option>
+                        <option value="VFX Directorate">VFX Directorate</option>
+                        <option value="CGI Directorate">CGI Directorate</option>
+                        <option value="Motion Directorate">Motion Directorate</option>
+                        <option value="GFX Directorate">GFX Directorate</option>
+                    </select>
+                </div>
+
+                <div class="join-form-row">
+                    <select name="experience" id="join-experience" class="glass-input">
+                        <option value="" selected>5. Years of Experience (Optional for Member)</option>
+                        <option value="Student / Fresher">Student / Fresher</option>
+                        <option value="1-2 Years">1–2 Years</option>
+                        <option value="3-5 Years">3–5 Years</option>
+                        <option value="5+ Years">5+ Years</option>
+                    </select>
+
+                    <select name="state" id="join-state" required class="glass-input">
+                        <option value="" disabled selected>6. State *</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="Outside Uttarakhand">Outside Uttarakhand</option>
+                    </select>
+                </div>
+
+                <div id="join-district-uk-wrap">
+                    <select name="district" id="join-district-uk" required class="glass-input">
+                        <option value="" disabled selected>7. Select District (Uttarakhand) *</option>
                         <option value="Almora">Almora</option>
                         <option value="Bageshwar">Bageshwar</option>
                         <option value="Chamoli">Chamoli</option>
@@ -100,41 +141,16 @@
                         <option value="Tehri Garhwal">Tehri Garhwal</option>
                         <option value="Udham Singh Nagar">Udham Singh Nagar</option>
                         <option value="Uttarkashi">Uttarkashi</option>
-                        <option value="Other">Other</option>
                     </select>
+                </div>
 
-                    <select name="experience" required class="glass-input">
-                        <option value="" disabled selected>Years of Experience *</option>
-                        <option value="Student / Fresher">Student / Fresher</option>
-                        <option value="1-2 Years">1–2 Years</option>
-                        <option value="3-5 Years">3–5 Years</option>
-                        <option value="5+ Years">5+ Years</option>
-                    </select>
+                <div id="join-district-other-wrap" style="display: none;">
+                    <input type="text" name="district_outside" id="join-district-other" placeholder="7. Write Your District & State *" class="glass-input">
                 </div>
 
                 <div>
-                    <select name="role" required class="glass-input">
-                        <option value="General Member" selected>General Member</option>
-                    </select>
+                    <textarea name="projects" id="join-projects" rows="3" class="glass-input" placeholder="8. Projects you have worked on (Optional for Member / Required for Directorate)" style="resize: vertical;"></textarea>
                 </div>
-
-                <div>
-                    <label class="join-field-label">Primary Software / Tools</label>
-                    <div class="join-tools-grid">
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Premiere Pro"><span>Premiere Pro</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="DaVinci Resolve"><span>DaVinci Resolve</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="After Effects"><span>After Effects</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Nuke"><span>Nuke</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Photoshop"><span>Photoshop</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Illustrator"><span>Illustrator</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Blender"><span>Blender</span></label>
-                        <label class="join-tool-chip"><input type="checkbox" name="tools[]" value="Other"><span>Other</span></label>
-                    </div>
-                </div>
-
-                <input type="url" name="portfolio" placeholder="Portfolio / Reel Link (Optional)" class="glass-input">
-
-                <textarea name="bio" rows="2" required class="glass-input" placeholder="Short Bio / Reason for Joining — What do you specialize in or how would you like to contribute? *" style="resize: vertical;"></textarea>
 
                 <label class="join-declaration">
                     <input type="checkbox" name="declaration" value="Agreed" required>
@@ -156,7 +172,7 @@
             <span class="fea-footer-sep">•</span>
             <span class="fea-footer-addr">📍 Sahastradhara Road, Dehradun, UK 248013</span>
         </div>
-        <div class="fea-footer-copy">© 2021–2026 Film Editor's Association, Uttarakhand</div>
+        <div class="fea-footer-copy">© 2021–2027 Film Editor's Association, Uttarakhand</div>
     </div>
 </footer>`;
 
@@ -164,7 +180,47 @@
     if (headerMount) headerMount.outerHTML = headerHTML;
 
     const modalsMount = document.getElementById('site-modals');
-    if (modalsMount) modalsMount.outerHTML = modalsHTML;
+    if (modalsMount) {
+        modalsMount.outerHTML = modalsHTML;
+    } else if (!document.getElementById('join-modal') && document.body) {
+        document.body.insertAdjacentHTML('beforeend', modalsHTML);
+    }
+
+    if (!document.getElementById('fea-nav-join-style')) {
+        const navJoinStyle = document.createElement('style');
+        navJoinStyle.id = 'fea-nav-join-style';
+        navJoinStyle.textContent = `
+            header .nav-links a.fea-nav-join-btn {
+                background: linear-gradient(135deg, #f0c954 0%, #c99722 100%) !important;
+                color: #07090f !important;
+                font-weight: 800 !important;
+                padding: 7px 14px !important;
+                border-radius: 999px !important;
+                letter-spacing: 0.6px !important;
+                text-transform: uppercase !important;
+                font-size: 0.74rem !important;
+                border: 1px solid rgba(255, 236, 170, 0.85) !important;
+                box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35) !important;
+                white-space: nowrap !important;
+                transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+            }
+            header .nav-links a.fea-nav-join-btn:hover {
+                transform: translateY(-1px) !important;
+                box-shadow: 0 6px 22px rgba(212, 175, 55, 0.55) !important;
+                color: #05070c !important;
+            }
+            header .nav-links a.fea-nav-join-btn::after {
+                display: none !important;
+            }
+            .fea-mobile-tab-bar a.fea-mobile-join-pill {
+                background: linear-gradient(135deg, #f0c954 0%, #c99722 100%) !important;
+                color: #07090f !important;
+                font-weight: 800 !important;
+                border-color: rgba(255, 236, 170, 0.9) !important;
+            }
+        `;
+        document.head.appendChild(navJoinStyle);
+    }
 
     const footerMount = document.getElementById('site-footer');
     if (footerMount) footerMount.outerHTML = footerHTML;
@@ -449,9 +505,10 @@
   function buildTabsList() {
     var list = [
       ["index.html", "Home"],
+      ["launch.html", "Launch 2027"],
       ["board.html", "Executive Council"],
       ["notices.html", "Notices"],
-["voting.html", "Voting 2026"],
+["voting.html", "2027 Elections"],
       ["verify.html", "Verify"],
 ["charter.html", "Rules & Charter"]
     ];
@@ -481,6 +538,12 @@ list.push(["admin.html", "Admin Portal"]);
       if (currentPage === item[0]) a.className = "active";
       bar.appendChild(a);
     });
+
+    var joinTab = document.createElement("a");
+    joinTab.href = "#join";
+    joinTab.textContent = "✦ Join FEA";
+    joinTab.className = "fea-mobile-join-pill js-open-join-modal";
+    bar.appendChild(joinTab);
 
     hdr.insertAdjacentElement("afterend", bar);
 
@@ -530,4 +593,83 @@ list.push(["admin.html", "Admin Portal"]);
       if (href) window.location.href = href;
     }
   });
+
+    // Dynamic Join Form Logic (Wing-based mandatory fields & State-based District input)
+    (function initDynamicJoinForm() {
+        const wingEl = document.getElementById('join-wing-type');
+        const expEl = document.getElementById('join-experience');
+        const projEl = document.getElementById('join-projects');
+        const stateEl = document.getElementById('join-state');
+        const ukWrap = document.getElementById('join-district-uk-wrap');
+        const ukSel = document.getElementById('join-district-uk');
+        const otherWrap = document.getElementById('join-district-other-wrap');
+        const otherInp = document.getElementById('join-district-other');
+
+        function syncWingRules() {
+            if (!wingEl) return;
+            const isDir = wingEl.value === 'Directorate';
+            if (expEl) {
+                expEl.required = isDir;
+                if (expEl.options[0]) {
+                    expEl.options[0].text = isDir
+                        ? '5. Years of Experience * (Required for Directorate)'
+                        : '5. Years of Experience (Optional for Member)';
+                }
+            }
+            if (projEl) {
+                projEl.required = isDir;
+                projEl.placeholder = isDir
+                    ? '8. Projects you have worked on * (Mandatory for Directorate)'
+                    : '8. Projects you have worked on (Optional for General Member)';
+            }
+        }
+
+        function syncStateRules() {
+            if (!stateEl) return;
+            const isOutside = stateEl.value === 'Outside Uttarakhand';
+            if (ukWrap && ukSel && otherWrap && otherInp) {
+                if (isOutside) {
+                    ukWrap.style.display = 'none';
+                    ukSel.required = false;
+                    ukSel.disabled = true;
+                    otherWrap.style.display = 'block';
+                    otherInp.required = true;
+                    otherInp.disabled = false;
+                } else {
+                    ukWrap.style.display = 'block';
+                    ukSel.required = true;
+                    ukSel.disabled = false;
+                    otherWrap.style.display = 'none';
+                    otherInp.required = false;
+                    otherInp.disabled = true;
+                }
+            }
+        }
+
+        wingEl?.addEventListener('change', syncWingRules);
+        stateEl?.addEventListener('change', syncStateRules);
+        syncWingRules();
+        syncStateRules();
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.js-open-join-modal');
+            if (trigger) {
+                e.preventDefault();
+                const modal = document.getElementById('join-modal');
+                if (modal) {
+                    modal.style.display = 'flex';
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+                return;
+            }
+            const closeBtn = e.target.closest('#close-join-modal');
+            const joinModal = document.getElementById('join-modal');
+            if (joinModal && (closeBtn || e.target === joinModal)) {
+                joinModal.style.display = 'none';
+                joinModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    })();
 })();

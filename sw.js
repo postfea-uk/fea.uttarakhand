@@ -1,7 +1,8 @@
-const CACHE_NAME = "fea-uk-app-v203";
+const CACHE_NAME = "fea-uk-app-v208";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./launch.html",
   "./board.html",
   "./notices.html",
   "./events.html",
@@ -12,7 +13,7 @@ const CORE_ASSETS = [
   "./gala.html",
   "./admin.html",
   "./style.css?v=119",
-  "./components.js?v=86",
+  "./components.js?v=91",
   "./script.js?v=113",
   "./notices.js?v=36",
   "./certifications.js?v=42",
