@@ -639,6 +639,7 @@
                 <button type="button" class="stage-ctrl-btn" id="deck-next-btn">Next →</button>
             </div>
             <div class="stage-mode-group">
+                <button type="button" class="stage-ctrl-btn" id="fea-launch-nav-install" title="Install FEA App">⬇ Install FEA</button>
                 <button type="button" class="stage-ctrl-btn" id="deck-all-btn" title="Show All 13 Poster Pages Vertically">⊞ All 13 Pages</button>
                 <button type="button" class="stage-ctrl-btn" id="stage-fullscreen-btn" title="Open Fullscreen Projector Mode (Use Left/Right Arrow Keys)">⛶ Stage Fullscreen</button>
             </div>
@@ -1789,6 +1790,81 @@
                 adminDlBtn.style.display = isAdminLoggedIn() ? 'inline-flex' : 'none';
             }
 
+            // Right-click = Next slide, Left-click on slide/stage = Previous slide (works in fullscreen too)
+            const navTargets = [stage, ...slides];
+
+            function isInteractiveEl(el) {
+                return Boolean(el && el.closest('button, a, input, select, textarea, label, [role="button"]'));
+            }
+
+            navTargets.forEach((el) => {
+                el.addEventListener('contextmenu', (e) => {
+                    if (isInteractiveEl(e.target)) return;
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showSlide(current + 1);
+                });
+
+                el.addEventListener('click', (e) => {
+                    if (e.button !== 0) return;
+                    if (isInteractiveEl(e.target)) return;
+                    if (stage.classList.contains('all-pages-mode') && !document.fullscreenElement) return;
+                    showSlide(current - 1);
+                });
+            });
+
+            // Auto-dismiss any transient close/remove/toast popup on phone/fullscreen after ~3.5s (2-5s window)
+            const popupTimers = new WeakMap();
+            function scheduleAutoDismiss(el) {
+                if (!el || !(el instanceof HTMLElement)) return;
+                if (el.id === 'about-modal' || el.id === 'join-modal' || el.closest('#about-modal, #join-modal')) return;
+                const txt = (el.textContent || '').toLowerCase();
+                const looksLikePopup =
+                    el.classList.contains('vote-toast') ||
+                    el.classList.contains('toast') ||
+                    el.classList.contains('popup') ||
+                    /remove|dismiss|close/.test(el.className || '') ||
+                    (el.offsetWidth > 0 && el.offsetHeight > 0 &&
+                     getComputedStyle(el).position === 'fixed' &&
+                     (txt.includes('remove') || txt.includes('close') || el.querySelector('[class*="close"],[class*="remove"]')));
+                if (!looksLikePopup) return;
+                if (popupTimers.has(el)) clearTimeout(popupTimers.get(el));
+                const t = setTimeout(() => {
+                    el.classList.remove('show', 'active', 'open', 'visible');
+                    el.style.opacity = '0';
+                    el.style.pointerEvents = 'none';
+                    setTimeout(() => {
+                        if (el.parentElement && (el.classList.contains('vote-toast') || el.dataset.autoDismiss === '1')) {
+                            el.style.display = 'none';
+                        }
+                    }, 250);
+                }, 3500);
+                popupTimers.set(el, t);
+            }
+
+            const popupObserver = new MutationObserver((mutations) => {
+                for (const m of mutations) {
+                    if (m.type === 'attributes' && m.target instanceof HTMLElement) {
+                        scheduleAutoDismiss(m.target);
+                    }
+                    for (const node of m.addedNodes) {
+                        if (node instanceof HTMLElement) scheduleAutoDismiss(node);
+                    }
+                }
+            });
+            popupObserver.observe(document.body, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['class', 'style']
+            });
+
+            document.getElementById('fea-launch-nav-install')?.addEventListener('click', () => {
+                const navBtn = document.getElementById('fea-nav-install-btn');
+                const pillBtn = document.getElementById('fea-pwa-install-pill');
+                if (navBtn) navBtn.click();
+                else if (pillBtn) pillBtn.click();
+            });
             showSlide(0);
         })();
     </script>
