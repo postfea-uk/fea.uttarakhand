@@ -4494,3 +4494,63 @@ section[id] .grid-container {
 .card-footer-cta {
     justify-content: flex-end !important;
 }
+
+/* === FEA Logo Center-Screen Spin Spotlight === */
+.fea-logo-spotlight-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(5, 8, 18, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.fea-logo-spotlight-hint {
+    color: #f5d36c;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(243, 210, 116, 0.45);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease 0.35s, transform 0.4s ease 0.35s;
+}
+.fea-logo-spotlight-backdrop.active .fea-logo-spotlight-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+.fea-logo-spotlight-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+.fea-logo-spotlight-img {
+    width: min(72vw, 340px);
+    height: min(72vw, 340px);
+    object-fit: contain;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(243, 210, 116, 0.65), 0 0 55px rgba(212, 175, 55, 0.35), 0 24px 70px rgba(0, 0, 0, 0.75);
+    background: #050812;
+    transform: scale(0.25) rotate(-540deg);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+}
+.fea-logo-spotlight-backdrop.active .fea-logo-spotlight-img {
+    transform: scale(1) rotate(0deg);
+}
+@media (max-width: 600px) {
+    .fea-logo-spotlight-img {
+        width: min(78vw, 270px);
+        height: min(78vw, 270px);
+    }
+}

@@ -577,3 +577,122 @@ list.push(["admin.html", "Admin Portal"]);
         });
     })();
 })();
+
+// === FEA Logo Center-Screen Spin Spotlight (First Visit Only + Click/Hover) ===
+(function () {
+    const SEEN_SESSION_KEY = "fea_2026_logo_intro_shown_v1";
+
+    function mountLogoSpotlight() {
+        if (document.getElementById("fea-logo-spotlight")) return;
+
+        const backdrop = document.createElement("div");
+        backdrop.id = "fea-logo-spotlight";
+        backdrop.className = "fea-logo-spotlight-backdrop";
+
+        const bigImg = document.createElement("img");
+        bigImg.className = "fea-logo-spotlight-img";
+        bigImg.src = "1000021500-modified.png";
+        bigImg.alt = "Film Editor's Association, Uttarakhand Logo";
+        bigImg.onerror = function () {
+            if (!this.dataset.triedJpg) {
+                this.dataset.triedJpg = "1";
+                this.src = "1000021500-modified.jpg";
+            }
+        };
+
+        const hint = document.createElement("div");
+        hint.className = "fea-logo-spotlight-hint";
+        hint.textContent = "Click anywhere to close";
+
+        backdrop.appendChild(bigImg);
+        backdrop.appendChild(hint);
+        document.body.appendChild(backdrop);
+
+        let hideTimer = null;
+
+        function openSpotlight(src, customHint) {
+            if (hideTimer) {
+                clearTimeout(hideTimer);
+                hideTimer = null;
+            }
+            if (src) {
+                bigImg.dataset.triedJpg = "";
+                bigImg.src = src;
+            }
+            hint.textContent = customHint || "Click anywhere to close";
+            backdrop.classList.add("active");
+        }
+
+        function closeSpotlight() {
+            backdrop.classList.remove("active");
+        }
+
+        function scheduleClose(delayMs) {
+            if (hideTimer) clearTimeout(hideTimer);
+            hideTimer = setTimeout(closeSpotlight, delayMs);
+        }
+
+        // Click on backdrop or big logo closes it immediately
+        backdrop.addEventListener("click", closeSpotlight);
+        backdrop.addEventListener("mouseleave", () => scheduleClose(180));
+        backdrop.addEventListener("mouseenter", () => {
+            if (hideTimer) {
+                clearTimeout(hideTimer);
+                hideTimer = null;
+            }
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeSpotlight();
+        });
+
+        // Auto-show ONCE per browser session on whichever page/tab the user opens first
+        let alreadyShown = false;
+        try {
+            alreadyShown = sessionStorage.getItem(SEEN_SESSION_KEY) === "1";
+        } catch (e) {}
+
+        if (!alreadyShown) {
+            try {
+                sessionStorage.setItem(SEEN_SESSION_KEY, "1");
+            } catch (e) {}
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    openSpotlight("1000021500-modified.png", "Click to continue");
+                }, 120);
+            });
+        }
+
+        // Still allow manual hover/click on header/nav/slide logo anytime
+        const logos = document.querySelectorAll(".header-logo-img, .logo-link, img[src*='1000021500-modified']");
+        logos.forEach((el) => {
+            if (el === bigImg || el.dataset.spotlightBound === "1") return;
+            el.dataset.spotlightBound = "1";
+
+            el.addEventListener("mouseenter", () => {
+                const img = el.tagName === "IMG" ? el : el.querySelector("img");
+                openSpotlight(img ? (img.currentSrc || img.src) : "1000021500-modified.png", "Click anywhere to close");
+            });
+
+            el.addEventListener("mouseleave", () => {
+                scheduleClose(260);
+            });
+
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const img = el.tagName === "IMG" ? el : el.querySelector("img");
+                if (backdrop.classList.contains("active")) {
+                    closeSpotlight();
+                } else {
+                    openSpotlight(img ? (img.currentSrc || img.src) : "1000021500-modified.png", "Click anywhere to close");
+                }
+            });
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", mountLogoSpotlight);
+    } else {
+        mountLogoSpotlight();
+    }
+})();
