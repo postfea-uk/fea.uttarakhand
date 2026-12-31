@@ -4499,6 +4499,9 @@ section[id] .grid-container {
 .fea-logo-spotlight-backdrop {
     position: fixed;
     inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    touch-action: manipulation;
     z-index: 9998;
     background: rgba(5, 8, 18, 0.78);
     backdrop-filter: blur(8px);

@@ -580,7 +580,7 @@ list.push(["admin.html", "Admin Portal"]);
 
 // === FEA Logo Center-Screen Spin Spotlight (First Visit Only + Click/Hover) ===
 (function () {
-    const SEEN_SESSION_KEY = "fea_2026_logo_intro_shown_v1";
+    const SEEN_SESSION_KEY = "fea_2026_logo_intro_shown_v2";
 
     function mountLogoSpotlight() {
         if (document.getElementById("fea-logo-spotlight")) return;
@@ -684,12 +684,14 @@ list.push(["admin.html", "Admin Portal"]);
             if (el === bigImg || el.dataset.spotlightBound === "1") return;
             el.dataset.spotlightBound = "1";
 
-            el.addEventListener("mouseenter", () => {
+            el.addEventListener("mouseenter", (e) => {
+                if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
                 const img = el.tagName === "IMG" ? el : el.querySelector("img");
                 openSpotlight(img ? (img.currentSrc || img.src) : "1000021500-modified.png", "Click anywhere to close");
             });
 
             el.addEventListener("mouseleave", () => {
+                if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
                 scheduleClose(260);
             });
 
