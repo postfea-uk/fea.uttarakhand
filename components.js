@@ -645,10 +645,26 @@ list.push(["admin.html", "Admin Portal"]);
             if (e.key === "Escape") closeSpotlight();
         });
 
-        // Auto-show ONCE per browser session on whichever page/tab the user opens first
+        // Treat a hard/soft page reload (refresh) as a fresh first visit on THAT tab;
+        // normal link navigation within the site won't re-trigger the intro.
+        let isReload = false;
+        try {
+            const navEntries = performance.getEntriesByType && performance.getEntriesByType("navigation");
+            if (navEntries && navEntries.length > 0) {
+                isReload = navEntries[0].type === "reload";
+            } else if (performance.navigation) {
+                isReload = performance.navigation.type === 1;
+            }
+        } catch (e) {}
+
         let alreadyShown = false;
         try {
-            alreadyShown = sessionStorage.getItem(SEEN_SESSION_KEY) === "1";
+            if (isReload) {
+                sessionStorage.removeItem(SEEN_SESSION_KEY);
+                alreadyShown = false;
+            } else {
+                alreadyShown = sessionStorage.getItem(SEEN_SESSION_KEY) === "1";
+            }
         } catch (e) {}
 
         if (!alreadyShown) {

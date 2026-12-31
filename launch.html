@@ -1790,28 +1790,46 @@
                 adminDlBtn.style.display = isAdminLoggedIn() ? 'inline-flex' : 'none';
             }
 
-            // Right-click = Next slide, Left-click on slide/stage = Previous slide (works in fullscreen too)
-            const navTargets = [stage, ...slides];
+            // Right-click = Next slide, Left-click on slide/stage = Previous slide (series-safe, works in fullscreen)
+            let lastSlideNavTime = 0;
 
             function isInteractiveEl(el) {
-                return Boolean(el && el.closest('button, a, input, select, textarea, label, [role="button"]'));
+                return Boolean(el && el.closest('button, a, input, select, textarea, label, [role="button"], .deck-pill, .stage-ctrl-btn, .deck-nav-btn'));
             }
 
-            navTargets.forEach((el) => {
-                el.addEventListener('contextmenu', (e) => {
-                    if (isInteractiveEl(e.target)) return;
-                    e.preventDefault();
-                    e.stopPropagation();
-                    showSlide(current + 1);
-                });
+            function stepSlideSeries(delta, e) {
+                if (e && e.cancelable) e.preventDefault();
+                if (e) e.stopPropagation();
+                if (typeof e?.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
+                const now = Date.now();
+                if (now - lastSlideNavTime < 140) return;
+                lastSlideNavTime = now;
+                const total = slides.length || 1;
+                const nextIndex = (current + delta + total) % total;
+                showSlide(nextIndex);
+            }
 
-                el.addEventListener('click', (e) => {
-                    if (e.button !== 0) return;
-                    if (isInteractiveEl(e.target)) return;
-                    if (stage.classList.contains('all-pages-mode') && !document.fullscreenElement) return;
-                    showSlide(current - 1);
-                });
-            });
+            stage.addEventListener('contextmenu', (e) => {
+                if (isInteractiveEl(e.target)) return;
+                stepSlideSeries(1, e);
+            }, true);
+
+            stage.addEventListener('click', (e) => {
+                if (e.button !== 0) return;
+                if (isInteractiveEl(e.target)) return;
+                if (stage.classList.contains('all-pages-mode') && !document.fullscreenElement) return;
+                stepSlideSeries(-1, e);
+            }, true);
+
+            // Also handle fullscreen element directly if browser fullscreens something other than #gala-deck-stage
+            document.addEventListener('contextmenu', (e) => {
+                const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+                if (!fsEl) return;
+                if (isInteractiveEl(e.target)) return;
+                if (fsEl === stage || fsEl.contains(e.target) || stage.contains(e.target)) {
+                    stepSlideSeries(1, e);
+                }
+            }, true);
 
             // Auto-dismiss any transient close/remove/toast popup on phone/fullscreen after ~3.5s (2-5s window)
             const popupTimers = new WeakMap();
