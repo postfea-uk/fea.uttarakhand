@@ -583,13 +583,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 fbIncrement = increment;
 
                 onValue(ref(db, "fea_2026_cat_votes"), (snapshot) => {
-                    const data = snapshot.val() || {};
+                    const data = snapshot.val();
+                    if (!data || typeof data !== "object") {
+                        // Keep existing local/cached counts if RTDB node is empty or blocked
+                        renderCurrentView();
+                        return;
+                    }
+                    let hasAnyKey = false;
                     categories.forEach(cat => {
                         cat.nominees.forEach(n => {
-                            voteCounts[n.id] = Number(data[n.id] || 0);
+                            if (Object.prototype.hasOwnProperty.call(data, n.id)) {
+                                hasAnyKey = true;
+                                voteCounts[n.id] = Number(data[n.id] || 0);
+                            }
                         });
                     });
-                    saveLocalVotes();
+                    if (hasAnyKey) {
+                        saveLocalVotes();
+                    }
+                    renderCurrentView();
+                }, (err) => {
+                    console.warn("Firebase RTDB read error, keeping local cache:", err);
                     renderCurrentView();
                 });
             } catch (err) {
@@ -855,15 +869,20 @@ document.addEventListener("DOMContentLoaded", () => {
         async function fetchVotesViaRESTFallback() {
             try {
                 const res = await fetch(`${firebaseConfig.databaseURL}/fea_2026_cat_votes.json`);
-                if (!res.ok) return;
+                if (!res.ok) {
+                    console.warn("RTDB REST status:", res.status);
+                    return;
+                }
                 const data = await res.json();
                 if (!data || typeof data !== "object") return;
                 let anyPositive = false;
                 categories.forEach(cat => {
                     cat.nominees.forEach(n => {
-                        const val = Number(data[n.id] || 0);
-                        if (val > 0) anyPositive = true;
-                        voteCounts[n.id] = val;
+                        if (Object.prototype.hasOwnProperty.call(data, n.id)) {
+                            const val = Number(data[n.id] || 0);
+                            if (val > 0) anyPositive = true;
+                            voteCounts[n.id] = val;
+                        }
                     });
                 });
                 if (anyPositive) {
